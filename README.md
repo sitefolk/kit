@@ -104,3 +104,13 @@ Event: `document.addEventListener("sitefolk:consent", e => ...)`. A `sitefolk_co
 - The banner controls what you wrap. Platform cookies it can't see (Squarespace analytics, embedded forms from other services) must be switched off or wrapped.
 - Records are stored in the visitor's browser. For a central audit log, set `logEndpoint` to something that stores them (a simple serverless function or form endpoint).
 - This follows the main published rules (EDPB/CNIL guidance, CCPA 2026 regulations, Google's requirements), but it isn't legal advice. Clients with large EU audiences, ad spend or sensitive data should have their privacy policy checked by a lawyer.
+
+## Footer credit logo
+
+A shared copy of the Sitefolk wordmark lives in this repo as `sitefolk-logo.png` (240 x 59, coral on transparent). Use it for the "Made by Sitefolk" credit in client site footers so every site points at one file:
+
+```html
+<a href="https://au.linkedin.com/company/thesitefolk" target="_blank" rel="noopener" aria-label="Website made by Sitefolk" style="display:inline-flex;align-items:center;gap:8px">Made by <img src="https://cdn.jsdelivr.net/gh/sitefolk/consent@main/sitefolk-logo.png" alt="Sitefolk" width="62" height="15" style="display:block;width:62px;height:auto"></a>
+```
+
+The address uses `@main`, so replacing the file here updates every site (jsDelivr refreshes within about 12 hours; purge https://purge.jsdelivr.net/gh/sitefolk/consent@main/sitefolk-logo.png to make it immediate). On sites using the corner cookie button, give the footer extra bottom padding on phones (about 96px) so the button doesn't cover the credit.
