@@ -30,10 +30,12 @@ Paste this as the **first thing in the `<head>`**, before Google Analytics, Meta
     theme: { accent: "#2F6FB3", background: "#FFFFFF", font: "inherit", headingFont: "inherit" }
   };
 </script>
-<script src="https://cdn.jsdelivr.net/gh/sitefolk/consent@1.0.0/sitefolk-consent.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sitefolk/consent@1/sitefolk-consent.min.js"></script>
 ```
 
-Hosting: the script lives in this repo (github.com/sitefolk/consent) and is served free by jsDelivr, which minifies it automatically. Always load a version number (`@1.0.0`) so a later change never updates client sites without you choosing to. To release a change: edit `sitefolk-consent.js`, bump the version in the file header and `api.version`, then create a new GitHub release (for example `v1.1.0`) and move each site's URL across when you're ready.
+Hosting: the script lives in this repo (github.com/sitefolk/consent) and is served free by jsDelivr, which minifies it automatically. Sites load `@1`, which always serves the newest 1.x release, so every site updates itself when a new release is published. jsDelivr refreshes within about 12 hours (purge the cache to make it immediate), and a visitor's browser may keep its copy for up to 7 days. A breaking change should be released as 2.0.0, which no site picks up until its address is changed to `@2`.
+
+To release a change: edit `sitefolk-consent.js`, bump the version in the file header and `api.version`, test it, create a new GitHub release tagged with the new version (for example `v1.1.0`), then purge the cache by opening https://purge.jsdelivr.net/gh/sitefolk/consent@1/sitefolk-consent.min.js
 
 ### Squarespace
 
