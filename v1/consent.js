@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.1.3
+ * Sitefolk Consent v1.1.4
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.1.3";
+  var VERSION = "1.1.4";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -423,9 +423,9 @@
   function links() {
     if (!cfg.policyUrl && !cfg.cookiePolicyUrl) return "";
     var parts = [];
-    if (cfg.policyUrl) parts.push('<a href="' + esc(cfg.policyUrl) + '">' + esc(cfg.text.policyLink) + "</a>");
-    if (cfg.cookiePolicyUrl) parts.push('<a href="' + esc(cfg.cookiePolicyUrl) + '">' + esc(cfg.text.cookiePolicyLink) + "</a>");
-    return " " + esc(cfg.text.policyLead) + " " + parts.join(" " + esc(cfg.text.policyAnd) + " ") + ".";
+    if (cfg.policyUrl) parts.push('<a href="' + esc(cfg.policyUrl) + '">' + esc(DEFAULT_TEXT.policyLink) + "</a>");
+    if (cfg.cookiePolicyUrl) parts.push('<a href="' + esc(cfg.cookiePolicyUrl) + '">' + esc(DEFAULT_TEXT.cookiePolicyLink) + "</a>");
+    return " " + esc(DEFAULT_TEXT.policyLead) + " " + parts.join(" " + esc(DEFAULT_TEXT.policyAnd) + " ") + ".";
   }
   function gpcNote() { return GPC ? '<p class="sfc-gpc" role="note">' + esc(cfg.text.gpcNotice) + "</p>" : ""; }
   function isCenter() { return cfg.position === "center"; }
