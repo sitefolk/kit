@@ -1,0 +1,61 @@
+{
+  "site": "sitefolk",
+  "name": "Sitefolk",
+  "updated": "2026-12-10T02:58:57.430Z",
+  "log": "https://script.google.com/a/sitefolk.com.au/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
+  "config": {
+    "siteName": "Sitefolk",
+    "policyUrl": "/privacy",
+    "cookiePolicyUrl": "",
+    "version": "1",
+    "lifetimeDays": 180,
+    "position": "bottom-left",
+    "backdrop": true,
+    "showFloatingButton": true,
+    "madeBy": true,
+    "theme": {
+      "background": "#FFFFFF",
+      "text": "#14211A",
+      "muted": "#4A564E",
+      "accent": "#FB5B5C",
+      "accentText": "#111512",
+      "border": "#D0D4C5",
+      "radius": "24px",
+      "buttonRadius": "999px",
+      "font": "inherit",
+      "headingFont": "inherit"
+    },
+    "text": {
+      "title": "Your privacy, your choice",
+      "body": "We use essential cookies to make this site work. With your permission we'd also like to use optional cookies for analytics, embedded content and marketing. You can change your mind at any time.",
+      "acceptAll": "Accept all",
+      "rejectAll": "Reject all",
+      "customise": "Customise",
+      "save": "Save my choices",
+      "prefsTitle": "Cookie preferences",
+      "prefsBody": "Choose which optional cookies you're happy for us to use. Strictly necessary cookies are always on.",
+      "policyLink": "Privacy policy",
+      "cookiePolicyLink": "Cookie policy",
+      "floatingLabel": "Cookie settings"
+    },
+    "categories": {
+      "necessary": {
+        "label": "Strictly necessary",
+        "description": "Needed for the site to work, keep it secure and remember your privacy choices. These can't be switched off.",
+        "required": true
+      },
+      "functional": {
+        "label": "Functional",
+        "description": "Remember preferences and load embedded content such as videos and maps."
+      },
+      "analytics": {
+        "label": "Analytics",
+        "description": "Help us understand how the site is used so we can improve it. Reports are aggregated."
+      },
+      "marketing": {
+        "label": "Marketing",
+        "description": "Used by advertising partners to measure campaigns and show relevant ads. Turning this off also opts you out of the sale or sharing of personal information for advertising."
+      }
+    }
+  }
+}
