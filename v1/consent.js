@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.1.4
+ * Sitefolk Consent v1.1.5
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.1.4";
+  var VERSION = "1.1.5";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -217,8 +217,12 @@
     return b + " on " + device;
   }
 
-  var record = readCookie();
-  if (!valid(record)) record = null;
+  // Keep one consent ID per browser, even when the visitor is asked again
+  // (policy version change or the ask-again date), so its history stays together.
+  function keepId(rec) { return rec && typeof rec.id === "string" && /^[a-zA-Z0-9-]{16,40}$/.test(rec.id) ? rec.id : ""; }
+  var stored = readCookie();
+  var knownId = keepId(stored);
+  var record = valid(stored) ? stored : null;
 
   // ---------------------------------------------------------------------------
   // Google Consent Mode v2: default denied, set before any Google tag runs
@@ -325,7 +329,7 @@
     if (PREVIEW) { hideAll(); return; }
     record = {
       v: cfg.version,
-      id: (prev && prev.id) || uid(),
+      id: (prev && prev.id) || knownId || uid(),
       ts: new Date().toISOString(),
       choices: clean,
       method: method,             // accept_all | reject_all | custom
@@ -564,7 +568,7 @@
     rejectAll: function () { save({}, "reject_all"); },
     get: function () { return record ? JSON.parse(JSON.stringify(record)) : null; },
     has: function (cat) { return !!(cfg.categories[cat] && (cfg.categories[cat].required || (record && record.choices[cat]))); },
-    reset: function () { clearCookie(); record = null; showBanner(); },
+    reset: function () { clearCookie(); record = null; knownId = ""; showBanner(); },
     gpc: GPC
   };
   window.SitefolkConsent = api;
@@ -610,6 +614,7 @@
     apply(remote);
     var r = readCookie();
     var was = record;
+    knownId = keepId(r) || knownId;
     record = valid(r) ? r : null;
     // Settings changed the rules (new policy version or category): withdraw any consent given under the old ones
     if (was && !record && cfg.googleConsentMode) gtag("consent", "update", gcmState({}));
