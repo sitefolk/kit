@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.1.1
+ * Sitefolk Consent v1.1.2
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.1.1";
+  var VERSION = "1.1.2";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -81,8 +81,10 @@
     save: "Save my choices",
     prefsTitle: "Cookie preferences",
     prefsBody: "Choose which optional cookies you're happy for us to use. Strictly necessary cookies are always on.",
-    policyLink: "Privacy policy",
-    cookiePolicyLink: "Cookie policy",
+    policyLead: "Read our",
+    policyLink: "privacy policy",
+    policyAnd: "and",
+    cookiePolicyLink: "cookie policy",
     floatingLabel: "Cookie settings",
     gpcNotice: "We've detected a Global Privacy Control signal from your browser, so marketing cookies and the sale or sharing of your personal information are switched off.",
     consentId: "Your consent ID",
@@ -361,7 +363,8 @@
       "#sfc .sfc-veil{position:fixed;inset:0;z-index:2147483645;background:rgba(20,16,30,.45);animation:sfc-fade .28s ease-out}" +
       "#sfc h2{margin:0 0 8px;font-family:inherit;font-size:19px;line-height:1.25;font-weight:700;color:var(--sfc-text);letter-spacing:0;text-transform:none}" +
       "#sfc p{margin:0 0 12px;color:var(--sfc-muted);font-size:14.5px}" +
-      "#sfc a{color:var(--sfc-accent);font-weight:600}" +
+      "#sfc #sfc-d{margin-bottom:16px}" +
+      "#sfc a{color:var(--sfc-accent);font-weight:600;text-underline-offset:2px}" +
       "#sfc .sfc-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:14px 0 0;font-size:13px}" +
       "#sfc .sfc-links a{color:var(--sfc-muted);font-weight:500;text-decoration:underline;text-underline-offset:2px}" +
       "#sfc .sfc-links a:hover{color:var(--sfc-text)}" +
@@ -414,10 +417,13 @@
     return '<a class="sfc-made" href="' + esc(cfg.madeByUrl) + '" target="_blank" rel="noopener">' + esc(cfg.text.madeBy) +
       ' <img src="' + LOGO + '" alt="Sitefolk" width="62" height="15"></a>';
   }
+  // Policy links sit inside the message, so visitors see them before they choose
   function links() {
-    var h = '<div class="sfc-links"><a href="' + esc(cfg.policyUrl) + '">' + esc(cfg.text.policyLink) + "</a>";
-    if (cfg.cookiePolicyUrl) h += '<a href="' + esc(cfg.cookiePolicyUrl) + '">' + esc(cfg.text.cookiePolicyLink) + "</a>";
-    return h + "</div>";
+    if (!cfg.policyUrl && !cfg.cookiePolicyUrl) return "";
+    var parts = [];
+    if (cfg.policyUrl) parts.push('<a href="' + esc(cfg.policyUrl) + '">' + esc(cfg.text.policyLink) + "</a>");
+    if (cfg.cookiePolicyUrl) parts.push('<a href="' + esc(cfg.cookiePolicyUrl) + '">' + esc(cfg.text.cookiePolicyLink) + "</a>");
+    return " " + esc(cfg.text.policyLead) + " " + parts.join(" " + esc(cfg.text.policyAnd) + " ") + ".";
   }
   function gpcNote() { return GPC ? '<p class="sfc-gpc" role="note">' + esc(cfg.text.gpcNotice) + "</p>" : ""; }
   function isCenter() { return cfg.position === "center"; }
@@ -439,12 +445,12 @@
     // First layer
     var b = '<section class="sfc-card ' + pos + '" id="sfc-banner" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-t" aria-describedby="sfc-d" hidden>' +
       '<h2 id="sfc-t">' + esc(cfg.text.title) + "</h2>" +
-      '<p id="sfc-d">' + esc(cfg.text.body) + "</p>" + gpcNote() +
+      '<p id="sfc-d">' + esc(cfg.text.body) + links() + "</p>" + gpcNote() +
       '<div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
       '<button type="button" class="sfc-b" data-sfc="accept">' + esc(cfg.text.acceptAll) + "</button>" +
       '<button type="button" class="sfc-b sfc-ghost sfc-wide" data-sfc="customise">' + esc(cfg.text.customise) + "</button>" +
-      "</div>" + links() + madeBy() + "</section>";
+      "</div>" + madeBy() + "</section>";
 
     // Preferences
     var cats = CATS.map(function (k) {
@@ -459,12 +465,12 @@
 
     var p = '<section class="sfc-card ' + pos + '" id="sfc-prefs" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-pt" hidden>' +
       '<div class="sfc-head"><h2 id="sfc-pt">' + esc(cfg.text.prefsTitle) + '</h2><button type="button" class="sfc-x" data-sfc="back" aria-label="' + esc(cfg.text.back) + '">&times;</button></div>' +
-      "<p>" + esc(cfg.text.prefsBody) + "</p>" + gpcNote() + cats +
+      "<p>" + esc(cfg.text.prefsBody) + links() + "</p>" + gpcNote() + cats +
       '<div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
       '<button type="button" class="sfc-b" data-sfc="accept">' + esc(cfg.text.acceptAll) + "</button>" +
       '<button type="button" class="sfc-b sfc-ghost sfc-wide" data-sfc="save">' + esc(cfg.text.save) + "</button>" +
-      '</div>' + links() + '<p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</section>";
+      '</div><p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</section>";
 
     var f = cfg.showFloatingButton
       ? '<button type="button" class="sfc-fab ' + pos + '" data-sfc="open" aria-label="' + esc(cfg.text.floatingLabel) + '" title="' + esc(cfg.text.floatingLabel) + '" hidden>' +

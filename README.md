@@ -22,7 +22,7 @@ A cookie consent banner for Sitefolk client sites. One script, no dependencies.
 - **Blocks scripts and embeds** until their category is allowed, including embeds added after the page loads.
 - **Change or withdraw any time** with the corner button or any `#cookie-settings` link. Withdrawing reloads the page.
 - **Proof of consent:** each choice gets a consent ID and is sent to the Sitefolk tracker with the date, choices, page and browser type. No names, emails or IP addresses are stored.
-- **Styles:** corner card (left or right), full-width bottom bar, or centred pop-up with a dimmed page behind it. Colours, corner roundness, button shape and every line of text are set per site. Fonts always follow the site. Policy links sit under the buttons.
+- **Styles:** corner card (left or right), full-width bottom bar, or centred pop-up with a dimmed page behind it. Colours, corner roundness, button shape and every line of text are set per site. Fonts always follow the site. Policy links sit inside the message ("Read our privacy policy."), so visitors see them before choosing.
 
 ### Install (any site)
 
