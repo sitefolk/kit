@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-10T03:16:24.347Z",
+  "updated": "2026-12-10T03:18:39.507Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
@@ -9,7 +9,7 @@
     "cookiePolicyUrl": "",
     "version": "1",
     "lifetimeDays": 180,
-    "position": "bottom-left",
+    "position": "bottom",
     "backdrop": true,
     "showFloatingButton": true,
     "madeBy": false,
@@ -32,11 +32,9 @@
       "save": "Save my choices",
       "prefsTitle": "Cookie preferences",
       "prefsBody": "Choose which optional cookies you're happy for us to use. Strictly necessary cookies are always on.",
-      "policyLink": "privacy policy",
-      "cookiePolicyLink": "cookie policy",
-      "floatingLabel": "Cookie settings",
-      "policyLead": "Read our",
-      "policyAnd": "and"
+      "policyLink": "Privacy policy",
+      "cookiePolicyLink": "Cookie policy",
+      "floatingLabel": "Cookie settings"
     },
     "categories": {
       "necessary": {
