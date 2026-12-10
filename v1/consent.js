@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.1.2
+ * Sitefolk Consent v1.1.3
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.1.2";
+  var VERSION = "1.1.3";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -124,6 +124,8 @@
           Object.keys(l[k] || {}).forEach(function (t) { c[k][t] = pick(c[k][t], l[k][t]); });
         } else if (k === "categories") {
           if (l.categories && Object.keys(l.categories).length) c.categories = l.categories;
+        } else if (k === "policyUrl" || k === "cookiePolicyUrl") {
+          if (typeof l[k] === "string") c[k] = l[k].trim();   // empty means "no link"
         } else if (k === "showFloatingButton" || k === "googleConsentMode" || k === "madeBy" || k === "backdrop") {
           if (typeof l[k] === "boolean") c[k] = l[k];
         } else {
