@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.1.0
+ * Sitefolk Consent v1.1.1
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.1.1";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -70,9 +70,7 @@
     accentText: "#FFFFFF",
     border: "#E6DED6",
     radius: "20px",
-    buttonRadius: "999px",
-    font: "inherit",
-    headingFont: "inherit"
+    buttonRadius: "999px"
   };
   var DEFAULT_TEXT = {
     title: "Your privacy, your choice",
@@ -353,7 +351,7 @@
     var t = {};
     Object.keys(cfg.theme).forEach(function (k) { t[k] = cssVal(cfg.theme[k]); });
     return "" +
-      "#sfc{--sfc-bg:" + t.background + ";--sfc-text:" + t.text + ";--sfc-muted:" + t.muted + ";--sfc-accent:" + t.accent + ";--sfc-accent-text:" + t.accentText + ";--sfc-border:" + t.border + ";--sfc-radius:" + t.radius + ";--sfc-btn-radius:" + t.buttonRadius + ";font-family:" + t.font + ";color:var(--sfc-text);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}" +
+      "#sfc{--sfc-bg:" + t.background + ";--sfc-text:" + t.text + ";--sfc-muted:" + t.muted + ";--sfc-accent:" + t.accent + ";--sfc-accent-text:" + t.accentText + ";--sfc-border:" + t.border + ";--sfc-radius:" + t.radius + ";--sfc-btn-radius:" + t.buttonRadius + ";font-family:inherit;color:var(--sfc-text);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}" +
       "#sfc *{box-sizing:border-box}" +
       "#sfc [hidden]{display:none!important}" +
       "#sfc .sfc-card{position:fixed;z-index:2147483646;background:var(--sfc-bg);border:1px solid var(--sfc-border);border-radius:var(--sfc-radius);box-shadow:0 18px 50px rgba(20,16,30,.18),0 2px 6px rgba(20,16,30,.08);padding:22px;width:min(420px,calc(100vw - 24px));bottom:12px;max-height:calc(100vh - 24px);overflow:auto;animation:sfc-in .28s ease-out}" +
@@ -361,10 +359,13 @@
       "#sfc .sfc-pos-bottom{left:12px;right:12px;width:auto;max-width:1100px;margin:0 auto}" +
       "#sfc .sfc-card.sfc-pos-center{top:50%;left:50%;bottom:auto;width:min(480px,calc(100vw - 24px));transform:translate(-50%,-50%);animation:sfc-pop .28s ease-out}" +
       "#sfc .sfc-veil{position:fixed;inset:0;z-index:2147483645;background:rgba(20,16,30,.45);animation:sfc-fade .28s ease-out}" +
-      "#sfc h2{margin:0 0 8px;font-family:" + t.headingFont + ";font-size:19px;line-height:1.25;font-weight:700;color:var(--sfc-text);letter-spacing:0;text-transform:none}" +
+      "#sfc h2{margin:0 0 8px;font-family:inherit;font-size:19px;line-height:1.25;font-weight:700;color:var(--sfc-text);letter-spacing:0;text-transform:none}" +
       "#sfc p{margin:0 0 12px;color:var(--sfc-muted);font-size:14.5px}" +
       "#sfc a{color:var(--sfc-accent);font-weight:600}" +
-      "#sfc .sfc-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 16px;font-size:13.5px}" +
+      "#sfc .sfc-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:14px 0 0;font-size:13px}" +
+      "#sfc .sfc-links a{color:var(--sfc-muted);font-weight:500;text-decoration:underline;text-underline-offset:2px}" +
+      "#sfc .sfc-links a:hover{color:var(--sfc-text)}" +
+      "#sfc .sfc-pos-bottom .sfc-links{justify-content:flex-end}" +
       "#sfc .sfc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
       "#sfc .sfc-btns .sfc-wide{grid-column:1/-1}" +
       "#sfc .sfc-pos-bottom .sfc-btns{grid-template-columns:repeat(3,minmax(0,180px));justify-content:end}" +
@@ -375,7 +376,7 @@
       "#sfc button:focus-visible,#sfc a:focus-visible,#sfc input:focus-visible+.sfc-sw{outline:3px solid var(--sfc-accent);outline-offset:2px}" +
       "#sfc .sfc-gpc{background:rgba(0,0,0,.05);background:color-mix(in srgb,var(--sfc-accent) 10%,transparent);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--sfc-text);margin:0 0 14px}" +
       "#sfc .sfc-cat{border-top:1px solid var(--sfc-border);padding:14px 0}" +
-      "#sfc .sfc-cat:last-of-type{border-bottom:1px solid var(--sfc-border);margin-bottom:16px}" +
+      "#sfc .sfc-cat + .sfc-btns{border-top:1px solid var(--sfc-border);padding-top:16px}" +
       "#sfc .sfc-row{display:flex;align-items:center;justify-content:space-between;gap:14px}" +
       "#sfc .sfc-cat h3{margin:0;font-size:15px;font-weight:700;color:var(--sfc-text);font-family:inherit;letter-spacing:0;text-transform:none}" +
       "#sfc .sfc-cat p{margin:6px 0 0;font-size:13.5px}" +
@@ -438,12 +439,12 @@
     // First layer
     var b = '<section class="sfc-card ' + pos + '" id="sfc-banner" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-t" aria-describedby="sfc-d" hidden>' +
       '<h2 id="sfc-t">' + esc(cfg.text.title) + "</h2>" +
-      '<p id="sfc-d">' + esc(cfg.text.body) + "</p>" + gpcNote() + links() +
+      '<p id="sfc-d">' + esc(cfg.text.body) + "</p>" + gpcNote() +
       '<div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
       '<button type="button" class="sfc-b" data-sfc="accept">' + esc(cfg.text.acceptAll) + "</button>" +
       '<button type="button" class="sfc-b sfc-ghost sfc-wide" data-sfc="customise">' + esc(cfg.text.customise) + "</button>" +
-      "</div>" + madeBy() + "</section>";
+      "</div>" + links() + madeBy() + "</section>";
 
     // Preferences
     var cats = CATS.map(function (k) {
@@ -458,12 +459,12 @@
 
     var p = '<section class="sfc-card ' + pos + '" id="sfc-prefs" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-pt" hidden>' +
       '<div class="sfc-head"><h2 id="sfc-pt">' + esc(cfg.text.prefsTitle) + '</h2><button type="button" class="sfc-x" data-sfc="back" aria-label="' + esc(cfg.text.back) + '">&times;</button></div>' +
-      "<p>" + esc(cfg.text.prefsBody) + "</p>" + gpcNote() + cats + links() +
+      "<p>" + esc(cfg.text.prefsBody) + "</p>" + gpcNote() + cats +
       '<div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
       '<button type="button" class="sfc-b" data-sfc="accept">' + esc(cfg.text.acceptAll) + "</button>" +
       '<button type="button" class="sfc-b sfc-ghost sfc-wide" data-sfc="save">' + esc(cfg.text.save) + "</button>" +
-      '</div><p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</section>";
+      '</div>' + links() + '<p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</section>";
 
     var f = cfg.showFloatingButton
       ? '<button type="button" class="sfc-fab ' + pos + '" data-sfc="open" aria-label="' + esc(cfg.text.floatingLabel) + '" title="' + esc(cfg.text.floatingLabel) + '" hidden>' +
