@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-10T03:01:17.405Z",
+  "updated": "2026-12-10T03:13:31.326Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
@@ -12,7 +12,7 @@
     "position": "bottom-left",
     "backdrop": true,
     "showFloatingButton": true,
-    "madeBy": true,
+    "madeBy": false,
     "theme": {
       "background": "#FFFFFF",
       "text": "#14211A",
