@@ -1,11 +1,11 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-10T03:46:19.883Z",
+  "updated": "2026-12-10T10:03:46.168Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
-    "policyUrl": "/privacy",
+    "policyUrl": "/privacy-policy",
     "cookiePolicyUrl": "",
     "version": "1",
     "lifetimeDays": 180,
@@ -32,8 +32,6 @@
       "save": "Save my choices",
       "prefsTitle": "Cookie preferences",
       "prefsBody": "Choose which optional cookies you're happy for us to use. Strictly necessary cookies are always on.",
-      "policyLink": "Privacy policy",
-      "cookiePolicyLink": "Cookie policy",
       "floatingLabel": "Cookie settings"
     },
     "categories": {
