@@ -20,7 +20,7 @@ A cookie consent banner for Sitefolk client sites. One script, no dependencies.
 - **Global Privacy Control** honoured as an opt-out of marketing, and the banner says so.
 - **Google Consent Mode v2:** all signals denied before Google tags load, updated on choice.
 - **Blocks scripts and embeds** until their category is allowed, including embeds added after the page loads.
-- **Change or withdraw any time** with the corner button or any `#cookie-settings` link. Withdrawing reloads the page.
+- **Change or withdraw any time** with the corner button or any `#cookie-settings` link. The corner button's side (same as the banner, left or right) and its distance from the side and bottom are set per site. If the button is turned off, the site must have a `#cookie-settings` link in the footer on every page. Withdrawing reloads the page.
 - **Proof of consent:** each choice gets a consent ID and is sent to the Sitefolk tracker with the date, choices, page and browser type. No names, emails or IP addresses are stored.
 - **Styles:** corner card (left or right), full-width bottom bar, or centred pop-up with a dimmed page behind it. Colours, corner roundness, button shape and every line of text are set per site. Fonts always follow the site. Policy links sit inside the message ("Read our privacy policy."), so visitors see them before choosing.
 

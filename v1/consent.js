@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.1.5
+ * Sitefolk Consent v1.1.6
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -22,7 +22,7 @@
  *   <script type="text/plain" data-consent="analytics" src="https://example.com/tag.js"></script>
  * Block an embed (YouTube, maps, etc.):
  *   <iframe data-consent="functional" data-src="https://www.youtube-nocookie.com/embed/..."></iframe>
- * Reopen preferences from any link:
+ * Reopen preferences from any link (needed on every page if the corner button is turned off):
  *   <a href="#cookie-settings">Cookie settings</a>   or   <button data-consent-open>Cookie settings</button>
  *
  * JS API: SitefolkConsent.open(), .acceptAll(), .rejectAll(), .get(), .has("analytics"), .reset()
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.1.5";
+  var VERSION = "1.1.6";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -107,6 +107,9 @@
       cookieDomain: "",
       categories: DEFAULT_CATEGORIES,
       showFloatingButton: true,
+      floatingPosition: "auto", // auto (same side as the banner) | bottom-left | bottom-right
+      floatingOffsetX: 16,      // px from the side of the screen
+      floatingOffsetY: 16,      // px from the bottom of the screen
       position: "bottom-left", // bottom-left | bottom-right | bottom (full-width bar) | center (pop-up)
       backdrop: true,          // dim the page behind the centred pop-up
       googleConsentMode: true,
@@ -126,6 +129,9 @@
           if (l.categories && Object.keys(l.categories).length) c.categories = l.categories;
         } else if (k === "policyUrl" || k === "cookiePolicyUrl") {
           if (typeof l[k] === "string") c[k] = l[k].trim();   // empty means "no link"
+        } else if (k === "floatingOffsetX" || k === "floatingOffsetY") {
+          var n = Number(l[k]);
+          if (l[k] !== "" && l[k] !== null && isFinite(n)) c[k] = Math.max(0, Math.min(200, Math.round(n)));
         } else if (k === "showFloatingButton" || k === "googleConsentMode" || k === "madeBy" || k === "backdrop") {
           if (typeof l[k] === "boolean") c[k] = l[k];
         } else {
@@ -405,7 +411,6 @@
       "#sfc .sfc-x{font:inherit;background:none;border:0;cursor:pointer;color:var(--sfc-muted);font-size:22px;line-height:1;padding:4px 6px;border-radius:8px}" +
       "#sfc .sfc-fab{position:fixed;z-index:2147483645;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--sfc-border);background:var(--sfc-bg);color:var(--sfc-accent);box-shadow:0 6px 18px rgba(20,16,30,.16);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .2s}" +
       "#sfc .sfc-fab:hover{transform:scale(1.06) rotate(-8deg)}" +
-      "#sfc .sfc-fab.sfc-pos-bottom-left,#sfc .sfc-fab.sfc-pos-bottom,#sfc .sfc-fab.sfc-pos-center{left:16px}#sfc .sfc-fab.sfc-pos-bottom-right{right:16px}" +
       "#sfc .sfc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
       "@keyframes sfc-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}" +
       "@keyframes sfc-pop{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}" +
@@ -433,6 +438,10 @@
   }
   function gpcNote() { return GPC ? '<p class="sfc-gpc" role="note">' + esc(cfg.text.gpcNotice) + "</p>" : ""; }
   function isCenter() { return cfg.position === "center"; }
+  function fabStyle() {
+    var side = cfg.floatingPosition === "bottom-right" || (cfg.floatingPosition !== "bottom-left" && cfg.position === "bottom-right") ? "right" : "left";
+    return side + ":" + cfg.floatingOffsetX + "px;bottom:" + cfg.floatingOffsetY + "px";
+  }
 
   function build() {
     if (root) return;
@@ -479,7 +488,7 @@
       '</div><p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</section>";
 
     var f = cfg.showFloatingButton
-      ? '<button type="button" class="sfc-fab ' + pos + '" data-sfc="open" aria-label="' + esc(cfg.text.floatingLabel) + '" title="' + esc(cfg.text.floatingLabel) + '" hidden>' +
+      ? '<button type="button" class="sfc-fab" style="' + fabStyle() + '" data-sfc="open" aria-label="' + esc(cfg.text.floatingLabel) + '" title="' + esc(cfg.text.floatingLabel) + '" hidden>' +
         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="13" r="1" fill="currentColor"/><circle cx="9" cy="16" r=".9" fill="currentColor"/></svg></button>'
       : "";
 
