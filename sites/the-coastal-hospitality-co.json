@@ -1,0 +1,52 @@
+{
+  "site": "the-coastal-hospitality-co",
+  "name": "The Coastal Hospitality Co",
+  "updated": "2026-12-11T20:08:19.401Z",
+  "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
+  "config": {
+    "siteName": "The Coastal Hospitality Co",
+    "policyUrl": "",
+    "cookiePolicyUrl": "",
+    "version": "1",
+    "lifetimeDays": 180,
+    "position": "bottom-left",
+    "backdrop": true,
+    "showFloatingButton": true,
+    "floatingPosition": "bottom-left",
+    "floatingOffsetX": 16,
+    "floatingOffsetY": 16,
+    "madeBy": true,
+    "theme": {
+      "background": "#F7F4EE",
+      "text": "#0B2A3C",
+      "muted": "#4A5D6A",
+      "accent": "#0B2A3C",
+      "accentText": "#F7F4EE",
+      "border": "#E8B77A",
+      "radius": "20px",
+      "buttonRadius": "999px"
+    },
+    "text": {
+      "title": "Your privacy, your choice",
+      "body": "We use essential cookies to make this site work. With your permission we'd also like to use analytics cookies to understand how the site is used, so we can improve it. You can change your mind at any time.",
+      "acceptAll": "Accept all",
+      "rejectAll": "Reject all",
+      "customise": "Customise",
+      "save": "Save my choices",
+      "prefsTitle": "Cookie preferences",
+      "prefsBody": "Choose whether you're happy for us to use analytics cookies. Strictly necessary cookies are always on.",
+      "floatingLabel": "Cookie settings"
+    },
+    "categories": {
+      "necessary": {
+        "label": "Strictly necessary",
+        "description": "Needed for the site to work, keep it secure and remember your privacy choices. These can't be switched off.",
+        "required": true
+      },
+      "analytics": {
+        "label": "Analytics",
+        "description": "Help us understand how the site is used so we can improve it. Reports are aggregated."
+      }
+    }
+  }
+}
