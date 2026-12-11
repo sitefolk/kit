@@ -8,7 +8,10 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 |---|---|
 | `v1/consent.js` | Sitefolk Consent banner, version 1.x |
 | `sites/<site-id>.json` | One settings file per site: look, wording, categories, tracker address. Published from the dashboard, do not edit by hand |
-| `sitefolk-logo.png` | Shared Sitefolk wordmark for "Made by Sitefolk" footer credits |
+| `brand/site-by-sitefolk.svg` | The coral Sitefolk logo for client footer credits. One central file: replace it and every site updates |
+| `brand/credit.css` | Styles for the footer credit, including the `match` switch |
+| `test/footer-credit.html` | Test page for the footer credit (noindex) |
+| `sitefolk-logo.png` | Older PNG wordmark, kept so nothing that points at it breaks. Use `brand/` for new work |
 
 ## Sitefolk Consent
 
@@ -116,3 +119,18 @@ Event: `document.addEventListener("sitefolk:consent", e => ...)`. A `sitefolk_co
 ```
 
 On sites using the corner cookie button, give the footer extra bottom padding on phones (about 96px) so the button doesn't cover the credit.
+
+## Footer credit
+
+The Sitefolk logo at the bottom of client websites, linked to sitefolk.com.au. Logo only, coral by default, 100px wide. Screen readers hear "Site by Sitefolk".
+
+Paste into a code block in the site footer (once, not on every page). No script, so it works on any plan:
+
+```html
+<link rel="stylesheet" href="https://kit.sitefolk.com.au/brand/credit.css">
+<a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a>
+```
+
+For a red, coral or pink footer, use `class="sitefolk-credit match"`: the logo then takes the footer's text colour. Browsers that can't do this show the coral logo.
+
+To change the logo everywhere, replace `brand/site-by-sitefolk.svg` (keep the same name and an 850 by 200 shape). Sites pick it up within about 10 minutes, or when their visitors' browsers refresh it. Ask the client first if they would rather not have the credit.

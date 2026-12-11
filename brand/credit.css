@@ -1,0 +1,14 @@
+/* Sitefolk footer credit: kit.sitefolk.com.au/brand/credit.css
+   One central file so every client footer updates together.
+   Default: the coral Sitefolk logo, 100px wide, linked to sitefolk.com.au.
+   Add the class "match" to make the logo follow the footer's text colour
+   (for footers that are red, coral or pink). */
+.sitefolk-credit{display:inline-block;line-height:0;margin:6px;vertical-align:middle;text-decoration:none;border:0;transition:opacity .2s ease}
+.sitefolk-credit img{display:block;width:100px;height:auto;border:0}
+.sitefolk-credit:hover{opacity:.8}
+.sitefolk-credit:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@supports ((mask-image:url("x")) or (-webkit-mask-image:url("x"))){
+  .sitefolk-credit.match{color:inherit!important;background-color:currentColor;-webkit-mask:url("https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg") center/contain no-repeat;mask:url("https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg") center/contain no-repeat}
+  .sitefolk-credit.match img{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.sitefolk-credit{transition:none}}

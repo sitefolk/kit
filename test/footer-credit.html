@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Footer credit test | Sitefolk kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand/credit.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F4EE;color:#14211A;font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1200px;margin:0 auto;padding:48px 24px 64px}
+h1{font-size:36px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic}
+p.lead{margin:0 0 32px;color:#4A564E;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tile{border-radius:12px;overflow:hidden;border:1px solid #E3DED3;background:#fff}
+.tile h2{font-size:15px;font-weight:600;margin:0;padding:14px 18px;border-bottom:1px solid #E3DED3;background:#fff}
+.tile h2 span{font-weight:400;color:#4A564E}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:40px 28px;font-size:13px}
+.light{background:#FFFFFF;color:#4A564E}
+.dark{background:#1B1B1B;color:#D2D7D3}
+.green{background:#2F4A3A;color:#E9EFE9}
+.coral{background:#FB5B5C;color:#FFFFFF}
+h3{font-size:20px;font-weight:600;margin:40px 0 8px}
+pre{background:#14211A;color:#F7F4EE;border-radius:12px;padding:18px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.6;margin:0 0 12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Footer <em>credit</em> test</h1>
+<p class="lead">The Sitefolk logo as it shows in a client footer. It loads from one central file, so a logo change updates every site. Coral by default; the coral footer uses the <code>match</code> switch.</p>
+
+<div class="grid">
+  <div class="tile"><h2>Light footer <span>(default)</span></h2>
+    <div class="foot light"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Dark footer <span>(default)</span></h2>
+    <div class="foot dark"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Green footer <span>(default)</span></h2>
+    <div class="foot green"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Coral footer <span>(match switch)</span></h2>
+    <div class="foot coral"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit match" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+</div>
+
+<h3>Snippet (default)</h3>
+<pre><code>&lt;link rel="stylesheet" href="https://kit.sitefolk.com.au/brand/credit.css"&gt;
+&lt;a class="sitefolk-credit" href="https://sitefolk.com.au"&gt;&lt;img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"&gt;&lt;/a&gt;</code></pre>
+<p>For a red, coral or pink footer, change <code>class="sitefolk-credit"</code> to <code>class="sitefolk-credit match"</code>.</p>
+</main>
+</body>
+</html>
