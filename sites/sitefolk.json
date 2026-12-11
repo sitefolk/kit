@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-10T10:03:55.602Z",
+  "updated": "2026-12-11T19:09:50.702Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
@@ -52,6 +52,9 @@
         "label": "Marketing",
         "description": "Used by advertising partners to measure campaigns and show relevant ads. Turning this off also opts you out of the sale or sharing of personal information for advertising."
       }
-    }
+    },
+    "floatingPosition": "bottom-left",
+    "floatingOffsetX": 16,
+    "floatingOffsetY": 16
   }
 }
