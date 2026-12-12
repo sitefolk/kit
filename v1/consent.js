@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.2.1
+ * Sitefolk Consent v1.3.0
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.2.1";
+  var VERSION = "1.3.0";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -74,7 +74,6 @@
   };
   var DEFAULT_TEXT = {
     title: "Your privacy, your choice",
-    body: "We use essential cookies to make this site work. With your permission we'd also like to use optional cookies for analytics, embedded content and marketing. You can change your mind at any time.",
     bodyShort: "We use cookies to run this site, plus optional ones if you say OK.",
     acceptAll: "Accept all",
     rejectAll: "Reject all",
@@ -386,12 +385,9 @@
       "#sfc .sfc-btns .sfc-wide{grid-column:1/-1}" +
       "#sfc .sfc-pos-bottom .sfc-btns{grid-template-columns:repeat(3,minmax(0,180px));justify-content:end}" +
       "#sfc .sfc-pos-bottom .sfc-btns .sfc-wide{grid-column:auto}" +
-      "#sfc .sfc-short{display:none}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left .sfc-btns,#sfc #sfc-banner.sfc-pos-bottom-right .sfc-btns{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left .sfc-wide,#sfc #sfc-banner.sfc-pos-bottom-right .sfc-wide{grid-column:auto}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left button.sfc-b,#sfc #sfc-banner.sfc-pos-bottom-right button.sfc-b{padding:0 10px}" +
-      "#sfc #sfc-banner.sfc-pos-bottom-left .sfc-long,#sfc #sfc-banner.sfc-pos-bottom-right .sfc-long{display:none}" +
-      "#sfc #sfc-banner.sfc-pos-bottom-left .sfc-short,#sfc #sfc-banner.sfc-pos-bottom-right .sfc-short{display:inline}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left #sfc-d,#sfc #sfc-banner.sfc-pos-bottom-right #sfc-d{margin-bottom:14px}" +
       "#sfc button.sfc-b{font:inherit;font-weight:700;font-size:14.5px;min-height:46px;padding:0 16px;border-radius:var(--sfc-btn-radius);cursor:pointer;border:2px solid var(--sfc-accent);background:var(--sfc-accent);color:var(--sfc-accent-text);transition:transform .15s ease,filter .15s ease;letter-spacing:0;text-transform:none;line-height:1.2}" +
       "#sfc button.sfc-b:hover{filter:brightness(1.07);transform:translateY(-1px)}" +
@@ -431,7 +427,6 @@
       "#sfc #sfc-banner:not(.sfc-pos-center) h2{font-size:16px;margin:0 0 4px}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) p{font-size:13.5px;line-height:1.4}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) #sfc-d{margin-bottom:10px}" +
-      "#sfc #sfc-banner:not(.sfc-pos-center) .sfc-long{display:none}#sfc #sfc-banner:not(.sfc-pos-center) .sfc-short{display:inline}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) .sfc-btns{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) .sfc-wide{grid-column:auto}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) button.sfc-b{min-height:44px;padding:0 6px;font-size:13.5px}" +
@@ -482,7 +477,7 @@
     // First layer
     var b = '<section class="sfc-card ' + pos + '" id="sfc-banner" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-t" aria-describedby="sfc-d" hidden>' +
       '<h2 id="sfc-t">' + esc(cfg.text.title) + "</h2>" +
-      '<p id="sfc-d"><span class="sfc-long">' + esc(cfg.text.body) + '</span><span class="sfc-short">' + esc(cfg.text.bodyShort) + "</span>" + links() + "</p>" + gpcNote() +
+      '<p id="sfc-d">' + esc(cfg.text.bodyShort || DEFAULT_TEXT.bodyShort) + links() + "</p>" + gpcNote() +
       '<div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
       '<button type="button" class="sfc-b" data-sfc="accept">' + esc(cfg.text.acceptAll) + "</button>" +
