@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.2.0
+ * Sitefolk Consent v1.2.1
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.2.0";
+  var VERSION = "1.2.1";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -117,7 +117,7 @@
       gcmWaitForUpdate: 500,
       logEndpoint: "",
       madeBy: true,
-      madeByUrl: "https://sitefolk.com.au",
+      madeByUrl: "https://sitefolk.com.au/cookie-consent",
       theme: Object.assign({}, DEFAULT_THEME),
       text: Object.assign({}, DEFAULT_TEXT)
     };
@@ -442,7 +442,12 @@
 
   function madeBy() {
     if (!cfg.madeBy) return "";
-    return '<a class="sfc-made" href="' + esc(cfg.madeByUrl) + '" target="_blank" rel="noopener">' + esc(cfg.text.madeBy) +
+    var u = String(cfg.madeByUrl || "");
+    // Tag Sitefolk links so the website's analytics shows which site the visitor came from
+    if (/^https:\/\/(www\.)?sitefolk\.com\.au(\/|$)/.test(u) && u.indexOf("?") < 0) {
+      u += "?utm_source=cookie-banner&utm_medium=referral&utm_content=" + encodeURIComponent(SITE);
+    }
+    return '<a class="sfc-made" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(cfg.text.madeBy) +
       ' <img src="' + LOGO + '" alt="Sitefolk" width="62" height="15"></a>';
   }
   // Policy links sit inside the message, so visitors see them before they choose
