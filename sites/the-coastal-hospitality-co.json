@@ -1,11 +1,11 @@
 {
   "site": "the-coastal-hospitality-co",
   "name": "The Coastal Hospitality Co",
-  "updated": "2026-12-11T20:08:19.401Z",
+  "updated": "2026-12-12T07:02:31.083Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "The Coastal Hospitality Co",
-    "policyUrl": "",
+    "policyUrl": "/privacy-policy",
     "cookiePolicyUrl": "",
     "version": "1",
     "lifetimeDays": 180,
