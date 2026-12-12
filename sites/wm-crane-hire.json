@@ -1,0 +1,60 @@
+{
+  "site": "wm-crane-hire",
+  "name": "WM Crane Hire",
+  "updated": "2026-12-12T08:43:38.575Z",
+  "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
+  "config": {
+    "siteName": "WM Crane Hire",
+    "policyUrl": "/privacy",
+    "cookiePolicyUrl": "",
+    "version": "1",
+    "lifetimeDays": 180,
+    "position": "bottom-left",
+    "backdrop": true,
+    "showFloatingButton": false,
+    "floatingPosition": "auto",
+    "floatingOffsetX": 16,
+    "floatingOffsetY": 16,
+    "madeBy": true,
+    "text": {
+      "title": "Your privacy, your choice",
+      "bodyShort": "We use cookies to run this site, plus optional ones if you say OK.",
+      "acceptAll": "Accept all",
+      "rejectAll": "Reject all",
+      "customise": "Customise",
+      "save": "Save my choices",
+      "prefsTitle": "Cookie preferences",
+      "prefsBody": "Choose which optional cookies you're happy for us to use. Strictly necessary cookies are always on.",
+      "floatingLabel": "Cookie settings"
+    },
+    "categories": {
+      "necessary": {
+        "label": "Strictly necessary",
+        "description": "Needed for the site to work, keep it secure and remember your privacy choices. These can't be switched off.",
+        "required": true
+      },
+      "functional": {
+        "label": "Functional",
+        "description": "Remember preferences and load embedded content such as videos and maps."
+      },
+      "analytics": {
+        "label": "Analytics",
+        "description": "Help us understand how the site is used so we can improve it. Reports are aggregated."
+      },
+      "marketing": {
+        "label": "Marketing",
+        "description": "Used by advertising partners to measure campaigns and show relevant ads. Turning this off also opts you out of the sale or sharing of personal information for advertising."
+      }
+    },
+    "theme": {
+      "background": "#141518",
+      "text": "#F4F3EF",
+      "muted": "#CFD0D4",
+      "accent": "#FFC20E",
+      "accentText": "#0B0B0C",
+      "border": "#2C2D33",
+      "radius": "0px",
+      "buttonRadius": "0px"
+    }
+  }
+}
