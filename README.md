@@ -7,10 +7,12 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 | Path | What it is |
 |---|---|
 | `v1/consent.js` | Sitefolk Consent banner, version 1.x |
+| `v1/year.js` | Keeps the footer copyright year current. Install: `<script src="https://kit.sitefolk.com.au/v1/year.js" defer></script>` in Code Injection Footer |
 | `sites/<site-id>.json` | One settings file per site: look, wording, categories, tracker address. Published from the dashboard, do not edit by hand |
 | `brand/site-by-sitefolk.svg` | The coral Sitefolk logo for client footer credits. One central file: replace it and every site updates |
 | `brand/credit.css` | Styles for the footer credit, including the `match` switch |
 | `test/footer-credit.html` | Test page for the footer credit (noindex) |
+| `test/year.html` | Test page for the copyright year (noindex) |
 | `sitefolk-logo.png` | Older PNG wordmark, kept so nothing that points at it breaks. Use `brand/` for new work |
 
 ## Sitefolk Consent
