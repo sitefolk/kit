@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/brand/credit.css">
+<script src="/v1/credit.js" defer></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F7F4EE;color:#14211A;font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
@@ -24,6 +25,10 @@ p.lead{margin:0 0 32px;color:#4A564E;max-width:640px}
 .dark{background:#1B1B1B;color:#D2D7D3}
 .green{background:#2F4A3A;color:#E9EFE9}
 .coral{background:#FB5B5C;color:#FFFFFF}
+.pink{background:#FED6D6;color:#14211A}
+.red{background:#C62828;color:#FFFFFF}
+.cream{background:#FFF8F1;color:#4A564E}
+.sage{background:#E6E9DD;color:#14211A}
 h3{font-size:20px;font-weight:600;margin:40px 0 8px}
 pre{background:#14211A;color:#F7F4EE;border-radius:12px;padding:18px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.6;margin:0 0 12px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -33,27 +38,40 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <body>
 <main>
 <h1>Footer <em>credit</em> test</h1>
-<p class="lead">The Sitefolk logo as it shows in a client footer. It loads from one central file, so a logo change updates every site. Coral by default; the coral footer uses the <code>match</code> switch.</p>
+<p class="lead">The Sitefolk logo as it shows in a client footer. It loads from one central file, so a logo change updates every site. It picks its own version: coral on light and dark footers, ink on coral, pink or red footers.</p>
 
 <div class="grid">
-  <div class="tile"><h2>Light footer <span>(default)</span></h2>
+  <div class="tile"><h2>Light footer <span>(coral)</span></h2>
     <div class="foot light"><span>&copy; 2026 Client Business</span>
       <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
-  <div class="tile"><h2>Dark footer <span>(default)</span></h2>
+  <div class="tile"><h2>Dark footer <span>(coral)</span></h2>
     <div class="foot dark"><span>&copy; 2026 Client Business</span>
       <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
-  <div class="tile"><h2>Green footer <span>(default)</span></h2>
+  <div class="tile"><h2>Green footer <span>(coral)</span></h2>
     <div class="foot green"><span>&copy; 2026 Client Business</span>
       <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
-  <div class="tile"><h2>Coral footer <span>(match switch)</span></h2>
+  <div class="tile"><h2>Coral footer <span>(ink)</span></h2>
     <div class="foot coral"><span>&copy; 2026 Client Business</span>
-      <a class="sitefolk-credit match" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Pink footer <span>(ink)</span></h2>
+    <div class="foot pink"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Red footer <span>(ink)</span></h2>
+    <div class="foot red"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Cream footer <span>(coral)</span></h2>
+    <div class="foot cream"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
+  <div class="tile"><h2>Sage footer <span>(coral)</span></h2>
+    <div class="foot sage"><span>&copy; 2026 Client Business</span>
+      <a class="sitefolk-credit" href="https://sitefolk.com.au"><img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"></a></div></div>
 </div>
 
-<h3>Snippet (default)</h3>
+<h3>Snippet</h3>
 <pre><code>&lt;link rel="stylesheet" href="https://kit.sitefolk.com.au/brand/credit.css"&gt;
-&lt;a class="sitefolk-credit" href="https://sitefolk.com.au"&gt;&lt;img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"&gt;&lt;/a&gt;</code></pre>
-<p>For a red, coral or pink footer, change <code>class="sitefolk-credit"</code> to <code>class="sitefolk-credit match"</code>.</p>
+&lt;a class="sitefolk-credit" href="https://sitefolk.com.au"&gt;&lt;img src="https://kit.sitefolk.com.au/brand/site-by-sitefolk.svg" alt="Site by Sitefolk" width="100" height="24"&gt;&lt;/a&gt;
+&lt;script src="https://kit.sitefolk.com.au/v1/credit.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>Nothing to choose: the script reads the footer colour. The older <code>match</code> class still works on sites that have it.</p>
 </main>
 </body>
 </html>
