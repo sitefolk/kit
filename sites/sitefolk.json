@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-11T19:09:50.702Z",
+  "updated": "2026-12-14T08:41:34.959Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
@@ -40,17 +40,9 @@
         "description": "Needed for the site to work, keep it secure and remember your privacy choices. These can't be switched off.",
         "required": true
       },
-      "functional": {
-        "label": "Functional",
-        "description": "Remember preferences and load embedded content such as videos and maps."
-      },
       "analytics": {
         "label": "Analytics",
         "description": "Help us understand how the site is used so we can improve it. Reports are aggregated."
-      },
-      "marketing": {
-        "label": "Marketing",
-        "description": "Used by advertising partners to measure campaigns and show relevant ads. Turning this off also opts you out of the sale or sharing of personal information for advertising."
       }
     },
     "floatingPosition": "bottom-left",
