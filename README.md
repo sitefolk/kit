@@ -11,6 +11,7 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 | `sites/<site-id>.json` | One settings file per site: look, wording, categories, tracker address. Published from the dashboard, do not edit by hand |
 | `brand/site-by-sitefolk.svg` | The coral Sitefolk logo for client footer credits. One central file: replace it and every site updates |
 | `brand/credit.css` | Styles for the footer credit, including the `match` switch |
+| `index.html` | The kit's front page: lists the tools and links to each test page (noindex). Replaces the old redirect to the Sitefolk lock page |
 | `test/footer-credit.html` | Test page for the footer credit (noindex) |
 | `test/year.html` | Test page for the copyright year (noindex) |
 | `sitefolk-logo.png` | Older PNG wordmark, kept so nothing that points at it breaks. Use `brand/` for new work |
