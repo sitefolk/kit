@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.3.0
+ * Sitefolk Consent v1.3.1
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.3.0";
+  var VERSION = "1.3.1";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -395,7 +395,10 @@
       "#sfc button:focus-visible,#sfc a:focus-visible,#sfc input:focus-visible+.sfc-sw{outline:3px solid var(--sfc-accent);outline-offset:2px}" +
       "#sfc .sfc-gpc{background:rgba(0,0,0,.05);background:color-mix(in srgb,var(--sfc-accent) 10%,transparent);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--sfc-text);margin:0 0 14px}" +
       "#sfc .sfc-cat{border-top:1px solid var(--sfc-border);padding:14px 0}" +
-      "#sfc .sfc-cat + .sfc-btns{border-top:1px solid var(--sfc-border);padding-top:16px}" +
+      "#sfc #sfc-prefs{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}" +
+      "#sfc .sfc-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -22px;padding:0 22px 8px}" +
+      "#sfc .sfc-foot{flex:none;border-top:1px solid var(--sfc-border);padding-top:16px}" +
+      "html.sfc-lock,html.sfc-lock body{overflow:hidden!important;overscroll-behavior:none}" +
       "#sfc .sfc-row{display:flex;align-items:center;justify-content:space-between;gap:14px}" +
       "#sfc .sfc-cat h3{margin:0;font-size:15px;font-weight:700;color:var(--sfc-text);font-family:inherit;letter-spacing:0;text-transform:none}" +
       "#sfc .sfc-cat p{margin:6px 0 0;font-size:13.5px}" +
@@ -422,7 +425,7 @@
       "@keyframes sfc-fade{from{opacity:0}to{opacity:1}}" +
       "@media (max-width:520px){#sfc .sfc-card{left:8px!important;right:8px!important;width:auto;bottom:8px;padding:18px}" +
       "#sfc .sfc-card.sfc-pos-center{bottom:auto;transform:translateY(-50%);animation:sfc-pop-m .28s ease-out}" +
-      "#sfc .sfc-made{margin:14px -18px -6px}#sfc .sfc-pos-bottom .sfc-btns{grid-template-columns:1fr 1fr}#sfc .sfc-pos-bottom .sfc-btns .sfc-wide{grid-column:1/-1}" +
+      "#sfc #sfc-prefs{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}#sfc .sfc-scroll{margin:0 -18px;padding:0 18px 8px}#sfc .sfc-made{margin:14px -18px -6px}#sfc .sfc-pos-bottom .sfc-btns{grid-template-columns:1fr 1fr}#sfc .sfc-pos-bottom .sfc-btns .sfc-wide{grid-column:1/-1}" +
       "#sfc #sfc-banner:not(.sfc-pos-center){padding:14px 14px 8px}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) h2{font-size:16px;margin:0 0 4px}" +
       "#sfc #sfc-banner:not(.sfc-pos-center) p{font-size:13.5px;line-height:1.4}" +
@@ -497,12 +500,13 @@
 
     var p = '<section class="sfc-card ' + pos + '" id="sfc-prefs" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-pt" hidden>' +
       '<div class="sfc-head"><h2 id="sfc-pt">' + esc(cfg.text.prefsTitle) + '</h2><button type="button" class="sfc-x" data-sfc="back" aria-label="' + esc(cfg.text.back) + '">&times;</button></div>' +
-      "<p>" + esc(cfg.text.prefsBody) + links() + "</p>" + gpcNote() + cats +
-      '<div class="sfc-btns">' +
+      '<div class="sfc-scroll"><p>' + esc(cfg.text.prefsBody) + links() + "</p>" + gpcNote() + cats +
+      '<p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</div>" +
+      '<div class="sfc-foot"><div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
       '<button type="button" class="sfc-b" data-sfc="accept">' + esc(cfg.text.acceptAll) + "</button>" +
       '<button type="button" class="sfc-b sfc-ghost sfc-wide" data-sfc="save">' + esc(cfg.text.save) + "</button>" +
-      '</div><p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</section>";
+      "</div></div></section>";
 
     var f = cfg.showFloatingButton
       ? '<button type="button" class="sfc-fab" style="' + fabStyle() + '" data-sfc="open" aria-label="' + esc(cfg.text.floatingLabel) + '" title="' + esc(cfg.text.floatingLabel) + '" hidden>' +
@@ -537,6 +541,7 @@
   function teardown() {
     if (root && root.parentNode) root.parentNode.removeChild(root);
     if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
+    lock(false);
     root = styleEl = banner = prefs = fab = veil = null;
   }
 
@@ -548,6 +553,7 @@
   function showBanner() {
     build();
     prefs.hidden = true; banner.hidden = false;
+    lock(false);
     if (veil) veil.hidden = false;
     if (fab) fab.hidden = true;
     focusFirst(banner);
@@ -563,13 +569,21 @@
     var idEl = prefs.querySelector("#sfc-id");
     idEl.textContent = record ? cfg.text.consentId + ": " + record.id + " · " + new Date(record.ts).toLocaleString() : "";
     banner.hidden = true; prefs.hidden = false;
+    lock(true);
+    var sc = prefs.querySelector(".sfc-scroll"); if (sc) sc.scrollTop = 0;
     if (veil) veil.hidden = false;
     if (fab) fab.hidden = true;
     focusFirst(prefs);
   }
+  // Stop the page behind scrolling while the settings panel is open (iPhone Safari)
+  function lock(on) {
+    if (PREVIEW) return;
+    document.documentElement.classList[on ? "add" : "remove"]("sfc-lock");
+  }
   function hideAll() {
     if (!root) return;
     banner.hidden = true; prefs.hidden = true;
+    lock(false);
     if (veil) veil.hidden = true;
     if (fab) fab.hidden = PREVIEW ? false : !record;
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} lastFocus = null; }
