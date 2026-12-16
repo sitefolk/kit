@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.3.1
+ * Sitefolk Consent v1.3.2
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.3.1";
+  var VERSION = "1.3.2";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -95,6 +95,15 @@
 
   var cfg, CATS, OPTIONAL, LOG_URL = "";
 
+  // Policy links: allow https://, http://, a path on the same site (/privacy) or a relative page. Anything else (javascript:, data:) becomes no link.
+  function safeLink(u) {
+    u = String(u).trim();
+    if (!u || u.indexOf("\\") > -1) return "";
+    if (/^https?:\/\//i.test(u)) return u;
+    if (/^\/(?!\/)/.test(u)) return u;
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(u) || u.indexOf("//") === 0 || u.indexOf("\\") > -1) return "";
+    return u;
+  }
   function pick(a, b) { return (b !== undefined && b !== null && b !== "") ? b : a; }
   function resolve(layers) {
     var c = {
@@ -128,7 +137,7 @@
         } else if (k === "categories") {
           if (l.categories && Object.keys(l.categories).length) c.categories = l.categories;
         } else if (k === "policyUrl" || k === "cookiePolicyUrl") {
-          if (typeof l[k] === "string") c[k] = l[k].trim();   // empty means "no link"
+          if (typeof l[k] === "string") c[k] = safeLink(l[k]);   // empty means "no link"; only http, https and same-site addresses are kept
         } else if (k === "floatingOffsetX" || k === "floatingOffsetY") {
           var n = Number(l[k]);
           if (l[k] !== "" && l[k] !== null && isFinite(n)) c[k] = Math.max(0, Math.min(200, Math.round(n)));
