@@ -1,7 +1,7 @@
 {
   "site": "wm-crane-hire",
   "name": "WM Crane Hire",
-  "updated": "2026-12-14T08:41:22.002Z",
+  "updated": "2026-12-17T05:54:46.695Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "WM Crane Hire",
@@ -15,7 +15,7 @@
     "floatingPosition": "auto",
     "floatingOffsetX": 16,
     "floatingOffsetY": 16,
-    "madeBy": true,
+    "madeBy": false,
     "text": {
       "title": "Your privacy, your choice",
       "bodyShort": "We use cookies to run this site, plus optional ones if you say OK.",
