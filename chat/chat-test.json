@@ -1,0 +1,61 @@
+{
+  "site": "chat-test",
+  "name": "Chatbox test",
+  "updated": "2026-12-18T21:11:12.804Z",
+  "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
+  "v": 1,
+  "enabled": true,
+  "credit": true,
+  "logo": "",
+  "greeting": "Test chat. Tap a button or leave a message.",
+  "position": "right",
+  "offsetX": 16,
+  "offsetY": 16,
+  "color": "#FB5B5C",
+  "header": "#14261C",
+  "label": "icon",
+  "bubbleText": "Chat",
+  "privacyUrl": "https://www.sitefolk.com.au/privacy-policy",
+  "buttons": [
+    {
+      "id": "b1",
+      "label": "Test question",
+      "answer": "This is a test answer."
+    }
+  ],
+  "handoffs": {
+    "call": {
+      "on": false,
+      "number": ""
+    },
+    "email": {
+      "on": false,
+      "address": ""
+    },
+    "form": {
+      "on": false,
+      "url": ""
+    },
+    "message": {
+      "on": true,
+      "thanks": "Thanks. We got your message and will be in touch."
+    }
+  },
+  "hours": {
+    "on": false,
+    "tz": "Australia/Sydney",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "08:00",
+    "to": "18:00",
+    "text": "",
+    "openText": "We're in now",
+    "closedText": "We're out right now",
+    "afterText": ""
+  }
+}
