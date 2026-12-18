@@ -91,7 +91,7 @@
     return [
       ":host{all:initial}",
       "*{box-sizing:border-box}",
-      ".w{position:fixed;z-index:2147483000;font-family:inherit;color:#14211A;font-size:15px;line-height:1.5;" + (bar ? "left:50%;transform:translateX(-50%);bottom:" + oy + "px" : side + ":" + ox + "px;bottom:" + oy + "px") + "}",
+      ".w{position:fixed;z-index:2147483000;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;color:#14211A;font-size:15px;line-height:1.5;" + (bar ? "left:50%;transform:translateX(-50%);bottom:" + oy + "px" : side + ":" + ox + "px;bottom:" + oy + "px") + "}",
       "button,a{font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}",
       ":focus-visible{outline:3px solid #FB5B5C;outline-offset:3px}",
       ".bub{height:56px;min-width:56px;border-radius:999px;border:0;background:" + a + ";color:#111512;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 " + (cfg.label === "chat" || bar ? "22px" : "0") + ";box-shadow:0 18px 40px rgba(10,16,13,.12)}",
