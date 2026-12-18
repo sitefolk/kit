@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.4.0
+ * Sitefolk Chatbox v1.5.0
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -86,7 +86,10 @@
 
   /* ---------- styles ---------- */
   function css() {
-    var a = color(cfg.color, "#FB5B5C"), dark = color(cfg.header, "#14261C");
+    var a = color(cfg.color, "#FB5B5C"), dark = color(cfg.header, "#14261C"), ban = color(cfg.banner, "#F4F1EA");
+    // Readable text on the banner: ink on light colours, off-white on dark ones.
+    var bl = (function (x) { var n = parseInt(x.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000; })(ban);
+    var banText = bl > 150 ? "#14211A" : "#F4F1EA", banMuted = bl > 150 ? "#4A564E" : "#C9D3C4";
     // Same as the cookie banner: use the website's own font.
     var pf = "";
     try { pf = getComputedStyle(document.body).fontFamily.replace(/[;{}<>]/g, ""); } catch (e) {}
@@ -104,14 +107,15 @@
       ".bub:hover{transform:" + (cfg.label === "chat" || bar ? "translateY(-1px)" : "scale(1.06) rotate(-8deg)") + "}",   // same size, shadow and hover as the cookie button
       ".pan{position:absolute;" + (bar ? "left:50%;transform:translateX(-50%);bottom:64px;" : side + ":" + (12 - ox) + "px;bottom:" + (12 - oy) + "px;") + "width:380px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid #D0D4C5;border-radius:24px;box-shadow:0 18px 50px rgba(20,16,30,.18),0 2px 6px rgba(20,16,30,.08);overflow:hidden}",
       ".open .pan{display:flex}" + (bar ? "" : ".open .bub{visibility:hidden}"),
-      ".hd{background:#fff;color:#14211A;padding:22px 22px 8px;display:flex;align-items:center;gap:12px}",
+      ".hd{background:" + ban + ";color:" + banText + ";padding:18px 22px;border-bottom:1px solid #D0D4C5;display:flex;align-items:center;gap:12px}",
       ".hd .lg{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid #D0D4C5;object-fit:contain;padding:3px;flex:none}",
-      ".hd .t{flex:1;min-width:0}.hd b{display:block;font-size:19px;line-height:1.25;font-weight:700}.hd span{display:block;font-size:14px;color:#4A564E}",
-      ".x{width:36px;height:36px;border-radius:8px;border:0;background:transparent;color:#4A564E;display:flex;align-items:center;justify-content:center;padding:0;flex:none;align-self:flex-start;margin:-4px -8px 0 0}.x:hover{color:#14211A}",
-      ".bd{padding:12px 22px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1;min-height:80px}",
+      ".hd .t{flex:1;min-width:0}.hd b{display:block;font-size:19px;line-height:1.25;font-weight:700}.hd span{display:block;font-size:14px;color:" + banMuted + "}",
+      ".x{width:36px;height:36px;border-radius:8px;border:0;background:transparent;color:" + banMuted + ";display:flex;align-items:center;justify-content:center;padding:0;flex:none;margin:0 -8px 0 0}.x:hover{color:" + banText + "}",
+      ".bd{padding:16px 22px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1;min-height:80px}",
       ".m{max-width:86%;padding:10px 14px;border-radius:16px;background:#E6E9DD;align-self:flex-start;white-space:pre-line}",
       ".m.me{align-self:flex-end;background:" + dark + ";color:#F4F1EA}",
-      ".ac{padding:0 22px 18px;display:flex;flex-direction:column;gap:8px}",
+      ".ac{border-top:1px solid #D0D4C5;padding:14px 22px 18px;display:flex;flex-direction:column;gap:8px}",
+      ".ac:empty{display:none}",
       ".qs{display:flex;flex-wrap:wrap;gap:8px;max-height:140px;overflow:auto;padding:2px;margin:-2px}",
       ".q{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #D0D4C5;background:#fff;color:#14211A;font-weight:700;font-size:14px}",
       ".q:hover{border-color:#14211A}",
@@ -136,7 +140,7 @@
       ".hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}",
       ".help{font-size:14px;color:#4A564E}",
       ".err{font-size:14px;color:#14211A;border-bottom:2px solid #FB5B5C;padding-bottom:2px}",
-      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:" + Math.min(oy, 24) + "px}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px 14px 6px}.bd{padding:10px 14px 12px}.ac{padding:0 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs{max-height:104px}.open .bub{display:none}input{min-height:44px;height:44px}}",
+      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:" + Math.min(oy, 24) + "px}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px}.bd{padding:12px 14px}.ac{padding:12px 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs{max-height:104px}.open .bub{display:none}input{min-height:44px;height:44px}}",
       "@media (prefers-reduced-motion:no-preference){.open .pan{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}"
     ].join("");
   }
