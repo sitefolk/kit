@@ -18,6 +18,7 @@
   var SITE = String((me && me.getAttribute("data-site")) || "").toLowerCase().replace(/[^a-z0-9.-]/g, "");
   if (!SITE) return;
   var CACHE_KEY = "sf-chat-" + SITE;
+  var LOGO = "data:image/png;base64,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";
   var cfg = null, root, shadow, panel, bubble, bodyEl, actionsEl, headSub;
   var isOpen = false, queue = [], openedAt = 0, view = "home", lastFocus = null, preview = false;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -116,6 +117,7 @@
       ".main:hover{background:#FC7273}",
       ".sec{min-height:40px;border-radius:999px;background:#fff;color:#14211A;border:1.5px solid #D0D4C5;display:flex;align-items:center;justify-content:center}",
       ".ft{border-top:1.5px solid #D0D4C5;padding:8px 20px;font-size:13px;color:#4A564E;display:flex;justify-content:space-between;gap:8px}",
+      ".ft .cr{display:inline-flex;align-items:center;gap:6px;color:#4A564E;font-size:13px;font-weight:400;text-decoration:none}.ft .cr img{display:block;height:15px;width:auto}.ft .pp{margin-left:auto}.ft[hidden]{display:none}",
       ".ft a{color:#14211A;text-decoration:underline;text-decoration-color:#FB5B5C;text-underline-offset:3px;font-weight:400;font-size:13px}",
       "label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}",
       "input,textarea{width:100%;border:1.5px solid #D0D4C5;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:#14211A;background:#fff}",
@@ -140,9 +142,15 @@
     headSub = h("span", {});
     var close = h("button", { class: "x", "aria-label": "Close chat", type: "button", onclick: closePanel }, [svg(ICON.close)]);
     var head = h("div", { class: "hd" }, [h("div", { class: "t" }, [h("b", { text: str(cfg.name, 60) || "Chat" }), headSub]), close]);
-    var foot = h("div", { class: "ft" }, [h("span", { text: "Chat by Sitefolk" })]);
+    var foot = h("div", { class: "ft" }, []);
+    if (cfg.credit !== false) {
+      var cr = h("a", { class: "cr", href: "https://www.sitefolk.com.au/?utm_source=website-chat&utm_medium=chat-widget&utm_content=" + encodeURIComponent(SITE), target: "_blank", rel: "noopener", "aria-label": "Chat by Sitefolk" }, [h("span", { text: "Chat by" })]);
+      var lg = document.createElement("img"); lg.src = LOGO; lg.alt = ""; lg.width = 62; lg.height = 15; cr.appendChild(lg);
+      foot.appendChild(cr);
+    }
     var pu = safeUrl(cfg.privacyUrl);
-    if (pu) foot.appendChild(h("a", { href: pu, text: "Privacy policy" }));
+    if (pu) foot.appendChild(h("a", { class: "pp", href: pu, text: "Privacy policy" }));
+    if (!foot.firstChild) foot.hidden = true;
     panel = h("div", { class: "pan", role: "dialog", "aria-label": (str(cfg.name, 60) || "Site") + " chat" }, [head, bodyEl, actionsEl, foot]);
     bubble = h("button", { class: "bub", type: "button", "aria-label": "Open chat", "aria-expanded": "false", onclick: togglePanel }, [svg(ICON.chat, 26)]);
     if (cfg.label === "chat" || cfg.position === "bar") bubble.appendChild(document.createTextNode(str(cfg.bubbleText, 14) || "Chat"));
