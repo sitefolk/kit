@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.2.0
+ * Sitefolk Chatbox v1.2.1
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -264,6 +264,7 @@
     if (!isOpen) return;
     isOpen = false; root.__wrap.classList.remove("open"); bubble.setAttribute("aria-expanded", "false");
     flush(); try { bubble.focus(); } catch (e) {}
+    if (pending) { var p = pending; pending = null; restart(p); }
   }
   function togglePanel() { isOpen ? closePanel() : openPanel(); }
   // Any link to #chat or element with data-chat-open opens the panel
@@ -279,16 +280,25 @@
     var go = function () { build(); if (preview) openPanel(); };
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   }
+  // Newer settings arrived after the saved copy was shown: swap them in (straight away, or when the visitor closes the chat).
+  var pending = null;
+  function restart(j) {
+    if (root && root.parentNode) root.parentNode.removeChild(root);
+    root = null; cfg = null; isOpen = false;
+    start(j);
+  }
   function cached() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   // The dashboard preview hands over draft settings directly: nothing is fetched, counted or sent.
   if (window.SitefolkChatConfig && typeof window.SitefolkChatConfig === "object") { preview = true; start(window.SitefolkChatConfig); return; }
   var c0 = cached();
   if (c0) start(c0);
-  fetch(KIT + "/chat/" + encodeURIComponent(SITE) + ".json", { credentials: "omit" })
+  fetch(KIT + "/chat/" + encodeURIComponent(SITE) + ".json", { credentials: "omit", cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j) return;
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(j)); } catch (e) {}
-      if (!cfg) start(j);
+      if (!cfg) { if (!root) start(j); return; }
+      if (j.updated === cfg.updated) return;
+      if (isOpen) pending = j; else restart(j);
     }).catch(function () {});
 })();
