@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.0.0
+ * Sitefolk Chatbox v1.1.0
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business

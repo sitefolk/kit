@@ -12,54 +12,52 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F7F4EE;color:#14211A;font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
-main{max-width:1200px;margin:0 auto;padding:28px 24px 64px}
-.bar{margin:0 0 36px}.bar img{display:block;height:32px;width:auto}
-h1{font-size:36px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
-h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;color:#FB5B5C}
-p.lead{margin:0 0 32px;color:#4A564E;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tile{display:flex;flex-direction:column;border-radius:12px;border:1px solid #E3DED3;background:#fff;padding:20px}
-.tile h2{font-size:20px;font-weight:600;margin:0 0 4px}
-.tile p{margin:0 0 20px;color:#4A564E;flex:1}
-.tile p.ver{font-size:14px;margin:0 0 12px;flex:none}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;background:transparent;border:1.5px solid #14211A;color:#14211A;font-size:14px;font-weight:600;text-decoration:none;align-self:flex-start}
-.pill:hover{background:#14211A;color:#fff}
+body{margin:0;background:#F4F1EA;color:#14211A;font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+main{padding:0 max(4vw,16px) 72px;flex:1}
+.tbar{display:flex;align-items:center;gap:14px;padding:22px 0 18px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:26px;width:auto;display:block}
+.brand .sep{width:1px;height:26px;background:#D0D4C5}
+.brand b{font:italic 400 28px/1 "Instrument Serif",Georgia,serif}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4A564E;margin:20px 0 14px}
+h1{font-size:clamp(36px,5.5vw,60px);line-height:.98;letter-spacing:-.04em;font-weight:500;margin:0 0 12px}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:#FB5B5C}
+p.lead{margin:0 0 28px;color:#4A564E;max-width:60ch;font-size:clamp(17px,2vw,20px);line-height:1.45}
+.tbl{display:grid;grid-template-columns:minmax(150px,1fr) 120px minmax(0,2.4fr) 170px;background:#fff;border:1.5px solid #D0D4C5;border-radius:16px;overflow:hidden}
+.tr{display:grid;grid-column:1/-1;grid-template-columns:subgrid;border-top:1px solid #D0D4C5;min-height:64px}
+.tr:first-child{border-top:0}
+.tr>*{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #D0D4C5;margin:0}
+.tr>*:first-child{border-left:0}
+.th{min-height:0;background:#F4F1EA}
+.th>*{padding-block:10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4A564E}
+.c{align-items:center;text-align:center}
+.mut{color:#4A564E;font-size:15px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;background:transparent;border:1.5px solid #D0D4C5;color:#14211A;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pill:hover{border-color:#14211A}
 .pill:focus-visible{outline:3px solid #FB5B5C;outline-offset:3px}
-.note{margin:32px 0 0;font-size:14px;color:#4A564E}
-.note a{color:#14211A}
-@media (max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
-@media(max-width:600px){.pill{align-self:stretch;width:100%}}
+footer{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:28px max(4vw,16px);background:#14261C;color:#F4F1EA;font-size:14px}
+footer .fsf{height:26px;width:auto;flex:none}
+footer b{font-weight:600}
+@media (max-width:760px){.th{display:none}.tr{display:flex;flex-direction:column}.tr>*{border-left:0;padding:6px 16px}.tr>*:first-child{padding-top:14px}.tr>*:last-child{padding-bottom:14px}.c{align-items:flex-start}}
 </style>
 </head>
 <body>
 <main>
-<div class="bar"><img src="/brand/site-by-sitefolk.svg" alt="sitefolk." width="136" height="32"></div>
-<h1>Sitefolk <em>kit</em></h1>
+<header class="tbar"><span class="brand"><img src="/brand/site-by-sitefolk.svg" alt="sitefolk." width="110" height="26"><span class="sep" aria-hidden="true"></span><b>Kit</b></span></header>
+<p class="eyebrow">Kit · Shared web tools</p>
+<h1>Sitefolk <em>kit.</em></h1>
 <p class="lead">Small web tools that load into Sitefolk websites from one central place. Update one file here and every site that uses it updates by itself.</p>
 
-<div class="grid">
-  <div class="tile">
-    <h2>Cookie consent</h2>
-    <p class="ver">Version 1.3.1</p>
-    <p>The cookie banner and settings panel. Nothing optional runs until the visitor says yes, and every choice is recorded.</p>
-    <a class="pill" href="/test/sitefolk.html">Open test page</a>
-  </div>
-  <div class="tile">
-    <h2>Footer credit</h2>
-    <p class="ver">Version 1.0.0</p>
-    <p>The Sitefolk logo for client footers. It picks coral or ink to suit the footer behind it.</p>
-    <a class="pill" href="/test/footer-credit.html">Open test page</a>
-  </div>
-  <div class="tile">
-    <h2>Copyright year</h2>
-    <p class="ver">Version 1.0.0</p>
-    <p>Keeps the year in a site's footer current, with no edits to the site's own text.</p>
-    <a class="pill" href="/test/year.html">Open test page</a>
-  </div>
+<div class="tbl">
+  <div class="tr th"><span>Tool</span><span class="c">Version</span><span>What it does</span><span class="c">Test</span></div>
+  <div class="tr"><b>Cookie consent</b><span class="c mut">1.3.2</span><p class="mut">The cookie banner and settings panel. Nothing optional runs until the visitor says yes, and every choice is recorded.</p><span class="c"><a class="pill" href="/test/sitefolk.html">Open test page</a></span></div>
+  <div class="tr"><b>Website chat</b><span class="c mut">1.1.0</span><p class="mut">The chat button: question buttons, ways to reach the business, and leave a message. Set up in Chatbox.</p><span class="c"><a class="pill" href="/test/chat.html">Open test page</a></span></div>
+  <div class="tr"><b>Footer credit</b><span class="c mut">1.0.0</span><p class="mut">The Sitefolk logo for client footers. It picks coral or ink to suit the footer behind it.</p><span class="c"><a class="pill" href="/test/footer-credit.html">Open test page</a></span></div>
+  <div class="tr"><b>Copyright year</b><span class="c mut">1.0.0</span><p class="mut">Keeps the year in a site's footer current, with no edits to the site's own text.</p><span class="c"><a class="pill" href="/test/year.html">Open test page</a></span></div>
 </div>
-
-<p class="note">Made by <a href="https://sitefolk.com.au">Sitefolk</a>, Thirroul NSW.</p>
 </main>
+<footer><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 455 399" fill="#FB5B5C" aria-hidden="true" class="fsf"><path d="M 334.691406 370.777344 C 331.015625 366.753906 327.6875 361.675781 324.71875 355.546875 C 321.738281 349.425781 320.253906 340.933594 320.253906 330.074219 L 320.253906 138.910156 L 367.507812 138.910156 L 367.507812 131.558594 L 320.253906 131.558594 L 320.253906 116.328125 C 320.253906 101.28125 320.863281 87.179688 322.09375 74.050781 C 323.316406 60.921875 325.675781 49.457031 329.183594 39.652344 C 332.675781 29.855469 337.320312 22.148438 343.09375 16.546875 C 348.871094 10.949219 356.480469 8.140625 365.933594 8.140625 C 373.625 8.140625 379.492188 9.546875 383.519531 12.34375 C 387.539062 15.152344 389.820312 18.734375 390.34375 23.109375 C 390.871094 27.492188 389.992188 32.21875 387.71875 37.289062 C 385.4375 42.367188 382.027344 47.1875 377.480469 51.730469 C 369.425781 59.082031 364.4375 66.878906 362.515625 75.101562 C 360.589844 83.332031 360.679688 91.121094 362.78125 98.472656 C 364.882812 105.824219 368.730469 112.308594 374.332031 117.902344 C 379.925781 123.507812 386.40625 127.359375 393.757812 129.457031 C 400.058594 131.214844 406.265625 131.558594 412.390625 130.507812 C 418.515625 129.457031 424.117188 127.449219 429.195312 124.46875 C 434.265625 121.5 438.554688 117.5625 442.058594 112.652344 C 445.550781 107.753906 448.003906 102.148438 449.40625 95.847656 C 451.851562 84.292969 451.0625 72.828125 447.042969 61.449219 C 443.015625 50.074219 436.890625 39.832031 428.667969 30.726562 C 420.441406 21.625 410.902344 14.273438 400.058594 8.667969 C 389.203125 3.070312 378.007812 0.265625 366.453125 0.265625 C 343.355469 0.265625 323.488281 3.242188 306.871094 9.191406 C 290.238281 15.152344 276.417969 23.289062 265.390625 33.613281 C 254.367188 43.945312 246.050781 56.195312 240.453125 70.375 C 234.851562 84.554688 231.703125 99.875 231.003906 116.328125 L 231.003906 131.558594 L 202.128906 131.558594 L 202.128906 138.910156 L 231.003906 138.910156 L 231.003906 330.074219 C 231.003906 340.933594 229.511719 349.425781 226.542969 355.546875 C 223.566406 361.675781 220.242188 366.753906 216.566406 370.777344 C 212.890625 374.804688 209.5625 378.390625 206.59375 381.542969 C 203.613281 384.691406 202.128906 388.894531 202.128906 394.148438 L 349.132812 394.148438 C 349.132812 388.894531 347.640625 384.691406 344.667969 381.542969 C 341.691406 378.390625 338.371094 374.804688 334.691406 370.777344"></path>
+<path d="M 191.921875 292.273438 C 179.679688 275.46875 157.648438 260.945312 125.835938 248.6875 C 109.746094 242.738281 97.683594 235.738281 89.644531 227.679688 C 81.59375 219.628906 76.269531 211.488281 73.644531 203.257812 C 71.023438 195.035156 70.84375 187.066406 73.121094 179.363281 C 75.390625 171.664062 78.972656 164.839844 83.875 158.878906 C 88.765625 152.929688 94.535156 148.292969 101.179688 144.964844 C 107.820312 141.640625 114.292969 140.328125 120.589844 141.023438 C 125.835938 141.378906 130.726562 142.78125 135.273438 145.226562 C 141.914062 150.132812 146.722656 156.515625 149.699219 164.394531 C 152.664062 172.273438 155.289062 179.976562 157.566406 187.503906 C 159.835938 195.035156 162.632812 201.511719 165.957031 206.933594 C 169.277344 212.367188 174.785156 215.074219 182.480469 215.074219 L 182.480469 155.203125 C 181.429688 153.105469 179.152344 150.742188 175.660156 148.117188 C 172.164062 145.488281 167.613281 143.125 162.023438 141.023438 C 156.425781 138.925781 150.132812 137.085938 143.140625 135.511719 C 136.144531 133.933594 128.628906 133.148438 120.589844 133.148438 C 98.902344 133.148438 79.941406 136.035156 63.679688 141.8125 C 47.421875 147.589844 34.21875 155.203125 24.078125 164.65625 C 13.933594 174.109375 6.945312 184.703125 3.101562 196.429688 C -0.753906 208.164062 -1.015625 219.980469 2.3125 231.878906 C 5.632812 243.785156 12.714844 255.167969 23.554688 266.015625 C 34.390625 276.875 49.257812 286.152344 68.140625 293.851562 C 86.316406 301.203125 100.304688 308.644531 110.101562 316.171875 C 119.882812 323.703125 126.441406 330.964844 129.769531 337.964844 C 133.085938 344.972656 133.785156 351.539062 131.867188 357.660156 C 129.941406 363.789062 126.441406 369.128906 121.375 373.675781 C 116.300781 378.230469 110.007812 381.910156 102.492188 384.707031 C 94.96875 387.511719 87.191406 388.90625 79.152344 388.90625 C 77.402344 388.90625 76.007812 388.734375 74.957031 388.382812 C 63.761719 385.9375 55.289062 380.503906 49.519531 372.101562 C 43.75 363.699219 38.847656 355.035156 34.832031 346.105469 C 30.808594 337.179688 26.523438 329.125 21.984375 321.945312 C 17.433594 314.777344 10.785156 311.179688 2.050781 311.179688 L 2.050781 371.050781 C 7.640625 374.203125 13.066406 377.273438 18.3125 380.242188 C 23.554688 383.222656 29.144531 385.847656 35.09375 388.121094 C 41.035156 390.402344 47.59375 392.238281 54.765625 393.636719 C 61.925781 395.039062 70.054688 395.734375 79.152344 395.734375 C 114.117188 395.734375 142.175781 390.402344 163.335938 379.714844 C 184.488281 369.039062 197.601562 356 202.671875 340.59375 C 207.738281 325.1875 204.15625 309.082031 191.921875 292.273438"></path>
+<circle cx="405.039062" cy="348.394531" r="45.753906"></circle></svg><span><b>Kit</b> · Shared web tools for every Sitefolk site.</span></footer>
 </body>
 </html>
