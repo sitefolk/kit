@@ -1,0 +1,280 @@
+/*!
+ * Sitefolk Chatbox v1.0.0
+ * https://kit.sitefolk.com.au/v1/chat.js
+ *
+ * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
+ * (call, email, contact page, or leave a message). No AI, no cookies, no tracking IDs.
+ * The look, buttons and answers come from kit.sitefolk.com.au/chat/<site-id>.json, written by the
+ * chatbox dashboard (chat.sitefolk.com.au). Install, as the last thing before </body> or in the footer:
+ *   <script src="https://kit.sitefolk.com.au/v1/chat.js" data-site="SITE-ID" defer></script>
+ */
+(function () {
+  "use strict";
+  if (window.__sfChat) return;
+  window.__sfChat = 1;
+
+  var KIT = "https://kit.sitefolk.com.au";
+  var me = document.currentScript;
+  var SITE = String((me && me.getAttribute("data-site")) || "").toLowerCase().replace(/[^a-z0-9.-]/g, "");
+  if (!SITE) return;
+  var CACHE_KEY = "sf-chat-" + SITE;
+  var cfg = null, root, shadow, panel, bubble, bodyEl, actionsEl, headSub;
+  var isOpen = false, queue = [], openedAt = 0, view = "home", lastFocus = null, preview = false;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- helpers ---------- */
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === "text") el.textContent = attrs[k];
+      else if (k === "class") el.className = attrs[k];
+      else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function svg(path, size) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", size || 20); s.setAttribute("height", size || 20);
+    s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "1.7");
+    s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", path); s.appendChild(p);
+    return s;
+  }
+  var ICON = {
+    chat: "M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2H11l-5 4v-4H5a2 2 0 01-2-2V7a2 2 0 012-2z",
+    close: "M6 6l12 12M18 6L6 18",
+    call: "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",
+    mail: "M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3 7l9 6 9-6",
+    form: "M5 3h10l4 4v14H5zM9 12h6M9 16h6"
+  };
+  function color(v, d) { return /^#[0-9a-fA-F]{6}$/.test(String(v || "")) ? v : d; }
+  function num(v, d, lo, hi) { v = Number(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
+  function str(v, max) { return String(v == null ? "" : v).slice(0, max || 400); }
+  function safeUrl(u) { u = String(u || ""); return /^(https?:\/\/|\/|#)/.test(u) ? u : ""; }
+
+  /* ---------- counts (no visitor details) ---------- */
+  function count(key) { if (queue.length < 40) queue.push(key); if (queue.length >= 8) flush(); }
+  function flush() {
+    if (preview || !queue.length || !cfg || !cfg.log) return;
+    var body = JSON.stringify({ site: SITE, host: location.hostname, events: queue.splice(0, 40) });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(cfg.log, new Blob([body], { type: "text/plain;charset=UTF-8" }))) return;
+      fetch(cfg.log, { method: "POST", mode: "no-cors", body: body, headers: { "Content-Type": "text/plain;charset=UTF-8" }, keepalive: true });
+    } catch (e) {}
+  }
+  addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+
+  /* ---------- opening hours ---------- */
+  function inHours() {
+    var s = cfg.hours;
+    if (!s || !s.on) return null;
+    try {
+      var parts = new Intl.DateTimeFormat("en-AU", { timeZone: s.tz || "Australia/Sydney", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var get = function (t) { return (parts.filter(function (p) { return p.type === t; })[0] || {}).value; };
+      var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+      var mins = Number(get("hour")) * 60 + Number(get("minute"));
+      var from = String(s.from || "08:00").split(":"), to = String(s.to || "18:00").split(":");
+      var days = (s.days || [1, 2, 3, 4, 5]);
+      return days.indexOf(dow) >= 0 && mins >= Number(from[0]) * 60 + Number(from[1]) && mins < Number(to[0]) * 60 + Number(to[1]);
+    } catch (e) { return null; }
+  }
+
+  /* ---------- styles ---------- */
+  function css() {
+    var a = color(cfg.color, "#FB5B5C"), dark = color(cfg.header, "#14261C");
+    var side = cfg.position === "left" ? "left" : "right";
+    var ox = num(cfg.offsetX, 16, 0, 200), oy = num(cfg.offsetY, 16, 0, 200);
+    var bar = cfg.position === "bar";
+    return [
+      ":host{all:initial}",
+      "*{box-sizing:border-box}",
+      ".w{position:fixed;z-index:2147483000;font-family:inherit;color:#14211A;font-size:15px;line-height:1.5;" + (bar ? "left:50%;transform:translateX(-50%);bottom:" + oy + "px" : side + ":" + ox + "px;bottom:" + oy + "px") + "}",
+      "button,a{font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}",
+      ":focus-visible{outline:3px solid #FB5B5C;outline-offset:3px}",
+      ".bub{height:56px;min-width:56px;border-radius:999px;border:0;background:" + a + ";color:#111512;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 " + (cfg.label === "chat" || bar ? "22px" : "0") + ";box-shadow:0 18px 40px rgba(10,16,13,.12)}",
+      ".bub:hover{background:#FC7273}",
+      ".pan{position:absolute;" + (bar ? "left:50%;transform:translateX(-50%);" : side + ":0;") + "bottom:72px;width:380px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1.5px solid #D0D4C5;border-radius:24px;box-shadow:0 18px 40px rgba(10,16,13,.12);overflow:hidden}",
+      ".open .pan{display:flex}",
+      ".hd{background:" + dark + ";color:#F4F1EA;padding:16px 20px;display:flex;align-items:center;gap:12px}",
+      ".hd .t{flex:1;min-width:0}.hd b{display:block;font-size:17px;font-weight:500}.hd span{display:block;font-size:14px;color:#D2D7D3}",
+      ".x{width:40px;height:40px;border-radius:999px;border:1.5px solid #2C4A3A;background:transparent;color:#F4F1EA;display:flex;align-items:center;justify-content:center;padding:0;flex:none}",
+      ".bd{padding:20px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1;min-height:80px}",
+      ".m{max-width:86%;padding:10px 14px;border-radius:16px;background:#E6E9DD;align-self:flex-start;white-space:pre-line}",
+      ".m.me{align-self:flex-end;background:" + dark + ";color:#F4F1EA}",
+      ".ac{padding:0 20px 14px;display:flex;flex-direction:column;gap:8px}",
+      ".qs{display:flex;flex-wrap:wrap;gap:8px}",
+      ".q{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #D0D4C5;background:#fff;color:#14211A}",
+      ".q:hover{border-color:#14211A}",
+      ".lb{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A564E;margin-top:6px}",
+      ".row{display:flex;gap:8px}",
+      ".h{flex:1;min-height:40px;border-radius:999px;background:#E6E9DD;color:#14211A;border:0;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:0 8px}",
+      ".h:hover{background:#D0D4C5}",
+      ".main{min-height:40px;border-radius:999px;background:" + a + ";color:#111512;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none}",
+      ".main:hover{background:#FC7273}",
+      ".sec{min-height:40px;border-radius:999px;background:#fff;color:#14211A;border:1.5px solid #D0D4C5;display:flex;align-items:center;justify-content:center}",
+      ".ft{border-top:1.5px solid #D0D4C5;padding:8px 20px;font-size:13px;color:#4A564E;display:flex;justify-content:space-between;gap:8px}",
+      ".ft a{color:#14211A;text-decoration:underline;text-decoration-color:#FB5B5C;text-underline-offset:3px;font-weight:400;font-size:13px}",
+      "label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}",
+      "input,textarea{width:100%;border:1.5px solid #D0D4C5;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:#14211A;background:#fff}",
+      "input{height:40px}textarea{padding:10px 14px;height:104px;resize:vertical}",
+      ".f{display:flex;flex-direction:column;gap:12px}",
+      ".hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}",
+      ".help{font-size:14px;color:#4A564E}",
+      ".err{font-size:14px;color:#14211A;border-bottom:2px solid #FB5B5C;padding-bottom:2px}",
+      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:" + Math.min(oy, 24) + "px}.pan{position:fixed;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:88vh;border-radius:24px 24px 0 0;border-width:1.5px 0 0}.open .bub{display:none}.q,.h,.main,.sec,input{min-height:44px}input{height:44px}}",
+      "@media (prefers-reduced-motion:no-preference){.open .pan{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}"
+    ].join("");
+  }
+
+  /* ---------- build ---------- */
+  function build() {
+    root = h("div", { id: "sf-chat-host" });
+    shadow = root.attachShadow ? root.attachShadow({ mode: "open" }) : root;
+    shadow.appendChild(h("style", { text: css() }));
+    var wrap = h("div", { class: "w" });
+    bodyEl = h("div", { class: "bd", "aria-live": "polite" });
+    actionsEl = h("div", { class: "ac" });
+    headSub = h("span", {});
+    var close = h("button", { class: "x", "aria-label": "Close chat", type: "button", onclick: closePanel }, [svg(ICON.close)]);
+    var head = h("div", { class: "hd" }, [h("div", { class: "t" }, [h("b", { text: str(cfg.name, 60) || "Chat" }), headSub]), close]);
+    var foot = h("div", { class: "ft" }, [h("span", { text: "Chat by Sitefolk" })]);
+    var pu = safeUrl(cfg.privacyUrl);
+    if (pu) foot.appendChild(h("a", { href: pu, text: "Privacy policy" }));
+    panel = h("div", { class: "pan", role: "dialog", "aria-label": (str(cfg.name, 60) || "Site") + " chat" }, [head, bodyEl, actionsEl, foot]);
+    bubble = h("button", { class: "bub", type: "button", "aria-label": "Open chat", "aria-expanded": "false", onclick: togglePanel }, [svg(ICON.chat, 26)]);
+    if (cfg.label === "chat" || cfg.position === "bar") bubble.appendChild(document.createTextNode(str(cfg.bubbleText, 14) || "Chat"));
+    wrap.appendChild(panel); wrap.appendChild(bubble);
+    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) { closePanel(); } });
+    shadow.appendChild(wrap);
+    root.__wrap = wrap;
+    document.body.appendChild(root);
+  }
+
+  function say(text, mine) { bodyEl.appendChild(h("div", { class: "m" + (mine ? " me" : ""), text: text })); bodyEl.scrollTop = bodyEl.scrollHeight; }
+
+  function status() {
+    var open = inHours(), s = cfg.hours || {};
+    if (open === true) return str(s.openText, 80) || "We're in now";
+    if (open === false) return str(s.closedText, 80) || "We're out right now";
+    return str(s.text, 80);
+  }
+
+  function homeView() {
+    view = "home";
+    bodyEl.textContent = ""; actionsEl.textContent = "";
+    headSub.textContent = status();
+    say(str(cfg.greeting, 200) || "G'day. What can we help with?");
+    if (inHours() === false && cfg.hours && cfg.hours.afterText) say(str(cfg.hours.afterText, 240));
+    var qs = h("div", { class: "qs" });
+    (cfg.buttons || []).slice(0, 6).forEach(function (b) {
+      qs.appendChild(h("button", { class: "q", type: "button", text: str(b.label, 40), onclick: function () {
+        count("btn:" + str(b.id, 30)); say(str(b.label, 40), true); say(str(b.answer, 500));
+      } }));
+    });
+    if ((cfg.buttons || []).length) actionsEl.appendChild(qs);
+    var ho = cfg.handoffs || {}, row = h("div", { class: "row" }), any = false;
+    if (ho.call && ho.call.on && ho.call.number) { any = true; row.appendChild(h("a", { class: "h", href: "tel:" + str(ho.call.number, 30).replace(/[^0-9+]/g, ""), onclick: function () { count("call"); } }, [svg(ICON.call, 18), "Call"])); }
+    if (ho.email && ho.email.on && ho.email.address) { any = true; row.appendChild(h("a", { class: "h", href: "mailto:" + str(ho.email.address, 120), onclick: function () { count("email"); } }, [svg(ICON.mail, 18), "Email"])); }
+    if (ho.form && ho.form.on && safeUrl(ho.form.url)) { any = true; row.appendChild(h("a", { class: "h", href: safeUrl(ho.form.url), onclick: function () { count("form"); } }, [svg(ICON.form, 18), "Form"])); }
+    var msg = ho.message && ho.message.on;
+    if (any || msg) actionsEl.appendChild(h("div", { class: "lb", text: "Talk to us" }));
+    if (any) actionsEl.appendChild(row);
+    if (msg) actionsEl.appendChild(h("button", { class: "main", type: "button", text: "Leave a message", onclick: function () { count("msgopen"); formView(); } }));
+  }
+
+  function formView() {
+    view = "form";
+    bodyEl.textContent = ""; actionsEl.textContent = "";
+    headSub.textContent = "We reply " + (str((cfg.hours || {}).text, 60) || "as soon as we can");
+    var ho = cfg.handoffs.message || {};
+    var name = h("input", { id: "n", autocomplete: "name", maxlength: "80", required: true });
+    var contact = h("input", { id: "c", autocomplete: "email", maxlength: "120", required: true, placeholder: "Phone or email" });
+    var text = h("textarea", { id: "m", maxlength: "1000", required: true });
+    var hp = h("input", { class: "hp", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", name: "website" });
+    var err = h("div", { class: "err", role: "alert", style: "display:none" });
+    var send = h("button", { class: "main", type: "submit", text: "Send message" });
+    var back = h("button", { class: "sec", type: "button", text: "Back to questions", onclick: homeView });
+    var pu = safeUrl(cfg.privacyUrl);
+    var note = h("div", { class: "help" }, ["We keep your details as set out in our ", pu ? h("a", { href: pu, text: "privacy policy", style: "color:#14211A" }) : "privacy policy", "."]);
+    var started = Date.now();
+    var form = h("form", { class: "f", novalidate: true, onsubmit: function (e) {
+      e.preventDefault();
+      err.style.display = "none";
+      var n = name.value.trim(), c = contact.value.trim(), m = text.value.trim();
+      var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) || c.replace(/[^0-9]/g, "").length >= 8;
+      if (!n || !m || !ok) { err.textContent = !ok ? "Please add a phone number or email so we can reply." : "Please fill in your name and message."; err.style.display = "block"; return; }
+      send.disabled = true; send.textContent = "Sending...";
+      if (preview) { doneView(ho); return; }
+      var payload = JSON.stringify({ site: SITE, host: location.hostname, type: "message", name: n, contact: c, message: m, page: location.pathname.slice(0, 200), hp: hp.value, ms: Date.now() - started });
+      fetch(cfg.log, { method: "POST", body: payload, headers: { "Content-Type": "text/plain;charset=UTF-8" } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || "fail");
+          count("sent"); flush(); doneView(ho);
+        })
+        .catch(function () {
+          send.disabled = false; send.textContent = "Send message";
+          err.textContent = "That didn't send. Please try again, or call or email us instead."; err.style.display = "block";
+        });
+    } }, [
+      h("div", {}, [h("label", { for: "n", text: "Your name" }), name]),
+      h("div", {}, [h("label", { for: "c", text: "Phone or email" }), contact]),
+      h("div", {}, [h("label", { for: "m", text: "Your message" }), text]),
+      hp, err, note, send, back
+    ]);
+    bodyEl.appendChild(form);
+    setTimeout(function () { name.focus(); }, 30);
+  }
+
+  function doneView(ho) {
+    view = "done";
+    bodyEl.textContent = ""; actionsEl.textContent = "";
+    headSub.textContent = status();
+    say(str(ho.thanks, 240) || "Thanks. We got your message and will be in touch.");
+    actionsEl.appendChild(h("button", { class: "sec", type: "button", text: "Back to questions", onclick: homeView }));
+  }
+
+  function openPanel() {
+    if (isOpen) return;
+    isOpen = true; lastFocus = document.activeElement;
+    root.__wrap.classList.add("open"); bubble.setAttribute("aria-expanded", "true");
+    if (!openedAt) { openedAt = Date.now(); }
+    count("opened");
+    if (view === "home" || !bodyEl.firstChild) homeView();
+    setTimeout(function () { var x = shadow.querySelector(".x"); if (x) x.focus(); }, 30);
+  }
+  function closePanel() {
+    if (!isOpen) return;
+    isOpen = false; root.__wrap.classList.remove("open"); bubble.setAttribute("aria-expanded", "false");
+    flush(); try { bubble.focus(); } catch (e) {}
+  }
+  function togglePanel() { isOpen ? closePanel() : openPanel(); }
+  // Any link to #chat or element with data-chat-open opens the panel
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest && e.target.closest('a[href="#chat"],[data-chat-open]');
+    if (t && cfg) { e.preventDefault(); openPanel(); }
+  });
+
+  /* ---------- load settings ---------- */
+  function start(c) {
+    if (!c || c.enabled === false || cfg) return;
+    cfg = c; cfg.handoffs = cfg.handoffs || {};
+    var go = function () { build(); if (preview) openPanel(); };
+    if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
+  }
+  function cached() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  // The dashboard preview hands over draft settings directly: nothing is fetched, counted or sent.
+  if (window.SitefolkChatConfig && typeof window.SitefolkChatConfig === "object") { preview = true; start(window.SitefolkChatConfig); return; }
+  var c0 = cached();
+  if (c0) start(c0);
+  fetch(KIT + "/chat/" + encodeURIComponent(SITE) + ".json", { credentials: "omit" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(j)); } catch (e) {}
+      if (!cfg) start(j);
+    }).catch(function () {});
+})();

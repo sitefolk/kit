@@ -7,12 +7,15 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 | Path | What it is |
 |---|---|
 | `v1/consent.js` | Sitefolk Consent banner, version 1.x |
+| `v1/chat.js` | Sitefolk Chatbox: scripted chat button. Install: `<script src="https://kit.sitefolk.com.au/v1/chat.js" data-site="SITE-ID" defer></script>` in Code Injection Footer |
+| `chat/<site-id>.json` | One chat settings file per site (look, buttons, hand-offs, hours). Published from chat.sitefolk.com.au, do not edit by hand. The client's message email is never in here |
 | `v1/year.js` | Keeps the footer copyright year current. Install: `<script src="https://kit.sitefolk.com.au/v1/year.js" defer></script>` in Code Injection Footer |
 | `sites/<site-id>.json` | One settings file per site: look, wording, categories, tracker address. Published from the dashboard, do not edit by hand |
 | `brand/site-by-sitefolk.svg` | The coral Sitefolk logo for client footer credits. One central file: replace it and every site updates |
 | `brand/credit.css` | Styles for the footer credit, including the `match` switch |
 | `index.html` | The kit's front page: lists the tools and links to each test page (noindex). Replaces the old redirect to the Sitefolk lock page |
 | `test/footer-credit.html` | Test page for the footer credit (noindex) |
+| `test/chat.html` | Test page for the chat button (noindex) |
 | `test/year.html` | Test page for the copyright year (noindex) |
 | `sitefolk-logo.png` | Older PNG wordmark, kept so nothing that points at it breaks. Use `brand/` for new work |
 
