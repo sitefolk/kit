@@ -1,10 +1,12 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-18T05:52:15.315Z",
+  "updated": "2026-12-18T21:32:34.558Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
   "enabled": true,
+  "credit": true,
+  "logo": "https://kit.sitefolk.com.au/chat/logos/sitefolk.png?v=1797624922874",
   "greeting": "G'day. What can we help with?",
   "position": "right",
   "offsetX": 16,
@@ -14,7 +16,48 @@
   "label": "icon",
   "bubbleText": "Chat",
   "privacyUrl": "https://www.sitefolk.com.au/privacy-policy",
-  "buttons": [],
+  "buttons": [
+    {
+      "id": "b1",
+      "label": "What do you build?",
+      "answer": "Simple, good-looking Squarespace websites for local businesses. We build it, launch it, and stick around to look after it."
+    },
+    {
+      "id": "b2",
+      "label": "How much does it cost?",
+      "answer": "Our prices are on the Pricing page at sitefolk.com.au/pricing. Every build is a fixed price, agreed before we start."
+    },
+    {
+      "id": "b3",
+      "label": "Do you look after it after launch?",
+      "answer": "Yes. Our care plan covers changes to your site, regular health checks and priority support. Normal updates are done within 2 business days."
+    },
+    {
+      "id": "b4",
+      "label": "Can you redo my current site?",
+      "answer": "Yes. We can rebuild your existing website on Squarespace and move it across when the new one is ready."
+    },
+    {
+      "id": "b5",
+      "label": "Do I own my website?",
+      "answer": "You always own everything. Even things we manage under the Sitefolk umbrella can be handed over to you when you need them."
+    },
+    {
+      "id": "b6",
+      "label": "What comes free?",
+      "answer": "Every website we build comes with a cookie consent banner, email signatures and a welcome pack, at no extra cost."
+    },
+    {
+      "id": "b7",
+      "label": "Where are you based?",
+      "answer": "We're a small website studio in Thirroul NSW, between the escarpment and the sea."
+    },
+    {
+      "id": "b8",
+      "label": "How do I get started?",
+      "answer": "Leave us a message below or start a brief on our home page. We reply within business hours, 8am to 6pm Monday to Friday."
+    }
+  ],
   "handoffs": {
     "call": {
       "on": false,
