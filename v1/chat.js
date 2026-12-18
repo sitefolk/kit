@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.1.0
+ * Sitefolk Chatbox v1.1.1
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -106,7 +106,7 @@
       ".m{max-width:86%;padding:10px 14px;border-radius:16px;background:#E6E9DD;align-self:flex-start;white-space:pre-line}",
       ".m.me{align-self:flex-end;background:" + dark + ";color:#F4F1EA}",
       ".ac{padding:0 20px 14px;display:flex;flex-direction:column;gap:8px}",
-      ".qs{display:flex;flex-wrap:wrap;gap:8px}",
+      ".qs{display:flex;flex-wrap:wrap;gap:8px;max-height:140px;overflow:auto;padding:2px;margin:-2px}",
       ".q{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #D0D4C5;background:#fff;color:#14211A}",
       ".q:hover{border-color:#14211A}",
       ".lb{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A564E;margin-top:6px}",
@@ -177,7 +177,7 @@
     say(str(cfg.greeting, 200) || "G'day. What can we help with?");
     if (inHours() === false && cfg.hours && cfg.hours.afterText) say(str(cfg.hours.afterText, 240));
     var qs = h("div", { class: "qs" });
-    (cfg.buttons || []).slice(0, 6).forEach(function (b) {
+    (cfg.buttons || []).slice(0, 8).forEach(function (b) {
       qs.appendChild(h("button", { class: "q", type: "button", text: str(b.label, 40), onclick: function () {
         count("btn:" + str(b.id, 30)); say(str(b.label, 40), true); say(str(b.answer, 500));
       } }));
