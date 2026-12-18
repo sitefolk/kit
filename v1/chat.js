@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.1.1
+ * Sitefolk Chatbox v1.2.0
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -100,6 +100,7 @@
       ".pan{position:absolute;" + (bar ? "left:50%;transform:translateX(-50%);" : side + ":0;") + "bottom:72px;width:380px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1.5px solid #D0D4C5;border-radius:24px;box-shadow:0 18px 40px rgba(10,16,13,.12);overflow:hidden}",
       ".open .pan{display:flex}",
       ".hd{background:" + dark + ";color:#F4F1EA;padding:16px 20px;display:flex;align-items:center;gap:12px}",
+      ".hd .lg{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain;padding:3px;flex:none}",
       ".hd .t{flex:1;min-width:0}.hd b{display:block;font-size:17px;font-weight:500}.hd span{display:block;font-size:14px;color:#D2D7D3}",
       ".x{width:40px;height:40px;border-radius:999px;border:1.5px solid #2C4A3A;background:transparent;color:#F4F1EA;display:flex;align-items:center;justify-content:center;padding:0;flex:none}",
       ".bd{padding:20px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1;min-height:80px}",
@@ -142,6 +143,11 @@
     headSub = h("span", {});
     var close = h("button", { class: "x", "aria-label": "Close chat", type: "button", onclick: closePanel }, [svg(ICON.close)]);
     var head = h("div", { class: "hd" }, [h("div", { class: "t" }, [h("b", { text: str(cfg.name, 60) || "Chat" }), headSub]), close]);
+    var lu = SITE === "preview" && /^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(String(cfg.logoPreview || "")) ? String(cfg.logoPreview) : str(cfg.logo, 200);
+    if (lu.indexOf("data:") === 0 || /^https:\/\/kit\.sitefolk\.com\.au\/chat\/logos\/[a-z0-9-]+\.png\?v=\d+$/.test(lu)) {
+      var li = document.createElement("img"); li.className = "lg"; li.src = lu; li.alt = ""; li.width = 40; li.height = 40;
+      head.insertBefore(li, head.firstChild);
+    }
     var foot = h("div", { class: "ft" }, []);
     if (cfg.credit !== false) {
       var cr = h("a", { class: "cr", href: "https://www.sitefolk.com.au/?utm_source=website-chat&utm_medium=chat-widget&utm_content=" + encodeURIComponent(SITE), target: "_blank", rel: "noopener", "aria-label": "Chat by Sitefolk" }, [h("span", { text: "Chat by" })]);
