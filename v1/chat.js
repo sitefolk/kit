@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.3.0
+ * Sitefolk Chatbox v1.3.1
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -99,9 +99,9 @@
       ".w{position:fixed;z-index:2147483000;font-family:" + font + ";-webkit-font-smoothing:antialiased;color:#14211A;font-size:15px;line-height:1.5;" + (bar ? "left:50%;transform:translateX(-50%);bottom:" + oy + "px" : side + ":" + ox + "px;bottom:" + oy + "px") + "}",
       "button,a{font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}",
       ":focus-visible{outline:3px solid #FB5B5C;outline-offset:3px}",
-      ".bub{height:56px;min-width:56px;border-radius:999px;border:0;background:" + a + ";color:#111512;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 " + (cfg.label === "chat" || bar ? "22px" : "0") + ";box-shadow:0 18px 40px rgba(10,16,13,.12)}",
-      ".bub:hover{background:#FC7273}",
-      ".pan{position:absolute;" + (bar ? "left:50%;transform:translateX(-50%);" : side + ":0;") + "bottom:72px;width:380px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid #D0D4C5;border-radius:24px;box-shadow:0 18px 50px rgba(20,16,30,.18),0 2px 6px rgba(20,16,30,.08);overflow:hidden}",
+      ".bub{height:48px;min-width:48px;border-radius:999px;border:1px solid " + a + ";background:" + a + ";color:#111512;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 " + (cfg.label === "chat" || bar ? "22px" : "0") + ";box-shadow:0 6px 18px rgba(20,16,30,.16);transition:transform .2s}",
+      ".bub:hover{transform:" + (cfg.label === "chat" || bar ? "translateY(-1px)" : "scale(1.06) rotate(-8deg)") + "}",   // same size, shadow and hover as the cookie button
+      ".pan{position:absolute;" + (bar ? "left:50%;transform:translateX(-50%);" : side + ":0;") + "bottom:64px;width:380px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid #D0D4C5;border-radius:24px;box-shadow:0 18px 50px rgba(20,16,30,.18),0 2px 6px rgba(20,16,30,.08);overflow:hidden}",
       ".open .pan{display:flex}",
       ".hd{background:#fff;color:#14211A;padding:20px 22px 8px;display:flex;align-items:center;gap:12px}",
       ".hd .lg{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid #D0D4C5;object-fit:contain;padding:3px;flex:none}",
@@ -162,7 +162,7 @@
     if (pu) foot.appendChild(h("a", { class: "pp", href: pu, text: "Privacy policy" }));
     if (!foot.firstChild) foot.hidden = true;
     panel = h("div", { class: "pan", role: "dialog", "aria-label": (str(cfg.name, 60) || "Site") + " chat" }, [head, bodyEl, actionsEl, foot]);
-    bubble = h("button", { class: "bub", type: "button", "aria-label": "Open chat", "aria-expanded": "false", onclick: togglePanel }, [svg(ICON.chat, 26)]);
+    bubble = h("button", { class: "bub", type: "button", "aria-label": "Open chat", "aria-expanded": "false", onclick: togglePanel }, [svg(ICON.chat, 24)]);
     if (cfg.label === "chat" || cfg.position === "bar") bubble.appendChild(document.createTextNode(str(cfg.bubbleText, 14) || "Chat"));
     wrap.appendChild(panel); wrap.appendChild(bubble);
     wrap.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) { closePanel(); } });
