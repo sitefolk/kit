@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-18T05:48:47.815Z",
+  "updated": "2026-12-18T05:52:15.315Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
   "enabled": true,
@@ -13,7 +13,7 @@
   "header": "#14261C",
   "label": "icon",
   "bubbleText": "Chat",
-  "privacyUrl": "",
+  "privacyUrl": "https://www.sitefolk.com.au/privacy-policy",
   "buttons": [],
   "handoffs": {
     "call": {
