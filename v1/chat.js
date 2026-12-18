@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.5.0
+ * Sitefolk Chatbox v1.6.1
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -49,6 +49,7 @@
     call: "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",
     mail: "M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3 7l9 6 9-6",
     form: "M5 3h10l4 4v14H5zM9 12h6M9 16h6",
+    down: "M6 9l6 6 6-6",
     ask: "M12 21a9 9 0 1 0-8.1-5.1L3 21l5.1-.9A9 9 0 0 0 12 21zM9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7M12 16.4h.01"
   };
   function color(v, d) { return /^#[0-9a-fA-F]{6}$/.test(String(v || "")) ? v : d; }
@@ -116,7 +117,7 @@
       ".m.me{align-self:flex-end;background:" + dark + ";color:#F4F1EA}",
       ".ac{border-top:1px solid #D0D4C5;padding:14px 22px 18px;display:flex;flex-direction:column;gap:8px}",
       ".ac:empty{display:none}",
-      ".qs{display:flex;flex-wrap:wrap;gap:8px;max-height:140px;overflow:auto;padding:2px;margin:-2px}",
+      ".qs{display:flex;flex-wrap:wrap;gap:8px;padding:2px;margin:-2px}.qs.open{max-height:200px;overflow:auto}.qs.fade{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.q[hidden]{display:none}.q.more{background:#F4F1EA;padding:0 12px 0 16px}",
       ".q{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #D0D4C5;background:#fff;color:#14211A;font-weight:700;font-size:14px}",
       ".q:hover{border-color:#14211A}",
       ".q{display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px}.q .qi{display:flex;color:" + a + "}",
@@ -132,7 +133,7 @@
       ".sec{min-height:46px;border-radius:999px;background:transparent;color:#14211A;border:2px solid #D0D4C5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px}",
       ".ft{border-top:1px dashed #D0D4C5;padding:12px 22px 14px;font-size:12.5px;color:#4A564E;display:flex;justify-content:space-between;gap:8px}",
       ".ft .cr{display:inline-flex;align-items:center;gap:6px;color:#4A564E;font-size:13px;font-weight:400;text-decoration:none}.ft .cr img{display:block;height:15px;width:auto}.ft .pp{margin-left:auto}.ft[hidden]{display:none}",
-      ".ft a{color:#14211A;text-decoration:underline;text-decoration-color:#FB5B5C;text-underline-offset:3px;font-weight:400;font-size:13px}",
+      ".m a{color:inherit;text-decoration:underline;text-decoration-color:" + a + ";text-underline-offset:3px;font-weight:600}.ft a{color:#14211A;text-decoration:underline;text-decoration-color:#FB5B5C;text-underline-offset:3px;font-weight:400;font-size:13px}",
       "label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}",
       "input,textarea{width:100%;border:1.5px solid #D0D4C5;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:#14211A;background:#fff}",
       "input{height:40px}textarea{padding:10px 14px;height:104px;resize:vertical}",
@@ -140,7 +141,7 @@
       ".hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}",
       ".help{font-size:14px;color:#4A564E}",
       ".err{font-size:14px;color:#14211A;border-bottom:2px solid #FB5B5C;padding-bottom:2px}",
-      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:" + Math.min(oy, 24) + "px}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px}.bd{padding:12px 14px}.ac{padding:12px 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs{max-height:104px}.open .bub{display:none}input{min-height:44px;height:44px}}",
+      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:" + Math.min(oy, 24) + "px}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px}.bd{padding:12px 14px}.ac{padding:12px 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs.open{max-height:156px}.open .bub{display:none}input{min-height:44px;height:44px}}",
       "@media (prefers-reduced-motion:no-preference){.open .pan{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}"
     ].join("");
   }
@@ -194,7 +195,34 @@
     var v0 = view;
     setTimeout(function () { var here = !!dots.parentNode; if (here) dots.parentNode.removeChild(dots); typing = false; if (here && view === v0) say(text); }, Math.min(1500, 550 + text.length * 6));
   }
-  function say(text, mine) { bodyEl.appendChild(h("div", { class: "m" + (mine ? " me" : ""), text: text })); bodyEl.scrollTop = bodyEl.scrollHeight; }
+  // Web addresses in answers become links. The site's own pages open in the same tab (the chat carries on there).
+  var URL_RE = /(https?:\/\/[^\s<>"]+|www\.[^\s<>"]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com\.au|net\.au|org\.au|com|net|org|au|io|co)(?:\/[^\s<>"]*)?)/gi;
+  function linked(text) {
+    var out = [], last = 0, m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text))) {
+      var raw = m[0].replace(/[.,!?;:)]+$/, ""), at = m.index;
+      if (/@/.test(text.slice(Math.max(0, at - 1), at))) continue;   // part of an email address
+      if (at > last) out.push(document.createTextNode(text.slice(last, at)));
+      var href = /^https?:/i.test(raw) ? raw : "https://" + raw, host = "";
+      try { host = new URL(href).hostname.replace(/^www\./, ""); } catch (e) {}
+      var own = host && host === location.hostname.replace(/^www\./, "");
+      if (own) { try { var u = new URL(href); href = location.protocol + "//" + location.host + u.pathname + u.search + u.hash; } catch (e) {} }
+      var a = h("a", { href: href, text: raw }); if (!own) { a.target = "_blank"; a.rel = "noopener"; }
+      out.push(a); last = at + raw.length; URL_RE.lastIndex = last;
+    }
+    if (last < text.length) out.push(document.createTextNode(text.slice(last)));
+    return out;
+  }
+  var log = [], SS = "sf-chat-s-" + SITE;
+  function saveS() { if (preview) return; try { sessionStorage.setItem(SS, JSON.stringify({ open: isOpen, log: log.slice(-30) })); } catch (e) {} }
+  function loadS() { try { return JSON.parse(sessionStorage.getItem(SS) || "null"); } catch (e) { return null; } }
+  function say(text, mine) {
+    var el = h("div", { class: "m" + (mine ? " me" : "") });
+    if (mine) el.textContent = text; else linked(text).forEach(function (n) { el.appendChild(n); });
+    bodyEl.appendChild(el); bodyEl.scrollTop = bodyEl.scrollHeight;
+    log.push([text, mine ? 1 : 0]); saveS();
+  }
 
   function status() {
     var open = inHours(), s = cfg.hours || {};
@@ -203,12 +231,16 @@
     return str(s.text, 80);
   }
 
-  function homeView() {
+  function homeView(restore) {
     view = "home";
     bodyEl.textContent = ""; actionsEl.textContent = "";
     headSub.textContent = status();
-    say(str(cfg.greeting, 200) || "G'day. What can we help with?");
-    if (inHours() === false && cfg.hours && cfg.hours.afterText) say(str(cfg.hours.afterText, 240));
+    log = [];
+    if (restore && restore.length) restore.forEach(function (m) { say(str(m[0], 500), !!m[1]); });
+    else {
+      say(str(cfg.greeting, 200) || "G'day. What can we help with?");
+      if (inHours() === false && cfg.hours && cfg.hours.afterText) say(str(cfg.hours.afterText, 240));
+    }
     var qs = h("div", { class: "qs" });
     (cfg.buttons || []).slice(0, 8).forEach(function (b) {
       qs.appendChild(h("button", { class: "q", type: "button", onclick: function () {
@@ -216,18 +248,32 @@
         count("btn:" + str(b.id, 30)); say(str(b.label, 40), true); reply(str(b.answer, 500));
       } }, [h("span", { class: "qi" }, [svg(ICON.ask, 18)]), h("span", { text: str(b.label, 40) })]));
     });
-    if ((cfg.buttons || []).length) actionsEl.appendChild(qs);
+    if ((cfg.buttons || []).length) {
+      // Show the first few, then a clear "More questions" pill instead of a hidden scroll.
+      var all = qs.children, show = window.matchMedia && window.matchMedia("(max-width:520px)").matches ? 3 : 4;
+      if (all.length > show + 1) {
+        for (var i = show; i < all.length; i++) all[i].hidden = true;
+        var more = h("button", { class: "q more", type: "button", "aria-expanded": "false", onclick: function () {
+          for (var j = 0; j < all.length; j++) all[j].hidden = false;
+          qs.removeChild(more); qs.classList.add("open"); fade();
+        } }, [h("span", { text: "More questions (" + (all.length - show) + ")" }), h("span", { class: "qi" }, [svg(ICON.down, 18)])]);
+        qs.appendChild(more);
+      }
+      var fade = function () { qs.classList.toggle("fade", qs.scrollHeight - qs.scrollTop - qs.clientHeight > 4); };
+      qs.addEventListener("scroll", fade);
+      actionsEl.appendChild(qs);
+    }
     var ho = cfg.handoffs || {}, row = h("div", { class: "row" }), any = false;
     if (ho.call && ho.call.on && ho.call.number) { any = true; row.appendChild(h("a", { class: "h", href: "tel:" + str(ho.call.number, 30).replace(/[^0-9+]/g, ""), onclick: function () { count("call"); } }, [svg(ICON.call, 18), "Call"])); }
     if (ho.email && ho.email.on && ho.email.address) { any = true; row.appendChild(h("a", { class: "h", href: "mailto:" + str(ho.email.address, 120), onclick: function () { count("email"); } }, [svg(ICON.mail, 18), "Email"])); }
     if (ho.form && ho.form.on && safeUrl(ho.form.url)) { any = true; row.appendChild(h("a", { class: "h", href: safeUrl(ho.form.url), onclick: function () { count("form"); } }, [svg(ICON.form, 18), "Form"])); }
     var msg = ho.message && ho.message.on;
-    if (any || msg) actionsEl.appendChild(h("div", { class: "lb", text: "Talk to us" }));
     if (any) actionsEl.appendChild(row);
-    if (msg) actionsEl.appendChild(h("button", { class: "main", type: "button", text: "Leave a message", onclick: function () { count("msgopen"); formView(); } }));
+    if (msg) actionsEl.appendChild(h("button", { class: "main", type: "button", text: "Need something else?", onclick: function () { count("msgopen"); formView(); } }));
   }
 
   function formView() {
+    var before = log.slice();
     view = "form";
     bodyEl.textContent = ""; actionsEl.textContent = "";
     headSub.textContent = "We reply " + (str((cfg.hours || {}).text, 60) || "as soon as we can");
@@ -238,7 +284,7 @@
     var hp = h("input", { class: "hp", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", name: "website" });
     var err = h("div", { class: "err", role: "alert", style: "display:none" });
     var send = h("button", { class: "main", type: "submit", text: "Send message" });
-    var back = h("button", { class: "sec", type: "button", text: "Back to questions", onclick: homeView });
+    var back = h("button", { class: "sec", type: "button", text: "Back to questions", onclick: function () { homeView(before); } });
     var pu = safeUrl(cfg.privacyUrl);
     var note = h("div", { class: "help" }, ["We keep your details as set out in our ", pu ? h("a", { href: pu, text: "privacy policy", style: "color:#14211A" }) : "privacy policy", "."]);
     var started = Date.now();
@@ -262,6 +308,7 @@
           err.textContent = "That didn't send. Please try again, or call or email us instead."; err.style.display = "block";
         });
     } }, [
+      h("div", { class: "help", text: "Leave your details and what you need, and we'll get back to you." }),
       h("div", {}, [h("label", { for: "n", text: "Your name" }), name]),
       h("div", {}, [h("label", { for: "c", text: "Phone or email" }), contact]),
       h("div", {}, [h("label", { for: "m", text: "Your message" }), text]),
@@ -279,20 +326,22 @@
     actionsEl.appendChild(h("button", { class: "sec", type: "button", text: "Back to questions", onclick: homeView }));
   }
 
-  function openPanel() {
+  function openPanel(restore) {
     if (isOpen) return;
     isOpen = true; lastFocus = document.activeElement;
     try { document.documentElement.classList.add("sf-chat-open"); } catch (e) {}
     root.__wrap.classList.add("open"); bubble.setAttribute("aria-expanded", "true");
     if (!openedAt) { openedAt = Date.now(); }
-    count("opened");
-    if (view === "home" || !bodyEl.firstChild) homeView();
-    setTimeout(function () { var x = shadow.querySelector(".x"); if (x) x.focus(); }, 30);
+    if (!restore) count("opened");
+    if (!bodyEl.firstChild) homeView(restore);
+    saveS();
+    if (!restore) setTimeout(function () { var x = shadow.querySelector(".x"); if (x) x.focus(); }, 30);
   }
   function closePanel() {
     if (!isOpen) return;
     isOpen = false; root.__wrap.classList.remove("open"); bubble.setAttribute("aria-expanded", "false");
     try { document.documentElement.classList.remove("sf-chat-open"); } catch (e) {}
+    saveS();
     flush(); try { bubble.focus(); } catch (e) {}
     if (pending) { var p = pending; pending = null; restart(p); }
   }
@@ -307,7 +356,12 @@
   function start(c) {
     if (!c || c.enabled === false || cfg) return;
     cfg = c; cfg.handoffs = cfg.handoffs || {};
-    var go = function () { build(); if (preview) openPanel(); };
+    var go = function () {
+      build();
+      if (preview) { openPanel(); return; }
+      var s = loadS();   // carry on where the visitor left off on the last page (this tab only)
+      if (s && s.open) openPanel(s.log || []);
+    };
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   }
   // Newer settings arrived after the saved copy was shown: swap them in (straight away, or when the visitor closes the chat).
