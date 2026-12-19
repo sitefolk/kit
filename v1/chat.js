@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.7.0
+ * Sitefolk Chatbox v1.8.0
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -180,9 +180,18 @@
     root.__wrap = wrap;
     document.body.appendChild(root);
     watchLift();
+    // The cookie banner and the chat are never open together: opening the chat hides the
+    // cookie card until the chat closes, and opening the cookie card closes the chat.
+    if (window.MutationObserver) new MutationObserver(function (ms) {
+      if (!isOpen) return;
+      for (var i = 0; i < ms.length; i++) {
+        var t = ms[i].target;
+        if (t.classList && t.classList.contains("sfc-card") && !t.hidden) { closePanel(); return; }
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
     if (!document.getElementById("sf-chat-page-css")) {
       var pc = document.createElement("style"); pc.id = "sf-chat-page-css";
-      pc.textContent = "@media (max-width:520px){html.sf-chat-open #sfc .sfc-fab{visibility:hidden!important}}";
+      pc.textContent = "@media (max-width:520px){html.sf-chat-open #sfc .sfc-fab{visibility:hidden!important}}html.sf-chat-open #sfc .sfc-card,html.sf-chat-open #sfc .sfc-veil{visibility:hidden!important}";
       document.head.appendChild(pc);
     }
   }
