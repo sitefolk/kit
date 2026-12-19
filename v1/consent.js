@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.3.3
+ * Sitefolk Consent v1.4.0
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.3.2";
+  var VERSION = "1.4.0";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -141,7 +141,7 @@
         } else if (k === "floatingOffsetX" || k === "floatingOffsetY") {
           var n = Number(l[k]);
           if (l[k] !== "" && l[k] !== null && isFinite(n)) c[k] = Math.max(0, Math.min(200, Math.round(n)));
-        } else if (k === "showFloatingButton" || k === "googleConsentMode" || k === "madeBy" || k === "backdrop") {
+        } else if (k === "showFloatingButton" || k === "googleConsentMode" || k === "madeBy" || k === "backdrop" || k === "enabled") {
           if (typeof l[k] === "boolean") c[k] = l[k];
         } else {
           c[k] = pick(c[k], l[k]);
@@ -660,6 +660,8 @@
   // ---------------------------------------------------------------------------
   function start() {
     if (PREVIEW) { previewShow(inline.previewView); return; }
+    // Switched off in the Consent tool: no banner and no cookie button. Anything waiting for consent stays off.
+    if (cfg.enabled === false) return;
     if (record) {
       activate(record.choices);
       watch();
