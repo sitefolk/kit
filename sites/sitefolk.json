@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-16T23:16:52.735Z",
+  "updated": "2026-12-19T00:58:02.907Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
@@ -20,6 +20,7 @@
       "accent": "#FB5B5C",
       "accentText": "#111512",
       "border": "#D0D4C5",
+      "banner": "#14261C",
       "radius": "24px",
       "buttonRadius": "999px"
     },
