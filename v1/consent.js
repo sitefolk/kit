@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.3.2
+ * Sitefolk Consent v1.3.3
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -369,11 +369,25 @@
   var root, styleEl, banner, prefs, fab, veil, lastFocus;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function cssVal(s) { return String(s).replace(/[;{}<>]/g, ""); }
+  // Optional heading banner (like the website chat's top banner). Off unless set to a colour other than the background.
+  function bannerColour() {
+    var b = String(cfg.theme.banner || ""), bg = String(cfg.theme.background || "").toLowerCase();
+    return /^#[0-9a-f]{6}$/i.test(b) && b.toLowerCase() !== bg ? b : "";
+  }
+  function readableOn(hex) {
+    var n = parseInt(hex.slice(1), 16), l = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+    return l > 150 ? "#14211A" : "#F4F1EA";
+  }
 
   function css() {
     var t = {};
     Object.keys(cfg.theme).forEach(function (k) { t[k] = cssVal(cfg.theme[k]); });
-    return "" +
+    var ban = bannerColour();
+    var banCss = !ban ? "" :
+      "#sfc .sfc-band{margin:-22px -22px 14px;padding:16px 22px;background:" + ban + ";color:" + readableOn(ban) + ";border-bottom:1px solid var(--sfc-border);border-radius:calc(var(--sfc-radius) - 1px) calc(var(--sfc-radius) - 1px) 0 0}" +
+      "#sfc .sfc-band h2{margin:0;color:inherit}#sfc .sfc-band .sfc-x{color:inherit;opacity:.8}#sfc .sfc-band .sfc-x:hover{opacity:1}" +
+      "@media (max-width:520px){#sfc .sfc-card .sfc-band{margin:-18px -18px 12px;padding:14px 18px}#sfc #sfc-banner:not(.sfc-pos-center) .sfc-band{margin:-14px -14px 10px;padding:12px 14px}}";
+    return banCss +
       "#sfc{--sfc-bg:" + t.background + ";--sfc-text:" + t.text + ";--sfc-muted:" + t.muted + ";--sfc-accent:" + t.accent + ";--sfc-accent-text:" + t.accentText + ";--sfc-border:" + t.border + ";--sfc-radius:" + t.radius + ";--sfc-btn-radius:" + t.buttonRadius + ";font-family:inherit;color:var(--sfc-text);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}" +
       "#sfc *{box-sizing:border-box}" +
       "#sfc [hidden]{display:none!important}" +
@@ -488,7 +502,7 @@
 
     // First layer
     var b = '<section class="sfc-card ' + pos + '" id="sfc-banner" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-t" aria-describedby="sfc-d" hidden>' +
-      '<h2 id="sfc-t">' + esc(cfg.text.title) + "</h2>" +
+      (bannerColour() ? '<div class="sfc-band"><h2 id="sfc-t">' + esc(cfg.text.title) + "</h2></div>" : '<h2 id="sfc-t">' + esc(cfg.text.title) + "</h2>") +
       '<p id="sfc-d">' + esc(cfg.text.bodyShort || DEFAULT_TEXT.bodyShort) + links() + "</p>" + gpcNote() +
       '<div class="sfc-btns">' +
       '<button type="button" class="sfc-b" data-sfc="reject">' + esc(cfg.text.rejectAll) + "</button>" +
@@ -508,7 +522,7 @@
     }).join("");
 
     var p = '<section class="sfc-card ' + pos + '" id="sfc-prefs" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-pt" hidden>' +
-      '<div class="sfc-head"><h2 id="sfc-pt">' + esc(cfg.text.prefsTitle) + '</h2><button type="button" class="sfc-x" data-sfc="back" aria-label="' + esc(cfg.text.back) + '">&times;</button></div>' +
+      '<div class="sfc-head' + (bannerColour() ? " sfc-band" : "") + '"><h2 id="sfc-pt">' + esc(cfg.text.prefsTitle) + '</h2><button type="button" class="sfc-x" data-sfc="back" aria-label="' + esc(cfg.text.back) + '">&times;</button></div>' +
       '<div class="sfc-scroll"><p>' + esc(cfg.text.prefsBody) + links() + "</p>" + gpcNote() + cats +
       '<p class="sfc-id" id="sfc-id"></p>' + madeBy() + "</div>" +
       '<div class="sfc-foot"><div class="sfc-btns">' +
