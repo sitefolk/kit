@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.6.1
+ * Sitefolk Chatbox v1.7.0
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -101,7 +101,7 @@
     return [
       ":host{all:initial}",
       "*{box-sizing:border-box}",
-      ".w{position:fixed;z-index:2147483645;font-family:" + font + ";-webkit-font-smoothing:antialiased;color:#14211A;font-size:15px;line-height:1.5;" + (bar ? "left:50%;transform:translateX(-50%);bottom:" + oy + "px" : side + ":" + ox + "px;bottom:" + oy + "px") + "}",
+      ".w{position:fixed;z-index:2147483645;font-family:" + font + ";-webkit-font-smoothing:antialiased;color:#14211A;font-size:15px;line-height:1.5;" + (bar ? "left:50%;transform:translateX(-50%);bottom:calc(" + oy + "px + var(--sf-lift,0px))" : side + ":" + ox + "px;bottom:calc(" + oy + "px + var(--sf-lift,0px))") + ";transition:bottom .3s ease}",
       "button,a{font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}",
       ":focus-visible{outline:3px solid #FB5B5C;outline-offset:3px}",
       ".bub{height:48px;min-width:48px;border-radius:999px;border:1px solid #D0D4C5;background:" + a + ";color:#111512;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 " + (cfg.label === "chat" || bar ? "22px" : "0") + ";box-shadow:0 6px 18px rgba(20,16,30,.16);transition:transform .2s}",
@@ -141,7 +141,7 @@
       ".hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}",
       ".help{font-size:14px;color:#4A564E}",
       ".err{font-size:14px;color:#14211A;border-bottom:2px solid #FB5B5C;padding-bottom:2px}",
-      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:" + Math.min(oy, 24) + "px}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px}.bd{padding:12px 14px}.ac{padding:12px 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs.open{max-height:156px}.open .bub{display:none}input{min-height:44px;height:44px}}",
+      "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:calc(" + Math.min(oy, 24) + "px + var(--sf-lift,0px));transition:bottom .3s ease,transform .2s}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px}.bd{padding:12px 14px}.ac{padding:12px 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs.open{max-height:156px}.open .bub{display:none}input{min-height:44px;height:44px}}",
       "@media (prefers-reduced-motion:no-preference){.open .pan{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}"
     ].join("");
   }
@@ -179,11 +179,51 @@
     shadow.appendChild(wrap);
     root.__wrap = wrap;
     document.body.appendChild(root);
+    watchLift();
     if (!document.getElementById("sf-chat-page-css")) {
       var pc = document.createElement("style"); pc.id = "sf-chat-page-css";
       pc.textContent = "@media (max-width:520px){html.sf-chat-open #sfc .sfc-fab{visibility:hidden!important}}";
       document.head.appendChild(pc);
     }
+  }
+
+  // Bars fixed to the bottom of the page (like a "your brief so far" bar) would cover the
+  // chat button, so the button moves up above them, the same as the cookie button.
+  var lift = 0, liftQ = false;
+  function fixedBox(el) {
+    for (var n = el, i = 0; n && n !== document.body && n !== document.documentElement && i < 8; n = n.parentElement, i++) {
+      if (n === root || n.id === "sfc") return null;
+      var ps = getComputedStyle(n).position;
+      if (ps === "fixed" || ps === "sticky") return n;
+    }
+    return null;
+  }
+  function checkLift() {
+    liftQ = false;
+    if (!root || !bubble || isOpen || !document.elementsFromPoint) return;
+    var r = bubble.getBoundingClientRect(); if (!r.width) return;
+    var oy0 = num(cfg.offsetY, 16, 0, 200); if (window.matchMedia && matchMedia("(max-width:520px)").matches) oy0 = Math.min(oy0, 24);
+    var vh = window.innerHeight, base = vh - oy0, x = r.left + r.width / 2, top = vh, hit = false;
+    [base - r.height / 2, base - 4].forEach(function (y) {
+      if (y < 0 || y > vh) return;
+      document.elementsFromPoint(x, y).forEach(function (el) {
+        if (el === root) return;
+        var f = fixedBox(el); if (!f) return;
+        var b = f.getBoundingClientRect();
+        if (b.height > vh * 0.4 || b.bottom < base - r.height) return;
+        hit = true; if (b.top < top) top = b.top;
+      });
+    });
+    var nl = hit ? Math.max(0, Math.round(base - top + 12)) : 0;
+    if (nl !== lift) { lift = nl; root.style.setProperty("--sf-lift", lift + "px"); }
+  }
+  function queueLift() { if (!liftQ) { liftQ = true; (window.requestAnimationFrame || setTimeout)(checkLift); } }
+  function watchLift() {
+    window.addEventListener("scroll", queueLift, { passive: true });
+    window.addEventListener("resize", queueLift);
+    document.addEventListener("transitionend", queueLift, true);
+    setInterval(queueLift, 600);
+    queueLift();
   }
 
   // A short "typing" pause before an answer, so it reads like a reply.
