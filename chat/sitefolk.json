@@ -1,11 +1,11 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-19T00:40:07.654Z",
+  "updated": "2026-12-19T22:44:47.427Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
   "enabled": true,
-  "credit": true,
+  "credit": false,
   "logo": "https://kit.sitefolk.com.au/chat/logos/sitefolk.png?v=1797624922874",
   "greeting": "G'day. What can we help with?",
   "position": "right",
