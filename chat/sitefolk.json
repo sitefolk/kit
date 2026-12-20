@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-19T22:44:47.427Z",
+  "updated": "2026-12-20T19:01:35.403Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
   "enabled": true,
@@ -61,15 +61,15 @@
   ],
   "handoffs": {
     "call": {
-      "on": false,
-      "number": ""
+      "on": true,
+      "number": "0400990476"
     },
     "email": {
       "on": false,
       "address": ""
     },
     "form": {
-      "on": false,
+      "on": true,
       "url": ""
     },
     "message": {
@@ -78,7 +78,7 @@
     }
   },
   "hours": {
-    "on": false,
+    "on": true,
     "tz": "Australia/Sydney",
     "days": [
       1,
