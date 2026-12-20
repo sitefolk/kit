@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.4.2
+ * Sitefolk Consent v1.4.3
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -408,6 +408,8 @@
       "#sfc .sfc-btns .sfc-wide{grid-column:1/-1}" +
       "#sfc .sfc-pos-bottom .sfc-btns{grid-template-columns:repeat(3,minmax(0,180px));justify-content:end}" +
       "#sfc .sfc-pos-bottom .sfc-btns .sfc-wide{grid-column:auto}" +
+      "@media (min-width:821px){#sfc #sfc-banner.sfc-pos-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center}#sfc #sfc-banner.sfc-pos-bottom>*{grid-column:1/-1}#sfc #sfc-banner.sfc-pos-bottom>#sfc-d{grid-column:1;grid-row:2;margin:0}#sfc #sfc-banner.sfc-pos-bottom>.sfc-btns{grid-column:2;grid-row:2;grid-template-columns:repeat(3,160px)}}" +
+      "@media (min-width:521px) and (max-width:820px){#sfc #sfc-banner.sfc-pos-bottom .sfc-btns{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left .sfc-btns,#sfc #sfc-banner.sfc-pos-bottom-right .sfc-btns{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left .sfc-wide,#sfc #sfc-banner.sfc-pos-bottom-right .sfc-wide{grid-column:auto}" +
       "#sfc #sfc-banner.sfc-pos-bottom-left button.sfc-b,#sfc #sfc-banner.sfc-pos-bottom-right button.sfc-b{padding:0 10px}" +

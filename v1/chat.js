@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.8.0
+ * Sitefolk Chatbox v1.9.0
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -117,7 +117,7 @@
       ".m.me{align-self:flex-end;background:" + dark + ";color:#F4F1EA}",
       ".ac{border-top:1px solid #D0D4C5;padding:14px 22px 18px;display:flex;flex-direction:column;gap:8px}",
       ".ac:empty{display:none}",
-      ".qs{display:flex;flex-wrap:wrap;gap:8px;padding:2px;margin:-2px}.qs.open{max-height:200px;overflow:auto}.qs.fade{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.q[hidden]{display:none}.q.more{background:#F4F1EA;padding:0 12px 0 16px}",
+      ".qs{display:flex;flex-wrap:wrap;gap:8px;padding:2px;margin:-2px;overflow:auto;overscroll-behavior:contain}.qs::-webkit-scrollbar{width:0;height:0}.pl{display:block;margin-top:8px;font-size:12.5px;color:#4A564E}.pl a{color:inherit}.qs.fade{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.q[hidden]{display:none}.q.more{background:#F4F1EA;padding:0 12px 0 16px}",
       ".q{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #D0D4C5;background:#fff;color:#14211A;font-weight:700;font-size:14px}",
       ".q:hover{border-color:#14211A}",
       ".q{display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px}.q .qi{display:flex;color:" + a + "}",
@@ -140,6 +140,7 @@
       ".f{display:flex;flex-direction:column;gap:12px}",
       ".hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}",
       ".help{font-size:14px;color:#4A564E}",
+      ".ts:empty{display:none}.ts{min-height:65px}",
       ".err{font-size:14px;color:#14211A;border-bottom:2px solid #FB5B5C;padding-bottom:2px}",
       "@media (max-width:520px){.w{left:0!important;right:0!important;transform:none!important;bottom:0!important}.bub{position:fixed;" + side + ":" + Math.min(ox, 24) + "px;bottom:calc(" + Math.min(oy, 24) + "px + var(--sf-lift,0px));transition:bottom .3s ease,transform .2s}.pan{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px;border-width:1px}.hd{padding:14px}.bd{padding:12px 14px}.ac{padding:12px 14px 14px}.ft{padding:10px 14px 10px}.q,.h,.main,.sec{min-height:46px}.qs.open{max-height:156px}.open .bub{display:none}input{min-height:44px;height:44px}}",
       "@media (prefers-reduced-motion:no-preference){.open .pan{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}"
@@ -168,8 +169,6 @@
       var lg = document.createElement("img"); lg.src = LOGO; lg.alt = ""; lg.width = 62; lg.height = 15; cr.appendChild(lg);
       foot.appendChild(cr);
     }
-    var pu = safeUrl(cfg.privacyUrl);
-    if (pu) foot.appendChild(h("a", { class: "pp", href: pu, text: "Privacy policy" }));
     if (!foot.firstChild) foot.hidden = true;
     panel = h("div", { class: "pan", role: "dialog", "aria-label": (str(cfg.name, 60) || "Site") + " chat" }, [head, bodyEl, actionsEl, foot]);
     bubble = h("button", { class: "bub", type: "button", "aria-label": "Open chat", "aria-expanded": "false", onclick: togglePanel }, [svg(ICON.chat, 24)]);
@@ -290,6 +289,8 @@
       say(str(cfg.greeting, 200) || "G'day. What can we help with?");
       if (inHours() === false && cfg.hours && cfg.hours.afterText) say(str(cfg.hours.afterText, 240));
     }
+    var first = bodyEl.querySelector(".m:not(.me)"), pu = safeUrl(cfg.privacyUrl);
+    if (first && pu && !first.querySelector(".pl")) first.appendChild(h("span", { class: "pl" }, ["How we look after your details: ", h("a", { href: pu, target: "_blank", rel: "noopener", text: "privacy policy" }), "."]));
     var qs = h("div", { class: "qs" });
     (cfg.buttons || []).slice(0, 8).forEach(function (b) {
       qs.appendChild(h("button", { class: "q", type: "button", onclick: function () {
@@ -298,18 +299,15 @@
       } }, [h("span", { class: "qi" }, [svg(ICON.ask, 18)]), h("span", { text: str(b.label, 40) })]));
     });
     if ((cfg.buttons || []).length) {
-      // Show the first few, then a clear "More questions" pill instead of a hidden scroll.
-      var all = qs.children, show = window.matchMedia && window.matchMedia("(max-width:520px)").matches ? 3 : 4;
-      if (all.length > show + 1) {
-        for (var i = show; i < all.length; i++) all[i].hidden = true;
-        var more = h("button", { class: "q more", type: "button", "aria-expanded": "false", onclick: function () {
-          for (var j = 0; j < all.length; j++) all[j].hidden = false;
-          qs.removeChild(more); qs.classList.add("open"); fade();
-        } }, [h("span", { text: "More questions (" + (all.length - show) + ")" }), h("span", { class: "qi" }, [svg(ICON.down, 18)])]);
-        qs.appendChild(more);
-      }
+      // Show three questions, then fade the rest so it is clear the list scrolls.
       var fade = function () { qs.classList.toggle("fade", qs.scrollHeight - qs.scrollTop - qs.clientHeight > 4); };
+      var fit = function () {
+        var all = qs.children; if (all.length <= 3) { qs.style.maxHeight = ""; fade(); return; }
+        var top = qs.getBoundingClientRect().top, b3 = all[2].getBoundingClientRect().bottom;
+        if (b3 > top) qs.style.maxHeight = Math.round(b3 - top + 26) + "px"; fade();
+      };
       qs.addEventListener("scroll", fade);
+      setTimeout(fit, 0); setTimeout(fit, 120);
       actionsEl.appendChild(qs);
     }
     var ho = cfg.handoffs || {}, row = h("div", { class: "row" }), any = false;
@@ -328,29 +326,33 @@
     headSub.textContent = "We reply " + (str((cfg.hours || {}).text, 60) || "as soon as we can");
     var ho = cfg.handoffs.message || {};
     var name = h("input", { id: "n", autocomplete: "name", maxlength: "80", required: true });
-    var contact = h("input", { id: "c", autocomplete: "email", maxlength: "120", required: true, placeholder: "Phone or email" });
+    var contact = h("input", { id: "c", type: "email", autocomplete: "email", maxlength: "120", required: true });
+    var phone = h("input", { id: "p", type: "tel", autocomplete: "tel", maxlength: "30" });
     var text = h("textarea", { id: "m", maxlength: "1000", required: true });
     var hp = h("input", { class: "hp", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", name: "website" });
     var err = h("div", { class: "err", role: "alert", style: "display:none" });
     var send = h("button", { class: "main", type: "submit", text: "Send message" });
     var back = h("button", { class: "sec", type: "button", text: "Back to questions", onclick: function () { homeView(before); } });
-    var pu = safeUrl(cfg.privacyUrl);
-    var note = h("div", { class: "help" }, ["We keep your details as set out in our ", pu ? h("a", { href: pu, text: "privacy policy", style: "color:#14211A" }) : "privacy policy", "."]);
+    var note = h("div", { class: "ts" }), tsTok = "";
+    if (cfg.tsKey && !preview) {
+      var tsGo = function () { try { window.turnstile.render(note, { sitekey: str(cfg.tsKey, 80), size: "flexible", callback: function (t) { tsTok = t; }, "expired-callback": function () { tsTok = ""; } }); } catch (e) {} };
+      if (window.turnstile) tsGo(); else { var tsS = document.createElement("script"); tsS.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; tsS.async = true; tsS.onload = tsGo; document.head.appendChild(tsS); }
+    }
     var started = Date.now();
     var form = h("form", { class: "f", novalidate: true, onsubmit: function (e) {
       e.preventDefault();
       err.style.display = "none";
-      var n = name.value.trim(), c = contact.value.trim(), m = text.value.trim();
-      var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) || c.replace(/[^0-9]/g, "").length >= 8;
-      if (!n || !m || !ok) { err.textContent = !ok ? "Please add a phone number or email so we can reply." : "Please fill in your name and message."; err.style.display = "block"; return; }
+      var n = name.value.trim(), c = contact.value.trim(), ph = phone.value.trim(), m = text.value.trim();
+      var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c), okP = !ph || ph.replace(/[^0-9]/g, "").length >= 8;
+      if (!n || !m || !ok || !okP) { err.textContent = !n || !m ? "Please fill in your name and message." : !ok ? "Please add your email so we can reply." : "That phone number does not look right."; err.style.display = "block"; return; }
       send.disabled = true; send.textContent = "Sending...";
-      if (preview) { doneView(ho); return; }
-      var payload = JSON.stringify({ site: SITE, host: location.hostname, type: "message", name: n, contact: c, message: m, page: location.pathname.slice(0, 200), hp: hp.value, ms: Date.now() - started });
+      if (preview) { doneView(ho, before); return; }
+      var payload = JSON.stringify({ site: SITE, host: location.hostname, type: "message", name: n, email: c, phone: ph, contact: c, ts: tsTok, message: m, page: location.pathname.slice(0, 200), hp: hp.value, ms: Date.now() - started });
       fetch(cfg.log, { method: "POST", body: payload, headers: { "Content-Type": "text/plain;charset=UTF-8" } })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || !j.ok) throw new Error((j && j.error) || "fail");
-          count("sent"); flush(); doneView(ho);
+          count("sent"); flush(); doneView(ho, before);
         })
         .catch(function () {
           send.disabled = false; send.textContent = "Send message";
@@ -359,7 +361,8 @@
     } }, [
       h("div", { class: "help", text: "Leave your details and what you need, and we'll get back to you." }),
       h("div", {}, [h("label", { for: "n", text: "Your name" }), name]),
-      h("div", {}, [h("label", { for: "c", text: "Phone or email" }), contact]),
+      h("div", {}, [h("label", { for: "c", text: "Your email" }), contact]),
+      h("div", {}, [h("label", { for: "p", text: "Your phone (optional)" }), phone]),
       h("div", {}, [h("label", { for: "m", text: "Your message" }), text]),
       hp, err, note, send, back
     ]);
@@ -367,13 +370,10 @@
     setTimeout(function () { name.focus(); }, 30);
   }
 
-  function doneView(ho) {
-    view = "done";
-    bodyEl.textContent = ""; actionsEl.textContent = "";
-    headSub.textContent = status();
-    say(str(ho.thanks, 240) || "Thanks. We got your message and will be in touch.");
-    actionsEl.appendChild(h("button", { class: "sec", type: "button", text: "Back to questions", onclick: homeView }));
+  function doneView(ho, before) {
+    homeView((before || []).concat([[str(ho.thanks, 240) || "Thanks. We got your message and will be in touch.", 0]]));
   }
+
 
   function openPanel(restore) {
     if (isOpen) return;
