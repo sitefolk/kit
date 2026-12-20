@@ -1,10 +1,10 @@
 {
   "site": "chat-test",
   "name": "Chatbox test",
-  "updated": "2026-12-20T00:25:15.173Z",
+  "updated": "2026-12-20T00:25:18.441Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
-  "enabled": false,
+  "enabled": true,
   "credit": true,
   "logo": "",
   "greeting": "Test chat (edited by the test client).",
