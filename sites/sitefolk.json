@@ -1,12 +1,12 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-20T00:25:33.026Z",
+  "updated": "2026-12-20T21:37:06.795Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
     "policyUrl": "/privacy-policy",
-    "cookiePolicyUrl": "",
+    "cookiePolicyUrl": "/cookie-policy",
     "version": "1",
     "lifetimeDays": 180,
     "position": "bottom-left",
@@ -57,6 +57,7 @@
     "floatingPosition": "bottom-left",
     "floatingOffsetX": 16,
     "floatingOffsetY": 16,
-    "enabled": true
+    "enabled": true,
+    "dim": false
   }
 }
