@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.4.0
+ * Sitefolk Consent v1.4.1
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.4.0";
+  var VERSION = "1.4.1";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -141,7 +141,7 @@
         } else if (k === "floatingOffsetX" || k === "floatingOffsetY") {
           var n = Number(l[k]);
           if (l[k] !== "" && l[k] !== null && isFinite(n)) c[k] = Math.max(0, Math.min(200, Math.round(n)));
-        } else if (k === "showFloatingButton" || k === "googleConsentMode" || k === "madeBy" || k === "backdrop" || k === "enabled") {
+        } else if (k === "showFloatingButton" || k === "googleConsentMode" || k === "madeBy" || k === "backdrop" || k === "enabled" || k === "dim") {
           if (typeof l[k] === "boolean") c[k] = l[k];
         } else {
           c[k] = pick(c[k], l[k]);
@@ -498,7 +498,9 @@
     var pos = "sfc-pos-" + (["bottom-left", "bottom-right", "bottom", "center"].indexOf(cfg.position) > -1 ? cfg.position : "bottom-left");
     var modal = isCenter() ? "true" : "false";
 
-    var v = isCenter() && cfg.backdrop ? '<div class="sfc-veil" hidden></div>' : "";
+    // "dim" dims the page behind any style; older settings only dimmed behind the centred pop-up.
+    var dim = typeof cfg.dim === "boolean" ? cfg.dim : (isCenter() && cfg.backdrop);
+    var v = dim ? '<div class="sfc-veil" hidden></div>' : "";
 
     // First layer
     var b = '<section class="sfc-card ' + pos + '" id="sfc-banner" role="dialog" aria-modal="' + modal + '" aria-labelledby="sfc-t" aria-describedby="sfc-d" hidden>' +
