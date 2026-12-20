@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-19T00:58:02.907Z",
+  "updated": "2026-12-20T00:25:33.026Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
@@ -56,6 +56,7 @@
     },
     "floatingPosition": "bottom-left",
     "floatingOffsetX": 16,
-    "floatingOffsetY": 16
+    "floatingOffsetY": 16,
+    "enabled": true
   }
 }
