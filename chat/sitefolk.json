@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-20T19:01:35.403Z",
+  "updated": "2026-12-20T22:45:49.460Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
   "enabled": true,
@@ -93,5 +93,6 @@
     "openText": "We're in now",
     "closedText": "We're out right now",
     "afterText": ""
-  }
+  },
+  "tsKey": "0x4AAAAAAG5kj1gn6FbyJ0v0"
 }
