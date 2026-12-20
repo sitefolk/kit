@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Consent v1.4.1
+ * Sitefolk Consent v1.4.2
  * A small, reusable cookie consent manager by Sitefolk (sitefolk.com.au).
  *
  * Built to the strictest common standard so one setup works everywhere:
@@ -32,7 +32,7 @@
   "use strict";
   if (window.SitefolkConsent) return;
 
-  var VERSION = "1.4.1";
+  var VERSION = "1.4.2";
   var me = document.currentScript;
   var inline = window.SitefolkConsentConfig || {};
   var PREVIEW = !!inline.preview;
@@ -463,7 +463,7 @@
 
   function madeBy() {
     if (!cfg.madeBy) return "";
-    var u = String(cfg.madeByUrl || "");
+    var u = String(cfg.madeByUrl || "https://www.sitefolk.com.au/cookie-consent");
     // Tag Sitefolk links so the website's analytics shows which site the visitor came from
     if (/^https:\/\/(www\.)?sitefolk\.com\.au(\/|$)/.test(u) && u.indexOf("?") < 0) {
       u += "?utm_source=cookie-banner&utm_medium=referral&utm_content=" + encodeURIComponent(SITE);
