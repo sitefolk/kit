@@ -1,0 +1,83 @@
+{
+  "site": "wm-crane-hire",
+  "name": "WM Crane & Traffic",
+  "updated": "2026-12-21T00:16:15.373Z",
+  "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
+  "v": 1,
+  "enabled": true,
+  "credit": false,
+  "logo": "",
+  "greeting": "G'day! You're chatting with WM Crane Hire and WM Traffic. What can we help with?",
+  "position": "right",
+  "offsetX": 16,
+  "offsetY": 16,
+  "color": "#FFC20E",
+  "header": "#141518",
+  "banner": "#141518",
+  "label": "icon",
+  "bubbleText": "Chat",
+  "privacyUrl": "https://www.wmcranehire.com.au/privacy",
+  "buttons": [
+    {
+      "id": "b1",
+      "label": "Hire a crane",
+      "answer": "We run 10T to 55T cranes across the Illawarra and South Coast: a 10T Kato city crane, a 15T Franna, a 20T city crane and a 55T all terrain. The fastest way to lock it in is to call the office on 02 4284 9921, or send us the job details and we'll quote it."
+    },
+    {
+      "id": "b2",
+      "label": "Which crane do I need?",
+      "answer": "Rough guide: for a tight site or pick-and-carry work, the 15T Franna. For limited access, the 10T Kato or the 20T city crane. For heavy lifts or long reach (up to 36m), the 55T all terrain. Not sure? Tell us the load and the site and we'll match it for you."
+    },
+    {
+      "id": "b3",
+      "label": "Traffic management",
+      "answer": "WM Traffic handles the lot: accredited traffic controllers, traffic guidance schemes (TGS) designed and certified, ROL and council permits, and equipment like VMS and arrow boards. Tell us the site, the date and the hours and we'll quote it."
+    },
+    {
+      "id": "b4",
+      "label": "Emergency lift",
+      "answer": "We run a 24/7 emergency service. Please call us now on 0437 993 733 so we can get moving straight away."
+    },
+    {
+      "id": "b5",
+      "label": "Where do you work?",
+      "answer": "We're locally owned and family run, working across the Illawarra, Helensburgh, Southern Highlands, Berry and the South Coast of NSW."
+    }
+  ],
+  "handoffs": {
+    "call": {
+      "on": true,
+      "number": "02 4284 9921"
+    },
+    "email": {
+      "on": false,
+      "address": ""
+    },
+    "form": {
+      "on": true,
+      "url": "/contact"
+    },
+    "message": {
+      "on": true,
+      "thanks": "Thanks. We got your message and will be in touch."
+    }
+  },
+  "hours": {
+    "on": false,
+    "tz": "Australia/Sydney",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "08:00",
+    "to": "18:00",
+    "text": "",
+    "openText": "We're in now",
+    "closedText": "We're out right now",
+    "afterText": ""
+  },
+  "tsKey": "0x4AAAAAAG5kj1gn6FbyJ0v0"
+}
