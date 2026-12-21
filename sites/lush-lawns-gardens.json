@@ -1,7 +1,7 @@
 {
   "site": "lush-lawns-gardens",
   "name": "Lush Lawns & Gardens",
-  "updated": "2026-12-21T23:10:34.181Z",
+  "updated": "2026-12-21T23:20:26.188Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Lush Lawns & Gardens",
@@ -11,7 +11,7 @@
     "lifetimeDays": 180,
     "position": "bottom-left",
     "backdrop": true,
-    "showFloatingButton": true,
+    "showFloatingButton": false,
     "floatingPosition": "auto",
     "floatingOffsetX": 16,
     "floatingOffsetY": 16,
