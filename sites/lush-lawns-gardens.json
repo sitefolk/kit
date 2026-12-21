@@ -1,11 +1,11 @@
 {
   "site": "lush-lawns-gardens",
   "name": "Lush Lawns & Gardens",
-  "updated": "2026-12-21T23:10:07.109Z",
+  "updated": "2026-12-21T23:10:34.181Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Lush Lawns & Gardens",
-    "policyUrl": "/privacy\t",
+    "policyUrl": "/privacy",
     "cookiePolicyUrl": "",
     "version": "1",
     "lifetimeDays": 180,
