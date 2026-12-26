@@ -1,13 +1,13 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-20T21:37:06.795Z",
+  "updated": "2026-12-26T23:20:13.080Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Sitefolk",
     "policyUrl": "/privacy-policy",
     "cookiePolicyUrl": "/cookie-policy",
-    "version": "1",
+    "version": "2",
     "lifetimeDays": 180,
     "position": "bottom-left",
     "backdrop": true,
@@ -43,7 +43,7 @@
       },
       "analytics": {
         "label": "Analytics",
-        "description": "Help us understand how the site is used so we can improve it. Reports are aggregated."
+        "description": "Lets Google Analytics show us how the site is used, so we can improve it. Reports are aggregated."
       },
       "functional": {
         "label": "Functional",
