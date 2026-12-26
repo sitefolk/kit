@@ -1,13 +1,13 @@
 {
   "site": "the-coastal-hospitality-co",
   "name": "The Coastal Hospitality Co",
-  "updated": "2026-12-12T07:02:31.083Z",
+  "updated": "2026-12-26T23:21:04.431Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "The Coastal Hospitality Co",
     "policyUrl": "/privacy-policy",
     "cookiePolicyUrl": "",
-    "version": "1",
+    "version": "2",
     "lifetimeDays": 180,
     "position": "bottom-left",
     "backdrop": true,
@@ -23,6 +23,7 @@
       "accent": "#0B2A3C",
       "accentText": "#F7F4EE",
       "border": "#E8B77A",
+      "banner": "#F7F4EE",
       "radius": "20px",
       "buttonRadius": "999px"
     },
@@ -45,8 +46,9 @@
       },
       "analytics": {
         "label": "Analytics",
-        "description": "Help us understand how the site is used so we can improve it. Reports are aggregated."
+        "description": "Lets Google Analytics show us how the site is used, so we can improve it. Reports are aggregated."
       }
-    }
+    },
+    "dim": false
   }
 }
