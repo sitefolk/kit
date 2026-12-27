@@ -1,0 +1,371 @@
+<style>
+.page-section:has(.sfd){padding:0!important;min-height:0!important;background:var(--sf-g)!important}
+.page-section:has(.sfd) .content-wrapper{max-width:none!important;padding:0!important}
+.page-section:has(.sfd) .content{width:100%!important}
+.page-section:has(.sfd) .fluid-engine{display:block!important}
+.page-section:has(.sfd) .fe-block{width:100%!important}
+.page-section:has(.sfd) .section-border,.page-section:has(.sfd) .section-background{display:none}
+.sqs-block:has(.sfd),.sqs-block:has(.sfd) .sqs-block-content{padding:0!important}
+.sfd{font-family:var(--sf-sans);color:var(--sf-ink);overflow:hidden;padding-bottom:clamp(72px,9vw,112px)}
+.sfd *{box-sizing:border-box}
+.sfd a{color:inherit;text-decoration:none}
+.sfd p,.sfd h2,.sfd h3,.sfd ol,.sfd figure,.sfd blockquote{margin:0}
+.sfd .w{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3vw,32px)}
+.sfd .sec{padding-top:clamp(72px,9vw,112px)}
+.sfd em{font-family:var(--sf-serif);font-weight:400;font-style:italic;color:var(--sf-c)}
+.sfd .eb{margin:0 0 14px;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sf-mute)}
+.sfd h2{font-size:clamp(38px,5vw,60px);line-height:1;font-weight:500;letter-spacing:-.02em}
+.sfd h2,.sfd h3{color:var(--sf-ink)!important}.sfd .how h2,.sfd .surf h2{color:var(--sf-g)!important}
+.sfd .lede{margin-top:18px;font-size:18px;line-height:1.6;color:var(--sf-mute)}
+.sfd .more{font-weight:600;border-bottom:2px solid var(--sf-c);padding-bottom:3px;white-space:nowrap}
+.sfd .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sfd .card{background:#fff;border:1.5px solid var(--sf-ln);border-radius:28px;transition:transform .4s cubic-bezier(.3,1.6,.5,1),border-color .4s}
+.sfd a.card:hover,.sfd .card.hv:hover{transform:translateY(-6px);border-color:var(--sf-c)}
+.sfd .ph{background:rgba(251,91,92,.14);outline:1.5px dashed var(--sf-c);outline-offset:2px;border-radius:4px}
+.sfd .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sfd .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+/* trust */
+.sfd .trust{margin-top:16px}
+.sfd .trust .card{padding:20px 24px;display:flex;gap:14px;align-items:center;font-size:15px;line-height:1.35}
+.sfd .trust svg{flex:0 0 40px}
+/* work carousel (27 Dec 2026): one card per site, each goes to its row on /work. Three fit on desktop; more scroll sideways, and the arrows only show when there is more to see. To add a site, copy one <li>. */
+.sfd .strip{display:flex;gap:20px;margin:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px max(clamp(18px,3vw,32px),calc((100vw - 1176px) / 2)) 8px;scroll-padding:0 max(clamp(18px,3vw,32px),calc((100vw - 1176px) / 2))}
+.sfd .strip::-webkit-scrollbar{display:none}
+.sfd .strip li{flex:0 0 min(378px,80vw);margin:0;scroll-snap-align:start}
+.sfd .wk{display:block;height:100%;overflow:hidden}
+.sfd .wk:focus-visible{outline:3px solid var(--sf-c);outline-offset:3px}
+.sfd .wk__p{display:flex;align-items:center;justify-content:center;padding:26px 28px;background:var(--bg)}
+.sfd .wk__d{position:relative;display:block;flex:0 1 330px;min-width:0;padding:0 12% 10% 0}
+.sfd .wk__f{display:block;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.sfd .wk__f i{display:flex;gap:5px;padding:7px 10px}
+.sfd .wk__f i b{width:7px;height:7px;border-radius:50%;background:var(--sf-ln)}
+.sfd .wk img{display:block;width:100%;height:auto;object-fit:cover;object-position:top}
+.sfd .wk__f img{aspect-ratio:1500/780}
+.sfd .wk__m{position:absolute;right:0;bottom:0;width:24%;padding:4px;background:#111512;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.sfd .wk__m img{aspect-ratio:600/1183;border-radius:10px}
+.sfd .wk__t{display:block;padding:18px 24px 22px}
+.sfd .wk__t b{display:block;font-size:22px;font-weight:500;line-height:1.25}
+.sfd .wk__t span{display:block;margin-top:4px;font-size:15px;color:var(--sf-mute)}
+.sfd .wk__nav{display:flex;align-items:center;gap:14px}
+.sfd .wk__nav .more{margin-right:6px}
+.sfd .wk__nav button[hidden]{display:none}
+@media (max-width:700px){.sfd .wk__nav{width:100%}.sfd .wk__nav .more{margin-right:auto}}
+/* quotes */
+.sfd .tq__row{display:flex;gap:64px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px max(clamp(18px,3vw,32px),calc((100vw - 1176px) / 2));scroll-padding:0 max(clamp(18px,3vw,32px),calc((100vw - 1176px) / 2))}
+.sfd .tq__row::-webkit-scrollbar{display:none}
+.sfd .tq{flex:0 0 min(980px,86vw);scroll-snap-align:start}
+.sfd .tq__m{display:block;height:100px;font-family:var(--sf-serif);font-size:220px;line-height:1;color:var(--sf-c)}
+.sfd .tq blockquote{font-size:clamp(32px,4.6vw,60px);line-height:1.08;font-weight:500;letter-spacing:-.02em}
+.sfd .tq figcaption{margin-top:28px;font-size:17px;color:var(--sf-mute)}
+.sfd .tq figcaption b{color:var(--sf-ink)}
+.sfd .tq__nav{display:flex;align-items:center;gap:14px}
+.sfd .tq__dots{display:flex;gap:8px}
+.sfd .tq__dots i{width:8px;height:8px;border-radius:99px;background:var(--sf-ln);transition:width .3s,background .3s}
+.sfd .tq__dots i.on{width:26px;background:var(--sf-c)}
+.sfd .tq__b{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--sf-ln);background:transparent;color:var(--sf-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,opacity .2s}
+.sfd .tq__b:hover{background:var(--sf-c);border-color:var(--sf-c)}
+.sfd .tq__b:disabled{opacity:.35;cursor:default;background:transparent;border-color:var(--sf-ln)}
+.sfd .tq__tag{display:inline-block;margin-left:10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sf-c);border:1.5px dashed var(--sf-c);border-radius:99px;padding:2px 10px;vertical-align:2px}
+/* what we do */
+.sfd .wwd{margin-top:40px}
+.sfd .wwd .card{padding:14px 14px 28px;display:flex;flex-direction:column}
+.sfd .wwd__pic{position:relative;height:190px;border-radius:18px;background:var(--sf-s);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:26px}
+.sfd .wwd__pic--dk{background:var(--sf-dk);align-items:center;padding:0}
+.sfd .wwd__pic .bar{display:block;width:46px;border-radius:8px}
+.sfd .wwd h3{margin:22px 12px 0;font-size:26px;font-weight:500;letter-spacing:-.01em}
+.sfd .wwd .card>p{margin:8px 12px 0;font-size:16px;line-height:1.55;color:var(--sf-mute)}
+.sfd .wwd .go{margin:20px 12px 0;font-size:15px}
+.sfd .wwd__pic--site{align-items:center;padding:0}
+.sfd .mini{width:78%;background:#fff;border:1.5px solid var(--sf-ln);border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(20,33,26,.12);transform:rotate(-2deg)}
+.sfd .mini__bar{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1.5px solid var(--sf-ln);font-style:normal}
+.sfd .mini__bar b{width:6px;height:6px;border-radius:50%;background:var(--sf-ln)}
+.sfd .mini__bar span{margin-left:6px;font-size:9px;color:var(--sf-mute)}
+.sfd .mini__hero{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;height:70px;margin:8px;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(20,38,28,.1),rgba(20,38,28,.7)),url(https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/d8a7bdc7-086f-4414-a543-952036ee3d32/sitefolk-beach-rock-pool-aerial.jpg?format=500w) center/cover}
+.sfd .mini__hero em{color:#fff;font-size:16px;line-height:1}
+.sfd .mini__hero u{display:block;width:42px;height:10px;border-radius:99px;background:var(--sf-c)}
+.sfd .mini__row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 8px 8px}
+.sfd .mini__row s{display:block;height:24px;border-radius:6px;background:var(--sf-s)}
+.sfd .mini__tag{position:absolute;right:12%;top:16px;background:var(--sf-c);color:#111512;font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px}
+.sfd .wwd__pic--chat{flex-direction:column;align-items:stretch;justify-content:center;gap:10px;padding:0 20px}
+.sfd .msg{max-width:84%;font-size:13px;line-height:1.35;padding:10px 14px;border-radius:16px}
+.sfd .msg--you{align-self:flex-start;background:rgba(244,241,234,.12);color:var(--sf-g);border-bottom-left-radius:4px}
+.sfd .msg--us{align-self:flex-end;display:flex;align-items:center;gap:8px;background:#fff;color:var(--sf-ink);border-bottom-right-radius:4px;font-weight:600}
+.sfd .tick{flex:0 0 20px;height:20px;border-radius:50%;background:#3E9B5F;color:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
+.sfd .x1,.sfd .x2{position:absolute;background:#fff;border:1.5px solid var(--sf-ln);border-radius:12px;padding:10px 12px;font-size:10px;line-height:1.35;box-shadow:0 10px 24px rgba(20,33,26,.1)}
+.sfd .x1{left:16px;top:18px;width:68%;display:flex;gap:10px;align-items:flex-start;transform:rotate(-3deg)}
+.sfd .x1 em{font-size:28px;line-height:1}
+.sfd .x1 b{display:block;font-size:11px}
+.sfd .x1 small{display:block;color:var(--sf-mute);font-size:9px}
+.sfd .x1 .x1__c{margin-top:4px;font-size:8px}
+.sfd .x2{right:14px;bottom:14px;width:64%;transform:rotate(3deg);border-radius:14px}
+.sfd .x2 b{display:block;font-size:11px;margin-bottom:6px}
+.sfd .x2 s{display:block;height:5px;border-radius:4px;background:var(--sf-s);margin-bottom:4px}
+.sfd .x2__b{display:flex;gap:6px;margin-top:8px}
+.sfd .x2__b i{flex:1;text-align:center;font-style:normal;font-weight:700;font-size:9px;padding:5px 0;border-radius:99px;background:var(--sf-c);color:#111512}
+/* steps */
+.sfd .how{background:var(--sf-dk);color:var(--sf-g);border-radius:32px;padding:clamp(36px,5vw,64px) clamp(22px,4.5vw,56px) clamp(32px,4.5vw,56px)}
+.sfd .how .eb{color:#C9D1BF}
+.sfd .how .head p{max-width:340px;font-size:17px;line-height:1.55;color:#C9D1BF}
+/* step line: same style as the How it works timeline (13 Dec 2026, owner: "restyle the line only") */
+.sfd .tk{position:relative;margin-top:44px}
+.sfd .tk__line{position:absolute;left:12.5%;right:12.5%;top:33px;height:3px;border-radius:3px;background-image:linear-gradient(90deg,rgba(244,241,234,.28) 50%,transparent 50%);background-size:12px 3px;overflow:hidden}
+.sfd .tk__fill{position:absolute;inset:0;background:var(--sf-c);transform-origin:left center}
+.sfd .tk__st{position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sfd .tk__st li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sfd .tk__dot{width:68px;height:68px;border-radius:50%;background:var(--sf-dk);border:2px solid var(--sf-c);display:flex;align-items:center;justify-content:center;color:var(--sf-c)}
+.sfd .tk__dot svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--sf-e)}
+.sfd .tk__st li:hover .tk__dot svg{transform:rotate(-14deg)}
+.sfd .tk__st li:last-child .tk__dot{background:var(--sf-c);color:#F6EEDD;box-shadow:0 0 0 6px rgba(251,91,92,.16)}
+.sfd .tk__st small{margin-top:16px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9D1BF}
+.sfd .tk__st li:last-child small{color:var(--sf-c)}
+.sfd .halo{transform-box:fill-box;transform-origin:center;animation:sfdhalo 3.2s ease-in-out infinite}
+@keyframes sfdhalo{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.45}}
+@keyframes sfdpulse2{0%,100%{box-shadow:0 0 0 6px rgba(251,91,92,.16)}50%{box-shadow:0 0 0 13px rgba(251,91,92,.08)}}
+.sfd .tk.sfa .tk__st li{opacity:0;transform:translateY(18px);transition:opacity .6s var(--sf-e),transform .6s var(--sf-e)}
+.sfd .tk.sfa .tk__fill{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.4,0,.2,1) .2s}
+.sfd .tk.sfa.in .tk__st li{opacity:1;transform:none}
+.sfd .tk.sfa.in .tk__fill{transform:none}
+.sfd .tk.sfa .tk__st li:nth-child(2){transition-delay:.25s}.sfd .tk.sfa .tk__st li:nth-child(3){transition-delay:.5s}.sfd .tk.sfa .tk__st li:nth-child(4){transition-delay:.75s}
+.sfd .tk.sfa.in .tk__st li:last-child .tk__dot{animation:sfdpulse2 3.2s ease-in-out 1.6s infinite}
+@media (max-width:1000px){.sfd .tk__dot{width:60px;height:60px}.sfd .tk__line{top:29px}}
+@media (prefers-reduced-motion:reduce){.sfd .tk__dot svg{transition:none}}
+.sfd .steps{list-style:none;padding:0;margin-top:20px}
+.sfd .stp{padding:12px 12px 26px;color:var(--sf-ink)}
+.sfd .stp .pic{height:170px;border-radius:18px;background:var(--sf-s);display:flex;align-items:center;justify-content:center}
+.sfd .stp .num{display:block;margin:20px 12px 0;font-family:var(--sf-serif);font-style:italic;font-size:22px;color:var(--sf-c)}
+.sfd .stp .t{display:block;margin:2px 12px 0;font-size:24px;font-weight:500}
+.sfd .stp .d{display:block;margin:6px 12px 0;font-size:15px;line-height:1.5;color:var(--sf-mute)}
+.sfd .stp--go{background:var(--sf-c);border-color:var(--sf-c);color:#111512}
+.sfd .stp--go .num,.sfd .stp--go .d{color:#111512}
+.sfd .stp--go .pic{background:rgba(255,255,255,.35)}
+.sfd .bub{font-size:12px;font-weight:600;background:#fff;border:1.5px solid var(--sf-ln);border-radius:14px;padding:7px 12px}
+.sfd .dt{width:6px;height:6px;border-radius:50%;background:var(--sf-ln)}
+.sfd .pulse{display:inline-block;width:12px;height:12px;border-radius:50%;background:#3E9B5F;animation:sfdpulse 2s infinite}
+@keyframes sfdpulse{0%{box-shadow:0 0 0 0 rgba(62,155,95,.5)}70%,100%{box-shadow:0 0 0 10px rgba(62,155,95,0)}}
+.sfd .how .foot{display:flex;justify-content:center;margin-top:40px}
+/* dashboard */
+.sfd .dash{padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,4vw,48px);align-items:center}
+.sfd .db{background:var(--sf-g);border:1.5px solid var(--sf-ln);border-radius:20px;overflow:hidden;font-size:13px}
+.sfd .db__bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1.5px solid var(--sf-ln)}
+.sfd .db__bar em{font-size:22px;line-height:1}
+.sfd .db__bar b{font-weight:600}
+.sfd .db__up{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--sf-mute);white-space:nowrap}
+.sfd .db__up:before{content:"";width:8px;height:8px;border-radius:50%;background:#3E9B5F}
+.sfd .db__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:12px}
+.sfd .db__card{background:#fff;border:1.5px solid var(--sf-ln);border-radius:14px;padding:14px}
+.sfd .db__h{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
+.sfd .db__ask{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;background:var(--sf-c);font-weight:600;color:#111512}
+.sfd .db__req{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--sf-s);line-height:1.3}
+.sfd .db__req:last-child{border-bottom:0}
+.sfd .pill{flex:0 0 auto;font-size:11px;padding:3px 8px;border-radius:99px;background:var(--sf-s);color:var(--sf-mute)}
+.sfd .pill--go{background:#C9D1BF;color:var(--sf-dk)}
+.sfd .db__tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sfd .db__t{background:var(--sf-g);border-radius:10px;padding:8px 2px;white-space:nowrap;text-align:center;font-size:10px;line-height:1.25;color:var(--sf-mute)}
+.sfd .db__t b{display:block;margin:2px 0;font-family:var(--sf-serif);font-weight:400;font-size:26px;line-height:1.1;color:var(--sf-ink)}
+.sfd .db__chart{display:flex;align-items:flex-end;gap:6px;height:92px;margin-top:12px;border-bottom:1px solid var(--sf-ln)}
+.sfd .db__chart i{flex:1;border-radius:4px 4px 0 0;background:#C9D1BF}
+.sfd .db__chart i:last-child{background:#2F4A3A}
+.sfd .db__m{display:flex;gap:6px;margin-top:4px;font-size:9px;color:var(--sf-mute)}
+.sfd .db__m span{flex:1;text-align:center}
+.sfd .note{margin-top:16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sf-mute)}
+/* Thirroul */
+.sfd .surf{position:relative;margin-top:clamp(72px,9vw,112px);overflow:hidden;color:var(--sf-g);scroll-margin-top:80px}
+.sfd .surf__bg{position:absolute;inset:0;background:url(https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/1796722797019-S5KUBA3G4P8UXE87P5Y1/unsplash-image-0v7BeBsQhCY.jpg?format=2500w) center/cover}
+.sfd .surf__in{position:relative;min-height:760px;padding:120px max(clamp(22px,3vw,32px),calc((100vw - 1176px) / 2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:linear-gradient(90deg,rgba(20,38,28,.88) 0%,rgba(20,38,28,.6) 50%,rgba(20,38,28,.15) 100%)}
+.sfd .surf .eb{color:var(--sf-g)}
+.sfd .surf h2{font-size:clamp(52px,7vw,84px)}
+.sfd .surf p.lede{color:#E6E9DD;font-size:19px;max-width:520px}
+.sfd .surf__addr{margin-top:22px;font-size:15px;color:#E6E9DD}
+.sfd .surf svg{width:100%;max-width:440px;height:auto;justify-self:center}
+/* blog */
+.sfd .post{padding:12px 12px 24px;display:block}
+.sfd .post__pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:var(--sf-s)}
+.sfd .post .tp{display:inline-block;margin:18px 10px 0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-c)}
+.sfd .post b{display:block;margin:8px 10px 0;font-size:22px;font-weight:500;line-height:1.25}
+.sfd .post span.l{display:block;margin:8px 10px 0;font-size:15px;color:var(--sf-mute)}
+@media (max-width:760px){.sfd .post .tp{margin-left:14px;margin-right:14px}.sfd .post b{margin:10px 14px 0}.sfd .post span.l{margin-left:14px;margin-right:14px}}
+/* FAQ */
+.sfd .faq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.sfd .ask{align-self:stretch;background:#FED6D6;border-radius:28px;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.sfd .ask__q{position:absolute;right:-20px;bottom:-70px;font-family:var(--sf-serif);font-style:italic;font-size:300px;line-height:1;color:var(--sf-c);opacity:.35}
+.sfd .ask__topo{position:absolute;inset:0;width:100%;height:100%}
+.sfd .ask>div{position:relative}
+.sfd .ask .lede{font-size:17px}
+.sfd .ask__t{display:block;font-size:20px;font-weight:500}
+.sfd .ask__s{display:block;margin-top:6px;color:var(--sf-mute)}
+.sfd .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sfd .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--sf-c);color:#111512!important;font-weight:600}
+.sfd .btn--o{background:transparent;border:1.5px solid var(--sf-ink)}
+.sfd .qs{border-top:1.5px solid var(--sf-ln)}
+.sfd .fq{border-bottom:1.5px solid var(--sf-ln)}
+.sfd .fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:22px;font-weight:500}
+.sfd .fq summary::-webkit-details-marker{display:none}
+.sfd .fq summary i{flex:0 0 36px;height:36px;border-radius:50%;border:1.5px solid var(--sf-ln);position:relative;transition:transform .3s,background .3s,border-color .3s}
+.sfd .fq summary i:before,.sfd .fq summary i:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--sf-ink);transform:translate(-50%,-50%)}
+.sfd .fq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.sfd .fq[open] summary i{transform:rotate(45deg);background:var(--sf-c);border-color:var(--sf-c)}
+.sfd .fq summary:hover i{border-color:var(--sf-c)}
+.sfd .fq p{padding:0 60px 26px 4px;font-size:17px;line-height:1.6;color:var(--sf-mute)}
+.sfd .fq p a{border-bottom:1.5px solid var(--sf-c)}
+/* hero (owner 13 Dec): text and buttons on the left, right under the heading */
+@media (min-width:1025px){.homepage #page-regions>section:first-child>.page-section:first-child .fluid-engine{grid-template-columns:236px 236px minmax(0,1fr)!important}.homepage #page-regions>section:first-child>.page-section:first-child .fe-block:has(h1){align-self:end!important;margin-bottom:22px!important}.homepage #page-regions>section:first-child>.page-section:first-child .fe-block:has(.sqs-block-html):not(:has(h1)){grid-area:2 / 1 / 3 / 3!important;max-width:560px}.homepage #page-regions>section:first-child>.page-section:first-child .fe-block:has(.sqs-block-button):not(:has(a[href*="/pricing"])){grid-area:3 / 1 / 4 / 2!important}.homepage #page-regions>section:first-child>.page-section:first-child .fe-block:has(a[href*="/pricing"]){grid-area:3 / 2 / 4 / 3!important}}
+@keyframes sfdfloat{50%{transform:translateY(-10px) rotate(-2deg)}}
+/* scroll motion */
+.sfd .draw{stroke-dasharray:2000;stroke-dashoffset:0}.sfd .grow{transform-origin:bottom}.sfd .pop{transform-origin:center;transform-box:fill-box}
+@supports (animation-timeline:view()){
+.sfd .rise{animation:sfdrise linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.sfd .draw{animation:sfddraw linear both;animation-timeline:view();animation-range:entry 5% cover 55%}
+.sfd .grow{animation:sfdgrow linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+.sfd .pop{animation:sfdpop linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.sfd .surf__bg{animation:sfdzoom linear both;animation-timeline:view()}
+}
+@keyframes sfdzoom{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes sfdfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sfdrise{from{opacity:0;transform:translateY(60px)}to{opacity:1}}
+@keyframes sfddraw{from{stroke-dashoffset:2000}to{stroke-dashoffset:0}}
+@keyframes sfdgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sfdpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sfd .rise,.sfd .draw,.sfd .grow,.sfd .pop,.sfd .stn i,.sfd .halo,.sfd .track__fill,.sfd .surf__bg,.sfd .pulse{animation:none!important}}
+/* tablet */
+@media (max-width:1100px){.sfd .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.sfd .trust .card{padding:16px 18px;font-size:14px}.sfd .trust svg{width:32px;height:32px;flex-basis:32px}}
+@media (max-width:900px){
+.sfd .dash,.sfd .faq,.sfd .surf__in{grid-template-columns:1fr}
+.sfd .trust{gap:10px}
+.sfd .faq{gap:24px}.sfd .ask{padding:30px;gap:28px}
+.sfd .fq summary{font-size:19px}.sfd .fq p{padding-right:4px}
+.sfd .tq__m{font-size:160px;height:72px}
+.sfd .tq__row{gap:32px}
+.sfd .tq{flex-basis:calc(100vw - 2 * clamp(18px,3vw,32px))}
+}
+@media (max-width:700px){.sfd .g3{grid-template-columns:1fr}.sfd .tk{display:none}.sfd .db__in{grid-template-columns:1fr}.sfd .trust .card{padding:12px 16px}.sfd .wwd__pic{height:150px}.sfd .stp .pic{height:140px}
+.sfd .blog{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:40px calc(-1 * clamp(18px,3vw,32px)) 0;padding:0 clamp(18px,3vw,32px)}.sfd .blog::-webkit-scrollbar{display:none}.sfd .blog .post{flex:0 0 min(340px,78vw);scroll-snap-align:center}}
+@media (max-width:640px){.sfd .g4{grid-template-columns:1fr}.sfd .db__tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sfd .surf h2{font-size:52px}}
+/* Questions box on a photo (13 Dec 2026, owner: "make this a background photo") */
+.sfd .ask{background:linear-gradient(180deg,rgba(20,38,28,.55) 0%,rgba(20,38,28,.35) 40%,rgba(20,38,28,.85) 100%),url(https://images.squarespace-cdn.com/content/v2/namespaces/website/libraries/6b14abb3718ea718f1f0eab2/97660162-8d2b-4eb4-ba65-817b77202608/sitefolk-surf-from-above.jpg?format=1500w) center/cover no-repeat;color:var(--sf-g)}
+.sfd .ask__topo,.sfd .ask__q{display:none}
+.sfd .ask h2{color:var(--sf-g)!important}
+.sfd .ask .eb,.sfd .ask .lede,.sfd .ask__s{color:#E6E9DD!important}
+.sfd .ask__t{color:var(--sf-g)}
+.sfd .ask .btn--o{border-color:rgba(244,241,234,.85);color:var(--sf-g)!important}
+.sfd .ask .btn--o:hover{background:var(--sf-g);color:var(--sf-ink)!important}
+</style>
+<div class="sfd">
+
+<div class="w"><div class="g3 trust">
+<div class="card"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#FB5B5C" stroke-width="2.5"/><path d="M12 21l5 5 11-12" fill="none" stroke="#FB5B5C" stroke-width="3" stroke-linecap="round"/></svg><span><b>Squarespace Circle</b> Partner since 2019</span></div>
+<div class="card"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="17" width="24" height="17" rx="4" fill="none" stroke="#FB5B5C" stroke-width="2.5"/><path d="M13 17v-4a7 7 0 0114 0v4" fill="none" stroke="#FB5B5C" stroke-width="2.5"/></svg><span><b>You own everything.</b> Always.</span></div>
+<div class="card"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s-11-10-11-18a11 11 0 0122 0c0 8-11 18-11 18z" fill="none" stroke="#FB5B5C" stroke-width="2.5"/><circle cx="20" cy="18" r="4" fill="#FB5B5C"/></svg><span><b>One local team</b> in Thirroul</span></div>
+</div></div>
+
+<section class="sec" id="work" aria-labelledby="sfd-work">
+<div class="w head"><div><p class="eb">Our work</p><h2 id="sfd-work">A few we <em>made earlier.</em></h2></div><span class="wk__nav"><a class="more" href="/work">See our work</a><button type="button" class="tq__b" data-w="-1" aria-label="Previous websites" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tq__b" data-w="1" aria-label="More websites" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+<ul class="strip">
+<li><a class="card wk" href="/work#wm"><span class="wk__p" style="--bg:#0F1B33"><span class="wk__d"><span class="wk__f"><i aria-hidden="true"><b></b><b></b><b></b></i><img src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/ae4e5c5d-129c-47bd-b0e0-63c1cb9c7acb/sitefolk-case-wm-desktop.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/ae4e5c5d-129c-47bd-b0e0-63c1cb9c7acb/sitefolk-case-wm-desktop.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/ae4e5c5d-129c-47bd-b0e0-63c1cb9c7acb/sitefolk-case-wm-desktop.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/ae4e5c5d-129c-47bd-b0e0-63c1cb9c7acb/sitefolk-case-wm-desktop.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/ae4e5c5d-129c-47bd-b0e0-63c1cb9c7acb/sitefolk-case-wm-desktop.jpg?format=1500w 1500w" sizes="300px" alt="" loading="lazy" width="1500" height="780"></span><span class="wk__m"><img src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b8a50781-9c47-403e-903f-aa5dadb1416a/sitefolk-case-wm-phone.jpg?format=300w" srcset="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b8a50781-9c47-403e-903f-aa5dadb1416a/sitefolk-case-wm-phone.jpg?format=300w 300w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b8a50781-9c47-403e-903f-aa5dadb1416a/sitefolk-case-wm-phone.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b8a50781-9c47-403e-903f-aa5dadb1416a/sitefolk-case-wm-phone.jpg?format=750w 750w" sizes="90px" alt="" loading="lazy" width="600" height="1183"></span></span></span><span class="wk__t"><b>WM Crane Hire</b><span>Crane hire &middot; Illawarra</span></span></a></li>
+<li><a class="card wk" href="/work#lush"><span class="wk__p" style="--bg:#0B2114"><span class="wk__d"><span class="wk__f"><i aria-hidden="true"><b></b><b></b><b></b></i><img src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/c2273eed-b45a-4790-a69a-ad0880e9746f/sitefolk-case-lush-desktop.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/c2273eed-b45a-4790-a69a-ad0880e9746f/sitefolk-case-lush-desktop.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/c2273eed-b45a-4790-a69a-ad0880e9746f/sitefolk-case-lush-desktop.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/c2273eed-b45a-4790-a69a-ad0880e9746f/sitefolk-case-lush-desktop.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/c2273eed-b45a-4790-a69a-ad0880e9746f/sitefolk-case-lush-desktop.jpg?format=1500w 1500w" sizes="300px" alt="" loading="lazy" width="1500" height="780"></span><span class="wk__m"><img src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/2d6b2480-005e-496d-9091-924820f5a8b7/sitefolk-case-lush-phone.jpg?format=300w" srcset="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/2d6b2480-005e-496d-9091-924820f5a8b7/sitefolk-case-lush-phone.jpg?format=300w 300w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/2d6b2480-005e-496d-9091-924820f5a8b7/sitefolk-case-lush-phone.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/2d6b2480-005e-496d-9091-924820f5a8b7/sitefolk-case-lush-phone.jpg?format=750w 750w" sizes="90px" alt="" loading="lazy" width="600" height="1183"></span></span></span><span class="wk__t"><b>Lush Lawns &amp; Gardens</b><span>Lawns and gardens &middot; Central Coast</span></span></a></li>
+<li><a class="card wk" href="/work#sitefolk"><span class="wk__p" style="--bg:#C9CFBC"><span class="wk__d"><span class="wk__f"><i aria-hidden="true"><b></b><b></b><b></b></i><img src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b66080e6-fb22-4c5c-ba45-ea21cf291fdd/sitefolk-case-sitefolk-desktop.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b66080e6-fb22-4c5c-ba45-ea21cf291fdd/sitefolk-case-sitefolk-desktop.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b66080e6-fb22-4c5c-ba45-ea21cf291fdd/sitefolk-case-sitefolk-desktop.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b66080e6-fb22-4c5c-ba45-ea21cf291fdd/sitefolk-case-sitefolk-desktop.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/b66080e6-fb22-4c5c-ba45-ea21cf291fdd/sitefolk-case-sitefolk-desktop.jpg?format=1500w 1500w" sizes="300px" alt="" loading="lazy" width="1500" height="780"></span><span class="wk__m"><img src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/51b2fa21-af29-47b9-9b38-75feebe42b6c/sitefolk-case-sitefolk-phone.jpg?format=300w" srcset="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/51b2fa21-af29-47b9-9b38-75feebe42b6c/sitefolk-case-sitefolk-phone.jpg?format=300w 300w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/51b2fa21-af29-47b9-9b38-75feebe42b6c/sitefolk-case-sitefolk-phone.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/51b2fa21-af29-47b9-9b38-75feebe42b6c/sitefolk-case-sitefolk-phone.jpg?format=750w 750w" sizes="90px" alt="" loading="lazy" width="600" height="1183"></span></span></span><span class="wk__t"><b>Sitefolk</b><span>Website design &middot; Thirroul</span></span></a></li>
+</ul>
+</section>
+
+<section class="sec" aria-label="Kind words from clients">
+<div class="w head"><p class="eb" style="margin:0">Kind words</p><span class="tq__nav"><button type="button" class="tq__b" data-d="-1" aria-label="Previous quote" disabled><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="tq__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><button type="button" class="tq__b" data-d="1" aria-label="Next quote"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+<div class="tq__row" tabindex="0" aria-label="Client quotes, scroll sideways">
+<figure class="tq"><span aria-hidden="true" class="tq__m">&ldquo;</span><blockquote>Thank you Sitefolk for the <em>amazing work</em> you did creating my new website!</blockquote><figcaption><b>Maree Becker</b> &middot; Lifeskills Learning</figcaption></figure>
+<figure class="tq"><span aria-hidden="true" class="tq__m">&ldquo;</span><blockquote>Working with Sitefolk on our website <em>was a dream!</em></blockquote><figcaption><b>K Bussey</b> &middot; ITANA</figcaption></figure>
+<figure class="tq"><span aria-hidden="true" class="tq__m">&ldquo;</span><blockquote>My new website &hellip; has been <em>a source of great satisfaction.</em></blockquote><figcaption><b>Larissa Neilson</b> &middot; Riesers</figcaption></figure>
+<figure class="tq"><span aria-hidden="true" class="tq__m">&ldquo;</span><blockquote>Whether it&rsquo;s a quick fix or a more detailed request, Sitefolk <em>consistently delivers</em> with efficiency and expertise.</blockquote><figcaption><b>Sarah</b> &middot; WM Crane Hire</figcaption></figure>
+</div>
+</section>
+
+<section class="sec w" aria-labelledby="sfd-wwd">
+<p class="eb">What we do</p><h2 id="sfd-wwd">Build it. Look after it. <em>Done.</em></h2>
+<div class="g3 wwd">
+<a class="card" href="/pricing"><div class="wwd__pic wwd__pic--site" aria-hidden="true"><div class="mini"><i class="mini__bar"><b></b><b></b><b></b><span>yourbusiness.com.au</span></i><span class="mini__hero"><em>Open 7 days.</em><u></u></span><span class="mini__row"><s class="grow"></s><s class="grow"></s><s class="grow"></s></span></div><span class="mini__tag pop">Live</span></div><h3>We build it</h3><p>Pick a size, add what you need. Launched on your own domain.</p><span class="go"><span class="more">See pricing &rarr;</span></span></a>
+<a class="card" href="/pricing"><div class="wwd__pic wwd__pic--dk wwd__pic--chat" aria-hidden="true"><span class="msg msg--you rise">Can you add our new opening hours?</span><span class="msg msg--us rise"><i class="tick">&#10003;</i>Done. They're live now.</span></div><h3>Updates when you ask</h3><p>Ask for a change and it's done. No logins, no fuss.</p><span class="go"><span class="more">Care plans &rarr;</span></span></a>
+<div class="card hv"><div class="wwd__pic" aria-hidden="true" style="display:block;padding:0"><div class="x1 rise"><em>sf.</em><span><b>The Sitefolk team</b><small>Websites for local businesses</small><small>0403 393 059 &middot; sitefolk.com.au</small><small class="x1__c">Signature by Sitefolk</small></span></div><div class="x2 rise"><b>Your privacy, your choice</b><s></s><s style="width:70%"></s><span class="x2__b"><i>Reject all</i><i>Accept all</i></span></div></div><h3>Free extras</h3><p>Email signatures and a cookie banner, free with every site.</p><span class="go"><a class="more" href="/signatures">Signatures &rarr;</a> &nbsp; <a class="more" href="/cookie-consent">Cookie banner &rarr;</a></span></div>
+</div>
+</section>
+
+<section class="sec w" id="how" aria-labelledby="sfd-how">
+<div class="how">
+<div class="head"><div><p class="eb">How it works</p><h2 id="sfd-how">Four steps to <em>live.</em></h2></div><p>No jargon, no surprises. You always know what happens next.</p></div>
+<div class="tk" aria-hidden="true"><span class="tk__line"><span class="tk__fill"></span></span><ol class="tk__st"><li><span class="tk__dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><small>Brief</small></li><li><span class="tk__dot"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></svg></span><small>Chat</small></li><li><span class="tk__dot"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></span><small>Build</small></li><li><span class="tk__dot"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><small>Live</small></li></ol></div>
+<ol class="g4 steps">
+<li class="card stp rise"><div class="pic" aria-hidden="true"><div style="width:78%;background:#F3EAD8;border-radius:6px;padding:14px;transform:rotate(-3deg);box-shadow:0 10px 20px rgba(0,0,0,.12);font-size:12px;color:#2B2A24"><em style="font-size:18px;color:#2B2A24">Dear Sitefolk,</em><br>I'm after a <b style="color:#FB5B5C;border-bottom:1.5px dashed #FB5B5C">5 page site</b></div></div><span class="num">01</span><b class="t">Brief</b><span class="d">Send us a message about your build below. It takes a minute.</span></li>
+<li class="card stp rise"><div class="pic" aria-hidden="true" style="flex-direction:column;gap:8px;align-items:stretch;padding:0 22px"><span class="bub" style="align-self:flex-start">Five pages?</span><span class="bub" style="align-self:flex-end;background:#FB5B5C;border-color:#FB5B5C;color:#111512">Yes, and a menu</span><span class="bub" style="align-self:center;border-radius:99px;font-size:11px">Start date set &#10003;</span></div><span class="num">02</span><b class="t">Chat</b><span class="d">We chat through your pages and pick a start date.</span></li>
+<li class="card stp rise"><div class="pic" aria-hidden="true"><div style="width:80%;background:#fff;border:1.5px solid #D0D4C5;border-radius:10px;padding:10px"><div style="display:flex;gap:4px"><i class="dt"></i><i class="dt"></i><i class="dt"></i></div><div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:8px"><i class="grow" style="height:34px;border-radius:5px;background:#14261C"></i><i class="grow" style="height:34px;border-radius:5px;background:#FB5B5C"></i><i class="grow" style="height:14px;border-radius:5px;background:#E6E9DD"></i><i class="grow" style="height:14px;border-radius:5px;background:#E6E9DD"></i></div><span style="display:block;margin-top:8px;font-size:10px;font-weight:600;color:#4A564E">Preview ready to check</span></div></div><span class="num">03</span><b class="t">Build</b><span class="d">We build it. You check a preview and ask for changes.</span></li>
+<li class="card stp stp--go rise"><div class="pic" aria-hidden="true"><div style="width:82%;background:#fff;border-radius:10px;padding:10px;box-shadow:0 12px 24px rgba(0,0,0,.15)"><div style="background:#F4F1EA;border-radius:99px;padding:5px 10px;font-size:10px;color:#4A564E">yourbusiness.com.au</div><div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600"><span class="pulse"></span>Live and looked after</div></div></div><span class="num">04</span><b class="t">Launch</b><span class="d">Your site goes live on your domain. We look after it.</span></li>
+</ol>
+<div class="foot"><a class="more" href="/pricing">See the full process &rarr;</a></div>
+</div>
+</section>
+
+<section class="sec w" aria-labelledby="sfd-dash">
+<div class="card dash">
+<div><p class="eb">Your dashboard</p><h2 id="sfd-dash">See how your site is <em>doing.</em></h2><p class="lede">Every Sitefolk website gets a plain dashboard: enquiries, visitors and how people find you, where each request is up to, and how many people found you this month.</p></div>
+<div class="db" role="img" aria-label="Example client dashboard: a button to request a change, requests with their status, this month's numbers and a visitors chart">
+<div class="db__bar" aria-hidden="true"><em>sf.</em><b>Your business</b><span class="db__up">Site is up</span></div>
+<div class="db__in" aria-hidden="true">
+<div class="db__card"><span class="db__h">Ask for <em>something</em></span><span class="db__ask">+ Request a change</span><div class="db__req"><span>New opening hours</span><span class="pill pill--go">In progress</span></div><div class="db__req"><span>Swap the home page photo</span><span class="pill">Done</span></div><div class="db__req"><span>Add a FAQ page</span><span class="pill">Done</span></div></div>
+<div class="db__card"><span class="db__h">How your site is <em>doing</em></span><div class="db__tiles"><span class="db__t">Enquiries<b>12</b>up 1</span><span class="db__t">Visitors<b>684</b>up 9%</span><span class="db__t">Seen on Google<b>4.1k</b>steady</span><span class="db__t">Google clicks<b>260</b>up 9%</span></div><div class="db__chart"><i class="grow" style="height:58%"></i><i class="grow" style="height:71%"></i><i class="grow" style="height:76%"></i><i class="grow" style="height:85%"></i><i class="grow" style="height:92%"></i><i class="grow" style="height:100%"></i></div><div class="db__m"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="surf" id="about" aria-labelledby="sfd-about">
+<div class="surf__bg" aria-hidden="true"></div>
+<div class="surf__in">
+<div><p class="eb">About Sitefolk</p><h2 id="sfd-about">Made in <em>Thirroul.</em></h2><p class="lede">A small studio between the escarpment and the sea. We build good looking Squarespace sites for local businesses, then stick around to look after them. When you call, you talk to the team who built your site.</p><p class="surf__addr">1/426 Lawrence Hargrave Drive, Thirroul NSW 2515</p></div>
+<svg viewBox="0 0 400 420" role="img" aria-label="Map of the northern Illawarra coast from Stanwell Park to Wollongong, with a pin on Thirroul"><path d="M232 10 C214 70 222 110 200 150 S176 230 160 270 S126 340 106 410" fill="none" stroke="rgba(244,241,234,.45)" stroke-width="1.5" stroke-dasharray="2 5"/><text x="92" y="120" fill="rgba(244,241,234,.55)" font-family="Instrument Sans, sans-serif" font-size="11" letter-spacing="2">ESCARPMENT</text><path d="M270 10 C252 64 268 96 244 136 S222 208 204 246 S172 316 154 352 S124 396 114 410" fill="none" stroke="rgba(244,241,234,.3)" stroke-width="1.5" stroke-dasharray="8 4 1 4"/><g fill="#F4F1EA"><circle cx="292" cy="40" r="3.5"/><circle cx="287" cy="88" r="3.5"/><circle cx="247" cy="180" r="3.5"/><circle cx="219" cy="262" r="3.5"/><circle cx="200" cy="300" r="3.5"/><circle cx="160" cy="376" r="3.5"/></g><path class="draw" d="M300 10 C280 60 300 90 270 130 S250 200 230 240 S200 300 180 340 S150 390 140 410" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/><path d="M340 20 C330 80 340 120 320 170 S300 260 280 320" fill="none" stroke="rgba(244,241,234,.35)" stroke-width="2" stroke-dasharray="6 8"/><text x="318" y="290" fill="rgba(244,241,234,.6)" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="18" transform="rotate(-70 318 290)">Tasman Sea</text><path d="M281 106 q8 8 4 20" fill="none" stroke="#FB5B5C" stroke-width="4" stroke-linecap="round"/><text x="296" y="120" fill="rgba(244,241,234,.8)" font-family="Instrument Sans, sans-serif" font-size="12">Sea Cliff Bridge</text><g fill="rgba(244,241,234,.75)" font-family="Instrument Sans, sans-serif" font-size="13" text-anchor="end"><text x="283" y="44">Stanwell Park</text><text x="278" y="92">Coalcliff</text><text x="238" y="184">Austinmer</text><text x="210" y="266">Bulli</text><text x="191" y="304">Woonona</text><text x="151" y="380">Wollongong</text></g><g class="pop"><circle class="halo" cx="238" cy="222" r="18" fill="rgba(251,91,92,.28)"/><circle cx="238" cy="222" r="10" fill="#FB5B5C"/></g><text x="220" y="230" fill="#F4F1EA" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="30" text-anchor="end">Thirroul</text><g transform="translate(372 46)" fill="none" stroke="rgba(244,241,234,.7)" stroke-width="1.5"><circle r="16"/><path d="M0 -11 L5 4 L0 1 L-5 4 Z" fill="rgba(244,241,234,.7)"/></g><text x="372" y="80" fill="rgba(244,241,234,.7)" font-family="Instrument Sans, sans-serif" font-size="11" text-anchor="middle">N</text></svg>
+</div>
+</section>
+
+<section class="sec w" aria-labelledby="sfd-blog">
+<div class="head"><div><p class="eb">From the blog</p><h2 id="sfd-blog">Tips for your <em>website.</em></h2></div><a class="more" href="/blog">All posts &rarr;</a></div>
+<div class="g4 blog" style="margin-top:40px">
+<a class="card post rise" href="/blog/small-business-website-essentials"><img class="post__pic" src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/1797233372885-30PCNSM9OXEJM1SLZY79/unsplash-image-LkOvdJWyRDQ.jpg?format=750w" alt="Wollongong Harbour lighthouse on the breakwater" loading="lazy"><span class="tp">Website basics</span><b>What a small business website really needs</b></a>
+<a class="card post rise" href="/blog/get-found-on-google-illawarra"><img class="post__pic" src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/9a9c79c8-e2c8-442b-983d-606113f2bff8/sitefolk-sea-cliff-bridge-aerial.jpg?format=750w" alt="Sea Cliff Bridge and the coast from above" loading="lazy"><span class="tp">Getting found</span><b>How to get found on Google in Wollongong and the Illawarra</b></a>
+<a class="card post rise" href="/blog/do-australian-websites-need-a-cookie-banner"><img class="post__pic" src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/1797233473785-W5OSVWZQ710JB7TM4WPT/unsplash-image-IZbSPtBDxrY.jpg?format=750w" alt="Old timber jetty on Lake Illawarra" loading="lazy"><span class="tp">Privacy</span><b>Do Australian websites need a cookie banner?</b></a>
+<a class="card post rise" href="/blog/squarespace-vs-agency"><img class="post__pic" src="https://images.squarespace-cdn.com/content/v1/6b14abb3718ea718f1f0eab2/1797233536901-BLGJK0HS7EFN2C4MK2W8/unsplash-image-efOgkiiCdqU.jpg?format=750w" alt="A lone tree at sunrise by the water near Wollongong" loading="lazy"><span class="tp">Choosing a website</span><b>Squarespace or a big agency: what you’re really paying for</b></a>
+</div>
+</section>
+
+<section class="sec w" id="faq" aria-labelledby="sfd-faq">
+<div class="faq">
+<div class="ask"><svg class="ask__topo" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#FB5B5C" stroke-width="1.5" stroke-linejoin="round" opacity=".3"><path d="M368 467Q369 470 369 473Q369 476 367 478Q365 480 362 482Q359 484 356 485Q353 486 351 487Q348 488 346 489Q344 490 342 492Q341 494 338 495Q336 497 333 498Q330 498 327 498Q324 498 321 498Q318 497 315 496Q312 495 309 494Q306 493 304 491Q301 490 299 488Q298 485 297 483Q296 480 297 477Q297 475 298 472Q299 470 300 468Q301 466 301 464Q301 461 301 459Q301 456 302 454Q302 451 304 449Q306 447 309 445Q312 444 315 444Q318 443 321 444Q324 444 327 444Q330 444 333 444Q336 444 338 444Q341 445 344 445Q347 446 349 448Q351 449 353 451Q355 453 357 455Q359 456 361 458Q363 460 365 462Q367 465 368 467Z"/><path d="M403 465Q406 470 407 476Q408 481 405 486Q402 492 397 495Q391 499 385 501Q379 504 373 505Q368 507 363 509Q359 511 355 514Q351 516 346 519Q341 522 336 523Q330 525 324 525Q318 525 312 524Q307 523 301 521Q295 520 289 518Q283 516 277 513Q272 510 267 506Q263 502 261 496Q259 491 261 485Q262 480 264 475Q267 470 270 466Q272 462 273 458Q275 453 275 449Q275 444 276 439Q278 434 281 429Q284 425 289 421Q294 418 300 417Q306 416 312 416Q318 415 324 416Q330 416 336 416Q342 416 347 417Q353 418 359 420Q364 422 368 425Q373 428 376 432Q380 436 382 440Q385 444 389 448Q392 451 396 456Q400 460 403 465Z"/><path d="M416 464Q418 470 421 477Q425 484 427 492Q430 500 430 508Q429 517 424 524Q419 531 410 535Q401 540 392 542Q382 544 373 545Q364 546 355 548Q347 549 339 551Q330 552 321 552Q312 553 304 551Q295 549 287 545Q280 541 273 537Q267 532 260 527Q254 522 247 517Q240 512 234 506Q228 500 224 493Q221 486 221 478Q222 470 226 463Q231 456 237 450Q244 444 250 439Q255 435 259 429Q263 424 266 417Q269 410 273 403Q278 396 285 390Q292 384 301 381Q310 378 320 378Q330 378 339 380Q349 382 358 385Q367 387 375 391Q383 394 391 399Q398 403 403 410Q408 416 411 423Q413 431 413 438Q413 445 413 452Q414 458 416 464Z"/><path d="M482 459Q482 470 477 480Q473 491 467 500Q461 509 455 518Q449 526 442 534Q434 542 425 548Q415 553 404 557Q393 560 382 561Q371 562 361 563Q350 564 340 566Q330 569 319 573Q307 576 294 579Q280 582 267 581Q253 579 242 573Q231 567 224 557Q218 547 215 537Q212 526 211 516Q209 506 207 497Q205 488 202 479Q199 470 197 460Q196 451 197 441Q199 431 205 422Q210 413 218 406Q226 398 234 392Q243 385 252 378Q261 372 271 366Q281 360 293 356Q305 353 317 354Q330 355 341 359Q353 364 362 371Q371 378 379 383Q387 389 396 392Q406 396 417 399Q429 402 441 407Q454 411 464 419Q474 427 479 437Q483 448 482 459Z"/><path d="M518 457Q526 470 528 484Q529 499 522 512Q514 525 500 534Q486 544 471 550Q455 556 442 561Q428 566 417 571Q405 577 394 583Q383 590 371 595Q358 600 344 602Q330 605 316 604Q301 603 288 600Q274 597 260 593Q246 590 231 586Q216 581 202 575Q188 568 177 558Q167 547 163 534Q158 521 161 508Q163 494 168 482Q173 470 177 459Q181 448 182 437Q183 426 183 413Q184 401 187 387Q191 374 200 363Q209 352 223 345Q237 338 254 336Q270 334 285 335Q301 335 315 336Q330 337 344 338Q358 339 372 341Q386 344 398 350Q411 355 421 363Q431 371 439 380Q448 389 456 398Q465 406 475 415Q486 424 497 434Q509 444 518 457Z"/><path d="M502 458Q507 470 515 484Q523 498 529 515Q535 531 532 548Q530 565 519 579Q508 592 490 601Q472 609 453 613Q434 618 416 620Q398 623 381 626Q364 629 347 632Q330 635 312 635Q295 635 278 630Q261 626 246 618Q231 610 218 601Q205 592 192 583Q178 574 164 565Q150 555 137 543Q125 531 118 516Q111 502 113 486Q115 470 124 456Q134 442 146 430Q159 419 169 409Q179 399 186 387Q193 376 199 362Q205 348 214 333Q224 319 238 308Q253 297 272 292Q291 287 310 287Q330 288 349 291Q368 295 385 300Q403 305 420 312Q437 319 451 328Q465 338 475 351Q485 364 489 378Q493 393 493 407Q494 421 495 434Q497 446 502 458Z"/><path d="M564 454Q570 470 570 487Q570 505 563 521Q556 537 546 552Q535 567 524 581Q512 595 500 610Q487 624 472 637Q457 650 437 658Q417 667 395 668Q373 669 351 663Q330 657 312 647Q294 638 278 630Q262 623 245 619Q227 616 206 614Q185 612 162 607Q139 601 119 590Q100 579 88 562Q76 546 73 527Q70 508 73 489Q76 470 81 452Q87 435 94 418Q100 401 110 386Q121 371 135 359Q150 346 169 339Q188 331 207 327Q226 322 243 318Q261 314 277 307Q293 300 312 290Q330 281 352 273Q374 265 398 264Q422 263 443 271Q464 280 479 295Q493 310 502 328Q511 345 518 362Q525 378 533 393Q540 407 549 422Q558 437 564 454Z"/><path d="M566 452Q560 470 558 486Q557 503 560 521Q562 539 563 560Q563 580 557 601Q550 621 534 638Q519 655 498 666Q477 678 453 686Q430 694 405 700Q381 706 355 709Q330 713 304 710Q279 708 256 699Q233 689 216 673Q199 657 187 639Q176 620 167 605Q157 589 144 577Q131 564 113 552Q95 540 76 525Q57 509 45 490Q33 470 33 449Q33 427 44 408Q55 388 73 372Q90 356 107 343Q125 329 142 316Q159 303 177 290Q194 278 215 268Q236 258 259 254Q283 250 306 251Q330 252 353 256Q375 260 398 263Q421 266 445 269Q469 272 494 279Q519 285 540 298Q561 311 573 330Q585 349 585 372Q585 394 579 414Q572 435 566 452Z"/><path d="M607 451Q619 470 626 492Q633 514 630 536Q627 559 614 579Q602 599 584 615Q566 632 546 647Q527 662 506 677Q486 691 462 703Q439 715 412 722Q385 728 358 726Q330 724 305 715Q279 706 257 696Q234 685 212 677Q190 669 164 664Q138 658 109 650Q81 642 55 627Q30 612 15 590Q1 568 1 543Q1 518 11 494Q22 470 36 450Q50 430 62 412Q74 394 83 376Q93 358 103 339Q113 321 129 305Q144 288 164 276Q184 263 207 254Q230 245 254 236Q278 227 304 218Q330 209 360 202Q389 195 421 195Q452 195 480 206Q508 218 526 239Q545 260 554 285Q562 310 565 334Q568 357 572 377Q577 396 586 414Q596 432 607 451Z"/></g></svg><span class="ask__q" aria-hidden="true">?</span>
+<div><p class="eb">Questions</p><h2 id="sfd-faq">Good to <em>know.</em></h2><p class="lede">The things people ask us most, answered straight.</p></div>
+<div><span class="ask__t">Still got a question?</span><span class="ask__s">Ask us. You'll talk to the team who builds your site.</span><div class="btns"><a class="btn" href="tel:0403393059">Call 0403 393 059</a><a class="btn btn--o" href="mailto:info@sitefolk.com.au">Email us</a></div></div>
+</div>
+<div class="qs">
+<details class="fq" name="sfdfaq" open><summary>Do I own my website?<i aria-hidden="true"></i></summary><p>Yes. Your site, domain and content are yours. Always. If you ever move on, you take everything with you.</p></details>
+<details class="fq" name="sfdfaq"><summary>Do I have to make changes myself?<i aria-hidden="true"></i></summary><p>No. Ask us and we make the change for you. At handover you get a welcome pack with your logins, links and simple guides.</p></details>
+<details class="fq" name="sfdfaq"><summary>How long does it take?<i aria-hidden="true"></i></summary><p>Usually a few weeks from your brief to going live. We can move faster or take it slower, whatever suits you.</p></details>
+<details class="fq" name="sfdfaq"><summary>How much does it cost?<i aria-hidden="true"></i></summary><p>A website is $1,000 for the first page and $225 for each extra page. Care is $50 a week. Every price is fixed and agreed before we start. Work out yours on <a href="/pricing">Pricing</a>.</p></details>
+<details class="fq" name="sfdfaq"><summary>I already have a website. Can you help?<i aria-hidden="true"></i></summary><p>Yes. We look at what you have, then rebuild it on Squarespace and keep your domain.</p></details>
+<details class="fq" name="sfdfaq"><summary>What does looking after it mean?<i aria-hidden="true"></i></summary><p>Updates when you ask, plus weekly backups, a monthly report and health checks in the background, and a dashboard to see how your site is doing.</p></details>
+</div>
+</div>
+</section>
+
+</div>
+<script>
+(function(){
+  var root = document.querySelector(".sfd"); if (!root) return;
+  /* quotes: arrows step through, dots show which one */
+  var row = root.querySelector(".tq__row"), qs = root.querySelectorAll(".tq"), dots = root.querySelectorAll(".tq__dots i"), prev = root.querySelector(".tq__b[data-d='-1']"), next = root.querySelector(".tq__b[data-d='1']"), cur = 0;
+  function at(){ var x = row.scrollLeft + qs[0].offsetLeft, i = 0; qs.forEach(function(q, n){ if (Math.abs(q.offsetLeft - x) < Math.abs(qs[i].offsetLeft - x)) i = n; }); return i; }
+  function show(i){ cur = i; dots.forEach(function(d, n){ d.classList.toggle("on", n === i); }); prev.disabled = i === 0; next.disabled = i === qs.length - 1; }
+  [prev, next].forEach(function(b){ b.addEventListener("click", function(){ var i = Math.max(0, Math.min(qs.length - 1, cur + +b.dataset.d)); row.scrollTo({left: qs[i].offsetLeft - qs[0].offsetLeft, behavior: "smooth"}); show(i); }); });
+  row.addEventListener("scroll", function(){ show(at()); }, {passive: true});
+  /* work carousel: arrows only when some websites are off screen */
+  var st = root.querySelector(".strip"), wb = root.querySelectorAll("[data-w]");
+  function wk(){ var m = st.scrollWidth - st.clientWidth, x = st.scrollLeft; wb.forEach(function(b){ b.hidden = m < 8; b.disabled = +b.dataset.w < 0 ? x < 8 : x > m - 8; }); }
+  wb.forEach(function(b){ b.addEventListener("click", function(){ st.scrollBy({left: +b.dataset.w * (st.firstElementChild.offsetWidth + 20), behavior: "smooth"}); }); });
+  st.addEventListener("scroll", wk, {passive: true}); addEventListener("resize", wk); wk();
+  /* FAQ: only one answer open at a time */
+  var fqs = root.querySelectorAll(".fq");
+  fqs.forEach(function(d){ d.addEventListener("toggle", function(){ if (d.open) fqs.forEach(function(o){ if (o !== d) o.open = false; }); }); });
+})();
+</script>
+<script>(function(){var t=document.querySelector(".sfd .tk");if(!t||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;t.classList.add("sfa");var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){t.classList.add("in");o.disconnect()}},{threshold:.35});o.observe(t)})();</script>
