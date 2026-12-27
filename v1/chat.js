@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.9.0
+ * Sitefolk Chatbox v1.9.1
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -165,7 +165,7 @@
     }
     var foot = h("div", { class: "ft" }, []);
     if (cfg.credit !== false) {
-      var cr = h("a", { class: "cr", href: "https://www.sitefolk.com.au/?utm_source=website-chat&utm_medium=chat-widget&utm_content=" + encodeURIComponent(SITE), target: "_blank", rel: "noopener", "aria-label": "Chat by Sitefolk" }, [h("span", { text: "Chat by" })]);
+      var cr = h("a", { class: "cr", href: "https://www.sitefolk.com.au/website-chat?utm_source=website-chat&utm_medium=chat-widget&utm_campaign=chat-credit&utm_content=" + encodeURIComponent(SITE), target: "_blank", rel: "noopener", "aria-label": "Chat by Sitefolk" }, [h("span", { text: "Chat by" })]);
       var lg = document.createElement("img"); lg.src = LOGO; lg.alt = ""; lg.width = 62; lg.height = 15; cr.appendChild(lg);
       foot.appendChild(cr);
     }
