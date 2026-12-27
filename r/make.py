@@ -13,6 +13,9 @@ CLIENTS = [
     # Not in our Google account: this is Google's public review link for the listing (its place ID)
     {'slug': 'wm-crane-hire', 'name': 'WM Crane Hire', 'address': 'https://www.wmcranehire.com.au/review',
      'google': 'https://search.google.com/local/writereview?placeid=ChIJyaDnE68QE2sR0frxMAjbdCg', 'bg': '#0B0B0C', 'button': '#FFC20E', 'ink': '#0B0B0C'},
+    # The older Sitefolk listing that already has the reviews, not the newer unverified one in the accounts@ login
+    {'slug': 'sitefolk', 'name': 'Sitefolk', 'address': 'https://www.sitefolk.com.au/review',
+     'google': 'https://search.google.com/local/writereview?placeid=ChIJbXCz9VSxEmsRbs9DUfM81AI', 'bg': '#14261C', 'button': '#FB5B5C', 'ink': '#14211A'},
 ]
 PAGE = '''<!doctype html>
 <html lang="en-AU">
