@@ -1,5 +1,5 @@
 /*!
- * Sitefolk Chatbox v1.9.1
+ * Sitefolk Chatbox v1.9.2
  * https://kit.sitefolk.com.au/v1/chat.js
  *
  * A small scripted chat for Sitefolk websites: quick answer buttons, then a way to reach the business
@@ -353,6 +353,7 @@
         .then(function (j) {
           if (!j || !j.ok) throw new Error((j && j.error) || "fail");
           count("sent"); flush(); doneView(ho, before);
+          document.dispatchEvent(new CustomEvent("sitefolk:enquiry", { detail: { kind: "chat" } }));   // for the Enquiry tracker (track.js), if the site has it
         })
         .catch(function () {
           send.disabled = false; send.textContent = "Send message";
