@@ -1,7 +1,7 @@
 {
   "site": "sitefolk",
   "name": "Sitefolk",
-  "updated": "2026-12-20T22:45:49.460Z",
+  "updated": "2026-12-27T00:15:52.238Z",
   "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
   "v": 1,
   "enabled": true,
@@ -62,7 +62,7 @@
   "handoffs": {
     "call": {
       "on": true,
-      "number": "0400990476"
+      "number": "0403 393 059"
     },
     "email": {
       "on": false,
