@@ -10,6 +10,9 @@ API = 'https://script.google.com/macros/s/AKfycbwaBwG3bnQPT46T_uwIY_l6dx1XrWKfWH
 CLIENTS = [
     {'slug': 'lush-lawns-gardens', 'name': 'Lush Lawns & Gardens', 'address': 'https://www.lushlawns.com.au/review',
      'google': 'https://g.page/r/Ca5Rr9h-mWo_EBM/review', 'bg': '#0A2513', 'button': '#8CE600', 'ink': '#0A2513'},
+    # Not in our Google account: this is Google's public review link for the listing (its place ID)
+    {'slug': 'wm-crane-hire', 'name': 'WM Crane Hire', 'address': 'https://www.wmcranehire.com.au/review',
+     'google': 'https://search.google.com/local/writereview?placeid=ChIJyaDnE68QE2sR0frxMAjbdCg', 'bg': '#0B0B0C', 'button': '#FFC20E', 'ink': '#0B0B0C'},
 ]
 PAGE = '''<!doctype html>
 <html lang="en-AU">
