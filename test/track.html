@@ -1,0 +1,31 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiry tracker test</title>
+<script>window.SitefolkConsentConfig={siteName:"Enquiry tracker test",cookieName:"sf_consent_track_test",policyUrl:"https://www.sitefolk.com.au/privacy-policy",theme:{accent:"#FB5B5C",accentText:"#111512"}};</script>
+<script src="../v1/consent.js" data-site="track-test"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F1EA;color:#14211A;font:16px/1.5 "Instrument Sans",system-ui,sans-serif;padding:32px 16px 160px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0}h1{font-size:34px;margin-bottom:10px}h2{font-size:21px;margin-bottom:10px}
+p{margin:0 0 10px}a{color:#14211A}.mut{color:#4A564E}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.b,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #D0D4C5;background:#fff;color:#14211A;font:600 14px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#log{list-style:none;margin:0;padding:0;border-top:1.5px solid #14211A}#log li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #D0D4C5}
+input{font:16px "Instrument Sans",system-ui,sans-serif;height:44px;border:1.5px solid #D0D4C5;border-radius:12px;padding:0 12px;width:100%;max-width:320px}
+</style></head>
+<body><main>
+<div><h1>Enquiry tracker test page</h1><p class="mut">This is a practice page, so no counts are sent. Each one shows in the list below.</p></div>
+<section><h2>1. Pretend to arrive from</h2><div class="row"><a class="b" href="?utm_source=google">Google search</a><a class="b" href="?utm_source=google-listing">Google listing</a><a class="b" href="?utm_source=instagram">Instagram</a><a class="b" href="?utm_source=facebook">Facebook</a><a class="b" href="?utm_source=some-directory">Another website</a></div></section>
+<section><h2>2. Choose your cookies</h2><p class="mut">Allow analytics and the source is recorded. Say no and it shows as Kept private.</p><div class="row"><button type="button" data-consent-open>Cookie settings</button></div></section>
+<section><h2>3. Get in touch</h2>
+<div class="row" style="margin-bottom:16px"><a class="b" href="tel:0400000000">Tap to call</a><a class="b" href="mailto:test@example.com">Tap to email</a><button type="button" id="chat">Send a chat message</button></div>
+<div class="sqs-block-form" id="formbox"><form class="react-form-contents" id="f" novalidate><label for="n">Your name (leave it empty to see a form that doesn't send)</label><div class="row" style="margin-top:6px"><input id="n" name="n" autocomplete="off"><button type="submit">Send form</button></div><p id="err" role="alert"></p></form></div></section>
+<section><h2>Counted on this page</h2><ul id="log" aria-live="polite"><li class="mut" id="none">Nothing yet</li></ul></section>
+</main>
+<script>
+var KIND={form:"Form sent",chat:"Chat message",call:"Tap to call",mail:"Tap to email"},SRC={google:"Google search",listing:"Google listing",instagram:"Instagram",facebook:"Facebook",other:"Another website",direct:"Came straight to the site","private":"Kept private"};
+window.SitefolkTrackConfig={onCount:function(key){var p=key.split(":"),li=document.createElement("li"),a=document.createElement("b"),b=document.createElement("span");a.textContent=KIND[p[1]];b.textContent=SRC[p[2]];li.dataset.key=key;li.append(a,b);var n=document.getElementById("none");if(n)n.remove();document.getElementById("log").append(li);}};
+document.getElementById("chat").onclick=function(){document.dispatchEvent(new CustomEvent("sitefolk:enquiry",{detail:{kind:"chat"}}));};
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var ok=document.getElementById("n").value.trim();document.getElementById("err").textContent=ok?"Sending...":"Please add your name.";if(ok)setTimeout(function(){document.getElementById("f").innerHTML='<div class="form-submission-text">Thank you!</div>';},600);});
+</script>
+<script src="../v1/track.js" data-site="track-test" defer></script>
+</body></html>

@@ -9,6 +9,7 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 | `v1/consent.js` | Sitefolk Consent banner, version 1.x |
 | `v1/chat.js` | Sitefolk Chatbox: scripted chat button. Install: `<script src="https://kit.sitefolk.com.au/v1/chat.js" data-site="SITE-ID" defer></script>` in Code Injection Footer |
 | `chat/<site-id>.json` | One chat settings file per site (look, buttons, hand-offs, hours). Published from chat.sitefolk.com.au, do not edit by hand. The client's message email is never in here |
+| `v1/track.js` | Sitefolk Enquiry tracker: anonymous counts of forms, chats, call taps and email taps. Install: `<script src="https://kit.sitefolk.com.au/v1/track.js" data-site="SITE-ID" defer></script>` in Code Injection Footer |
 | `v1/year.js` | Keeps the footer copyright year current. Install: `<script src="https://kit.sitefolk.com.au/v1/year.js" defer></script>` in Code Injection Footer |
 | `sites/<site-id>.json` | One settings file per site: look, wording, categories, tracker address. Published from the dashboard, do not edit by hand |
 | `brand/site-by-sitefolk.svg` | The coral Sitefolk logo for client footer credits. One central file: replace it and every site updates |
@@ -16,6 +17,7 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 | `index.html` | The kit's front page: lists the tools and links to each test page (noindex). Replaces the old redirect to the Sitefolk lock page |
 | `test/footer-credit.html` | Test page for the footer credit (noindex) |
 | `test/chat.html` | Test page for the chat button (noindex) |
+| `test/track.html` | Test page for the enquiry tracker (noindex) |
 | `test/year.html` | Test page for the copyright year (noindex) |
 | `sitefolk-logo.png` | Older PNG wordmark, kept so nothing that points at it breaks. Use `brand/` for new work |
 
@@ -115,6 +117,18 @@ Event: `document.addEventListener("sitefolk:consent", e => ...)`. A `sitefolk_co
 
 - The banner controls what you wrap. Platform cookies it can't see (Squarespace analytics, embedded forms from other services) must be switched off or wrapped.
 - This follows the main published rules (EDPB/CNIL guidance, CCPA regulations, Google's requirements), but it isn't legal advice. Clients with large EU audiences, ad spend or sensitive data should have their privacy policy checked by a lawyer.
+
+## Sitefolk Enquiry tracker
+
+Counts go to the Chatbox data Sheet (Counts tab) as `enq:<kind>:<source>`, by site and month. The site needs a row in the Chatbox Sites tab with the same id and its domains, even if it has no chat.
+
+- **Kinds:** `form`, `chat`, `call`, `mail`. **Sources:** `google`, `listing`, `instagram`, `facebook`, `other`, `direct`, `private`.
+- **Consent:** every enquiry is counted. The source is only read and kept once Analytics is allowed, in `sessionStorage` (`sf_source`), until the tab closes. Before that it is sent as `private`.
+- **Forms** count when Squarespace shows the form was sent, not when Send is pressed.
+- **Tag links** on the Google listing and social profiles: `?utm_source=google-listing`, `?utm_source=instagram`, `?utm_source=facebook`.
+- **Our own visits:** open the site once with `?sf-test=on` to leave that browser out, `?sf-test=off` to undo. The Squarespace editor and automated browsers are left out already.
+- **Before turning it on for a site:** update the privacy and cookie policies and the consent wording, and raise the policy version.
+- **Test page:** `test/track.html`. Nothing there is sent.
 
 ## Footer credit logo
 
