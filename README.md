@@ -9,6 +9,7 @@ Nothing private lives here: no client data, keys or passwords. Each site's setti
 | `v1/consent.js` | Sitefolk Consent banner, version 1.x |
 | `v1/chat.js` | Sitefolk Chatbox: scripted chat button. Install: `<script src="https://kit.sitefolk.com.au/v1/chat.js" data-site="SITE-ID" defer></script>` in Code Injection Footer |
 | `chat/<site-id>.json` | One chat settings file per site (look, buttons, hand-offs, hours). Published from chat.sitefolk.com.au, do not edit by hand. The client's message email is never in here |
+| `r/<slug>/` | Review helper: a client's review link page (counts the visit, then opens their Google review page), its QR code and printable card. Made by `r/make.py`; the client's own `/review` address points here |
 | `v1/year.js` | Keeps the footer copyright year current. Install: `<script src="https://kit.sitefolk.com.au/v1/year.js" defer></script>` in Code Injection Footer |
 | `sites/<site-id>.json` | One settings file per site: look, wording, categories, tracker address. Published from the dashboard, do not edit by hand |
 | `brand/site-by-sitefolk.svg` | The coral Sitefolk logo for client footer credits. One central file: replace it and every site updates |
