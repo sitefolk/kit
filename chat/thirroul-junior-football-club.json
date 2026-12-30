@@ -1,0 +1,83 @@
+{
+  "site": "thirroul-junior-football-club",
+  "name": "Thirroul JFC",
+  "updated": "2026-12-30T21:46:16.437Z",
+  "log": "https://script.google.com/macros/s/AKfycbyxW7tOMJRxl7oLDORhTEMRfgGJ5Kj1tp7G5lpyOgJvQoqXw4XRlBFnFK0k4_bh476FWA/exec",
+  "v": 1,
+  "enabled": true,
+  "credit": false,
+  "logo": "",
+  "greeting": "G’day. What do you need to know?",
+  "position": "right",
+  "offsetX": 16,
+  "offsetY": 16,
+  "color": "#FFD400",
+  "header": "#0A1130",
+  "banner": "#0A1130",
+  "label": "icon",
+  "bubbleText": "Chat",
+  "privacyUrl": "/privacy-policy",
+  "buttons": [
+    {
+      "id": "b1",
+      "label": "How do I register?",
+      "answer": "You register online through Play Football, Football Australia’s website. Choose Thirroul, then your team. The Join page has the teams and the link."
+    },
+    {
+      "id": "b2",
+      "label": "What does it cost?",
+      "answer": "The 2027 fees aren’t set yet. They’ll go on the Join page as soon as they are."
+    },
+    {
+      "id": "b3",
+      "label": "Is the ground open?",
+      "answer": "Check the Is Gibson Park open? button on the Game day page, then listen for your coach or manager. For away games, check with the home club’s ground."
+    },
+    {
+      "id": "b4",
+      "label": "Where’s my game?",
+      "answer": "Draws and results are on Dribl. There’s a button on the Game day page. We play at Thomas Gibson Park, Station Street, Thirroul."
+    },
+    {
+      "id": "b5",
+      "label": "I want to help out",
+      "answer": "Good on you. The club runs on volunteers, from ten minutes packing up to a season on the committee. Tell us how long you’ve got through the contact form."
+    }
+  ],
+  "handoffs": {
+    "call": {
+      "on": false,
+      "number": ""
+    },
+    "email": {
+      "on": false,
+      "address": ""
+    },
+    "form": {
+      "on": true,
+      "url": "/contact"
+    },
+    "message": {
+      "on": false,
+      "thanks": "Thanks. We got your message and will be in touch."
+    }
+  },
+  "hours": {
+    "on": false,
+    "tz": "Australia/Sydney",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "from": "08:00",
+    "to": "18:00",
+    "text": "",
+    "openText": "We're in now",
+    "closedText": "We're out right now",
+    "afterText": ""
+  },
+  "tsKey": "0x4AAAAAAG5kj1gn6FbyJ0v0"
+}
