@@ -1,13 +1,13 @@
 {
   "site": "lush-lawns-gardens",
   "name": "Lush Lawns & Gardens",
-  "updated": "2026-12-26T23:21:25.472Z",
+  "updated": "2027-01-01T09:04:26.491Z",
   "log": "https://script.google.com/macros/s/AKfycbw1kb8D2LgugYPM-VYwDHH-1Iqz2m6DOXHKHbqZbJ3tj89pWcQI33MmQOevyMVyHtjs/exec",
   "config": {
     "siteName": "Lush Lawns & Gardens",
     "policyUrl": "/privacy",
     "cookiePolicyUrl": "",
-    "version": "2",
+    "version": "3",
     "lifetimeDays": 180,
     "position": "bottom-left",
     "backdrop": true,
@@ -50,7 +50,7 @@
       },
       "analytics": {
         "label": "Analytics",
-        "description": "Lets Google Analytics show us how the site is used, so we can improve it. Reports are aggregated."
+        "description": "Lets Google Analytics show us how the site is used, and lets us count how people who get in touch found us, so we can improve it. Reports are aggregated."
       },
       "marketing": {
         "label": "Marketing",
